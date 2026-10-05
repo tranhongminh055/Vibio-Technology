@@ -1,0 +1,25 @@
+# Visual Studio / .NET Core build outputs
+bin/
+obj/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Large Game Installers & Data (Hosted on Google Drive / External CDN)
+wwwroot/downloads/*
+!wwwroot/downloads/.gitkeep
+
+# Firebase CLI cache
+.firebase/
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary files & Logs
+*.log
+*.tmp

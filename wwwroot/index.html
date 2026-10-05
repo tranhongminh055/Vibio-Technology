@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="VIBIO Technology - Dead Island Survival. Trải nghiệm game sinh tồn kinh dị rùng rợn đỉnh cao với hiệu ứng camera sinh tồn chân thực." />
+    <meta name="theme-color" content="#070a0e" />
+    <title>Trang Chủ - VIBIO TECHNOLOGY | Dead Island Survival</title>
+
+    <!-- Google Fonts: Outfit, Special Elite, VT323, Creepster, Share Tech Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Outfit:wght@300;400;500;600;700;800;900&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body class="horror-body">
+    <!-- Dead Island Survival Animated Moving Background Container -->
+    <div class="outlast-bg-wrapper" id="outlastBgWrapper">
+        <div class="outlast-bg-img" id="outlastBgImg" style="background-image: url('images/background.jpg');"></div>
+        <div class="outlast-bg-glitch" id="outlastBgGlitch" style="background-image: url('images/background.jpg');"></div>
+        <div class="outlast-fog fog-layer-1"></div>
+        <div class="outlast-fog fog-layer-2"></div>
+        <div class="outlast-fog fog-layer-3"></div>
+        <div class="outlast-night-vision-layer" id="nightVisionLayer"></div>
+        <div class="outlast-lightning" id="lightningFlash"></div>
+        <canvas id="particlesCanvas" class="outlast-particles-canvas"></canvas>
+        <div class="outlast-scanlines"></div>
+        <div class="outlast-noise"></div>
+        <div class="outlast-vignette"></div>
+        <div class="outlast-blood-drops">
+            <div class="drip drip-1"></div>
+            <div class="drip drip-2"></div>
+            <div class="drip drip-3"></div>
+            <div class="drip drip-4"></div>
+            <div class="drip drip-5"></div>
+        </div>
+    </div>
+
+    <!-- Top Camcorder HUD Bar (Survival Camera style) -->
+    <div class="camcorder-hud" id="camcorderHud">
+        <div class="hud-left">
+            <div class="hud-rec">
+                <span class="rec-dot"></span>
+                <span class="rec-text">REC</span>
+            </div>
+            <div class="hud-item hud-timestamp">
+                <span id="hudClock">2026-10-06 00:00:00</span>
+            </div>
+            <div class="hud-item hud-sp">
+                <span>SP</span>
+                <span class="hud-badge">HD 60FPS</span>
+            </div>
+        </div>
+
+        <div class="hud-center">
+            <div class="hud-audio-meter" title="Cảm biến âm thanh môi trường">
+                <span class="audio-label">MIC [L/R]</span>
+                <div class="audio-bars">
+                    <span class="bar" style="--h: 60%"></span>
+                    <span class="bar" style="--h: 80%"></span>
+                    <span class="bar" style="--h: 40%"></span>
+                    <span class="bar" style="--h: 90%"></span>
+                    <span class="bar" style="--h: 50%"></span>
+                    <span class="bar" style="--h: 70%"></span>
+                    <span class="bar" style="--h: 30%"></span>
+                    <span class="bar" style="--h: 85%"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hud-right">
+            <!-- Audio Toggle -->
+            <button class="hud-btn" id="btnAudioToggle" title="Bật/Tắt âm thanh môi trường kinh dị">
+                <span class="hud-btn-icon" id="audioIcon">🔇</span>
+                <span class="hud-btn-label">ÂM THANH</span>
+            </button>
+
+            <!-- Night Vision Toggle Button -->
+            <button class="hud-btn hud-btn-nv" id="btnNightVisionToggle" title="Kích hoạt chế độ nhìn đêm hồng ngoại">
+                <span class="nv-indicator-dot"></span>
+                <span class="hud-btn-icon">👁️</span>
+                <span class="hud-btn-label">NIGHT VISION</span>
+            </button>
+
+            <!-- Zoom Controller -->
+            <div class="hud-zoom-control">
+                <button class="zoom-btn" id="btnZoomOut" title="Thu nhỏ">-</button>
+                <span class="zoom-val" id="zoomValue">1.0x</span>
+                <button class="zoom-btn" id="btnZoomIn" title="Phóng to">+</button>
+            </div>
+
+            <!-- Battery Indicator -->
+            <div class="hud-battery" title="Năng lượng đèn pin">
+                <div class="battery-icon">
+                    <div class="battery-fill" id="batteryFill" style="width: 85%;"></div>
+                </div>
+                <span class="battery-text" id="batteryText">85%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <header class="site-header" id="siteHeader">
+        <nav class="nav-container">
+            <a href="#hero" class="brand-logo">
+                <div class="logo-mark">
+                    <span class="logo-glyph">☣</span>
+                </div>
+                <div class="logo-text-group">
+                    <span class="logo-brand"><span class="accent-red">V</span>IBIO</span>
+                    <span class="logo-sub">TECHNOLOGY</span>
+                </div>
+            </a>
+
+            <div class="nav-menu" id="navMenu">
+                <a href="#hero" class="nav-item active">TRANG CHỦ</a>
+                <a href="#about" class="nav-item">GIỚI THIỆU</a>
+                <a href="#game" class="nav-item">DEAD ISLAND</a>
+                <a href="#features" class="nav-item">TÍNH NĂNG</a>
+                <a href="#weapons" class="nav-item">VŨ KHÍ</a>
+                <a href="#classes" class="nav-item">NHÂN VẬT</a>
+                <a href="#devlogs" class="nav-item">BẢN TIN</a>
+                <a href="#subscribe" class="nav-item nav-highlight">CLOSED BETA</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3" target="_blank" rel="noopener noreferrer" class="btn-nav-action" title="Tải file nén game .7z (Giải nén bằng 7-Zip / WinRAR)">
+                    <span class="btn-text">📥 TẢI GAME (.7Z)</span>
+                    <span class="btn-glow-bar"></span>
+                </a>
+                <button class="nav-mobile-toggle" id="navToggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Viewfinder Brackets Overlay -->
+    <div class="viewfinder-overlay pointer-events-none">
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+        <div class="center-crosshair">
+            <span class="ch-h"></span>
+            <span class="ch-v"></span>
+        </div>
+    </div>
+
+    <!-- Body Content -->
+    <main role="main" class="main-content site-main">
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="hero">
+            <div class="container hero-container">
+                <!-- Game Status Indicator Badge -->
+                <div class="hero-cam-badge animate-fade-in">
+                    <span class="badge-pulse-indicator"></span>
+                    <span class="badge-label">VIBIO TECHNOLOGY PRESENTS // CLASSIFIED FOOTAGE</span>
+                    <span class="cam-battery-pill">IR ON-DEMAND</span>
+                </div>
+
+                <!-- Main Title with Glitch Animation & Horror Typography -->
+                <div class="hero-title-group">
+                    <h1 class="hero-glitch-title" data-text="DEAD ISLAND">
+                        <span class="glitch-word word-dead">DEAD ISLAND</span>
+                        <span class="glitch-word word-survival">SURVIVAL</span>
+                    </h1>
+                    <p class="hero-tagline">
+                        Sự Sống Sót Là Đặc Quyền Duy Nhất Trong Đêm Tối
+                    </p>
+                </div>
+
+                <p class="hero-description">
+                    Bước qua cánh cổng rỉ sét của biệt thự hòn đảo biệt lập. Trang bị vũ khí tự chế và đèn pin còn ít ỏi pin, đối đầu với bầy đàn zombie biến dị khát máu và giải mã âm mưu thí nghiệm ngầm của tập đoàn cổ xưa.
+                </p>
+
+                <!-- Interactive Control Dock -->
+                <div class="hero-cam-controls-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">⚡ BẢNG ĐIỀU KHIỂN DEAD ISLAND</span>
+                        <span class="panel-status" id="hudNvStatus">CHẾ ĐỘ THƯỜNG</span>
+                    </div>
+                    <div class="controls-action-grid">
+                        <button type="button" class="ctrl-btn ctrl-btn-nv" id="btnHeroNightVision">
+                            <span class="ctrl-icon">👁️</span>
+                            <span class="ctrl-text">
+                                <strong>BẬT NIGHT VISION</strong>
+                                <small>Chế độ nhìn đêm hồng ngoại</small>
+                            </span>
+                        </button>
+
+                        <button type="button" class="ctrl-btn ctrl-btn-audio" id="btnHeroAudio">
+                            <span class="ctrl-icon">🔊</span>
+                            <span class="ctrl-text">
+                                <strong id="heroAudioTitle">BẬT ÂM THANH KINH DỊ</strong>
+                                <small>Tiếng drone rùng rợn thời gian thực</small>
+                            </span>
+                        </button>
+
+                        <button type="button" class="ctrl-btn ctrl-btn-glitch" id="btnHeroGlitch">
+                            <span class="ctrl-icon">⚡</span>
+                            <span class="ctrl-text">
+                                <strong>TẠO NHIỄU SÓNG</strong>
+                                <small>Rung lắc camera & Glitch RGB</small>
+                            </span>
+                        </button>
+
+                        <button type="button" class="ctrl-btn ctrl-btn-trailer" id="btnHeroTrailer">
+                            <span class="ctrl-icon">🎬</span>
+                            <span class="ctrl-text">
+                                <strong>XEM TEASER TRAILER</strong>
+                                <small>Đoạn phim trinh sát 4K</small>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Primary Action Callouts -->
+                <div class="hero-cta-group">
+                    <a href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3" target="_blank" rel="noopener noreferrer" class="btn-primary-horror" title="Tải file nén game .7z (Giải nén bằng 7-Zip / WinRAR)">
+                        <span class="btn-inner">
+                            <span class="btn-icon">📥</span>
+                            <span class="btn-title">TẢI GAME BẢN NÉN (.7Z)</span>
+                        </span>
+                        <span class="btn-pulse-glow"></span>
+                    </a>
+                    <a href="#subscribe" class="btn-secondary-horror">
+                        <span class="btn-inner">
+                            <span class="btn-icon">☣</span>
+                            <span class="btn-title">NHẬN MÃ BETA</span>
+                        </span>
+                    </a>
+                    <a href="#game" class="btn-secondary-horror">
+                        <span class="btn-inner">
+                            <span class="btn-icon">📖</span>
+                            <span class="btn-title">CỐT TRUYỆN</span>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Live Server & Game Statistics Bar -->
+                <div class="hero-stats-deck">
+                    <div class="stat-card">
+                        <div class="stat-value" id="statSurvivors" data-target="168950">168,950+</div>
+                        <div class="stat-caption">NGƯỜI SỐNG SÓT ĐĂNG KÝ</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-card">
+                        <div class="stat-value">4.9 / 5.0</div>
+                        <div class="stat-caption">ĐÁNH GIÁ CHUYÊN MÔN</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-card">
+                        <div class="stat-value">96+</div>
+                        <div class="stat-caption">NHIỆM VỤ SINH TỬ</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-card">
+                        <div class="stat-value">4 NGƯỜI</div>
+                        <div class="stat-caption">CO-OP CHIẾN DỊCH</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mouse Scroll Down Hint -->
+            <a href="#about" class="hero-scroll-cue">
+                <span class="cue-mouse">
+                    <span class="cue-wheel"></span>
+                </span>
+                <span class="cue-text">CUỘN ĐỂ KHÁM PHÁ</span>
+            </a>
+        </section>
+
+        <!-- SECTION: ABOUT VIBIO TECHNOLOGY -->
+        <section class="section-horror section-about" id="about">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <div class="section-pre-title">THƯƠNG HIỆU & CÔNG NGHỆ</div>
+                    <h2 class="section-main-title">VIBIO TECHNOLOGY STUDIO</h2>
+                    <div class="section-blood-line"></div>
+                    <p class="section-lead-desc">
+                        VIBIO Technology là studio phát triển game chuyên nghiệp tại Việt Nam, tập trung vào các trải nghiệm nhập vai sinh tồn kinh dị đỉnh cao với công nghệ đồ họa thế hệ mới và mô phỏng vật lý chân thực.
+                    </p>
+                </div>
+
+                <div class="about-pillars-grid">
+                    <div class="pillar-card hover-tilt">
+                        <div class="pillar-icon">🎮</div>
+                        <h3 class="pillar-title">VIBIO Horror Engine™</h3>
+                        <p class="pillar-desc">
+                            Hệ thống đồ họa kinh dị độc quyền với hiệu ứng ánh sáng thể tích, sương mù động, nhiễu hạt phim độc đáo và chuyển động camera rất thực tế.
+                        </p>
+                        <div class="pillar-meta">Công nghệ cốt lõi VIBIO</div>
+                    </div>
+
+                    <div class="pillar-card hover-tilt">
+                        <div class="pillar-icon">🧟</div>
+                        <h3 class="pillar-title">Hệ Thống Trí Tuệ Nhân Tạo Bầy Đàn</h3>
+                        <p class="pillar-desc">
+                            AI Zombie thế hệ mới nhận biết tiếng động, ánh đèn pin và chuyển động của người chơi theo thời gian thực. Chúng biết phục kích, bao vây và gọi đàn khi bạn bị dồn vào đường cùng.
+                        </p>
+                        <div class="pillar-meta">Hành vi thích ứng 360°</div>
+                    </div>
+
+                    <div class="pillar-card hover-tilt">
+                        <div class="pillar-icon">🌐</div>
+                        <h3 class="pillar-title">Nền Tảng Đám Mây Siêu Tốc</h3>
+                        <p class="pillar-desc">
+                            Hạ tầng máy chủ nhiều người chơi hiệu năng cao, độ trễ cực thấp (sub-20ms) và đồng bộ trạng thái thế giới mở không giới hạn.
+                        </p>
+                        <div class="pillar-meta">Độ trễ thấp & bảo mật cao</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: GAME SHOWCASE -->
+        <section class="section-horror section-game" id="game">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <div class="section-pre-title">TIÊU ĐIỂM SẢN PHẨM</div>
+                    <h2 class="section-main-title">DEAD ISLAND SURVIVAL</h2>
+                    <div class="section-blood-line"></div>
+                    <p class="section-lead-desc">
+                        Nơi ranh giới giữa sự sống và cái chết chỉ cách nhau một nhát rìu và vài viên đạn cuối cùng.
+                    </p>
+                </div>
+
+                <div class="game-dossier-wrapper">
+                    <div class="dossier-image-frame">
+                        <img src="images/background.jpg" alt="Dead Island Survival Mansion" class="dossier-img" id="dossierImg">
+                        <div class="dossier-frame-overlay"></div>
+                        <div class="dossier-stamp">VIBIO CLASSIFIED</div>
+                        <div class="dossier-lens-hud">
+                            <span>FOCAL: 28MM</span>
+                            <span>ISO: 6400</span>
+                            <span>REC: 00:48:19</span>
+                        </div>
+                    </div>
+
+                    <div class="dossier-details">
+                        <div class="dossier-tags">
+                            <span class="tag-pill tag-danger">SURVIVAL HORROR</span>
+                            <span class="tag-pill tag-warning">OPEN WORLD</span>
+                            <span class="tag-pill tag-info">UNREAL AUDIO</span>
+                        </div>
+
+                        <h3 class="dossier-heading">Cơn Ác Mộng Tại Dinh Thự Đảo Hoang</h3>
+                        <p class="dossier-paragraph">
+                            Một hòn đảo nhiệt đới từng bị xóa tên khỏi bản đồ quốc tế bỗng phát đi tín hiệu khẩn cấp bí ẩn. Bạn vào vai người sống sót cuối cùng, trang bị vũ khí tự chế và đèn pin để thâm nhập vào khu dinh thự cổ và phòng thí nghiệm ngầm bỏ hoang.
+                        </p>
+                        <p class="dossier-paragraph">
+                            Bóng tối dày đặc, tiếng gầm gừ vang vọng trong hành lang, và năng lượng pin sụt giảm từng giây. Bạn sẽ chọn chiến đấu để sinh tồn hay trốn chạy trong sợ hãi tột cùng?
+                        </p>
+
+                        <div class="dossier-specs-list">
+                            <div class="spec-row">
+                                <span class="spec-name">Thể loại:</span>
+                                <span class="spec-val">Sinh Tồn Kinh Dị Tâm Lý / Góc Nhìn Thứ Nhất (FPS)</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-name">Động cơ đồ họa:</span>
+                                <span class="spec-val">VIBIO Horror Engine v3.2</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-name">Chế độ chơi:</span>
+                                <span class="spec-val">Chiến dịch Đơn (Single-player) & Co-Op 4 Người</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-name">Nền tảng hỗ trợ:</span>
+                                <span class="spec-val">PC (Windows), PlayStation 5, Xbox Series X</span>
+                            </div>
+                        </div>
+
+                        <div class="dossier-action-bar">
+                            <a href="#features" class="btn-horror-sm">Xem Các Tính Năng Đột Phá &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: GAME FEATURES -->
+        <section class="section-horror section-features" id="features">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <div class="section-pre-title">TÍNH NĂNG ĐỘT PHÁ</div>
+                    <h2 class="section-main-title">TRẢI NGHIỆM ĐỈNH CAO</h2>
+                    <div class="section-blood-line"></div>
+                </div>
+
+                <div class="features-cards-grid">
+                    <div class="feature-horror-card hover-glow">
+                        <div class="f-card-header">
+                            <div class="f-icon-circle">⚔️</div>
+                            <span class="f-tag">MELEE COMBAT</span>
+                        </div>
+                        <h3 class="f-card-title">Chiến Đấu Cận Chiến Khốc Liệt</h3>
+                        <p class="f-card-desc">Hệ thống combat đa dạng với hàng trăm loại vũ khí tự chế từ đồ vật trên đảo. Mỗi cú đánh đều mang tính sống còn.</p>
+                        <div class="f-card-footer">
+                            <span class="f-stat-badge">200+ Vũ Khí</span>
+                            <span class="f-arrow">→</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-horror-card hover-glow">
+                        <div class="f-card-header">
+                            <div class="f-icon-circle">🫀</div>
+                            <span class="f-tag">PSYCHOLOGICAL</span>
+                        </div>
+                        <h3 class="f-card-title">Hệ Thống Thể Chất & Hoảng Loạn</h3>
+                        <p class="f-card-desc">Nhịp tim tăng tốc khi bị truy đuổi, tiếng thở dốc làm mờ ống kính, tạo cảm giác kinh hoàng ngột ngạt chân thực tối đa.</p>
+                        <div class="f-card-footer">
+                            <span class="f-stat-badge">180+ BPM Stress</span>
+                            <span class="f-arrow">→</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-horror-card hover-glow">
+                        <div class="f-card-header">
+                            <div class="f-icon-circle">🏚️</div>
+                            <span class="f-tag">OPEN WORLD</span>
+                        </div>
+                        <h3 class="f-card-title">Môi Trường Mở Đảo Chết Chóc</h3>
+                        <p class="f-card-desc">Khám phá biệt thự hoang tàn, đường hầm bí mật dưới lòng đất và rừng sương mù độc hại phủ kín tàn tích.</p>
+                        <div class="f-card-footer">
+                            <span class="f-stat-badge">36 km² Khám Phá</span>
+                            <span class="f-arrow">→</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-horror-card hover-glow">
+                        <div class="f-card-header">
+                            <div class="f-icon-circle">🧟</div>
+                            <span class="f-tag">DYNAMIC AI</span>
+                        </div>
+                        <h3 class="f-card-title">Zombie AI Biến Dị Cấp Cao</h3>
+                        <p class="f-card-desc">Kẻ thù có thính giác siêu nhạy, khả năng phối hợp săn mồi và biến đổi hành vi theo chu kỳ ngày đêm trên đảo.</p>
+                        <div class="f-card-footer">
+                            <span class="f-stat-badge">12 Chủng Loại</span>
+                            <span class="f-arrow">→</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-horror-card hover-glow">
+                        <div class="f-card-header">
+                            <div class="f-icon-circle">⚙️</div>
+                            <span class="f-tag">CRAFTING</span>
+                        </div>
+                        <h3 class="f-card-title">Chế Tạo & Nâng Cấp Tự Do</h3>
+                        <p class="f-card-desc">Tận dụng mọi phế liệu từ hòn đảo để chế tạo vũ khí cận chiến, bẫy rập, thuốc hồi phục và nâng cấp trang bị sinh tồn.</p>
+                        <div class="f-card-footer">
+                            <span class="f-stat-badge">150+ Công Thức</span>
+                            <span class="f-arrow">→</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-horror-card hover-glow">
+                        <div class="f-card-header">
+                            <div class="f-icon-circle">👥</div>
+                            <span class="f-tag">CO-OP MULTIPLAYER</span>
+                        </div>
+                        <h3 class="f-card-title">Co-op 4 Người Cùng Sinh Tồn</h3>
+                        <p class="f-card-desc">Kề vai sát cánh cùng đồng đội, phân chia vũ khí và tài nguyên cứu thương trong các chiến dịch sinh tồn trên đảo.</p>
+                        <div class="f-card-footer">
+                            <span class="f-stat-badge">4 Người Chơi</span>
+                            <span class="f-arrow">→</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: WEAPONS ARSENAL -->
+        <section class="section-horror section-weapons" id="weapons">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <div class="section-pre-title">KHO VŨ KHÍ SINH TỒN</div>
+                    <h2 class="section-main-title">TRANG BỊ CHIẾN ĐẤU</h2>
+                    <div class="section-blood-line"></div>
+                    <p class="section-lead-desc">
+                        Trong một thế giới đầy rẫy xác sống biến dị, mọi vật dụng trong tầm tay đều có thể trở thành vũ khí cứu mạng bạn.
+                    </p>
+                </div>
+
+                <div class="weapons-grid">
+                    <div class="weapon-item-card">
+                        <div class="wp-icon-stage">
+                            <span class="wp-icon">🏏</span>
+                            <span class="wp-category">Cận Chiến Nặng</span>
+                        </div>
+                        <div class="wp-info">
+                            <h4 class="wp-name">Gậy Bóng Chày Dây Thép Gai</h4>
+                            <p class="wp-desc">Vũ khí thô sơ nhưng cực kỳ hiệu quả để đập nát hộp sọ của những kẻ biến dị.</p>
+                            <div class="wp-stats-bars">
+                                <div class="wp-stat-bar-group">
+                                    <div class="wp-stat-label">
+                                        <span>SÁT THƯƠNG:</span>
+                                        <span>88 / 100</span>
+                                    </div>
+                                    <div class="stat-progress">
+                                        <div class="progress-bar-fill" style="width: 88%;"></div>
+                                    </div>
+                                </div>
+                                <div class="wp-stat-bar-group">
+                                    <div class="wp-stat-label">
+                                        <span>ĐẶC TÍNH:</span>
+                                        <span class="text-accent-red">Lực Đập Chí Mạng</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="weapon-item-card">
+                        <div class="wp-icon-stage">
+                            <span class="wp-icon">🪓</span>
+                            <span class="wp-category">Chặt Chém</span>
+                        </div>
+                        <div class="wp-info">
+                            <h4 class="wp-name">Rìu Cứu Hỏa Đột Kích</h4>
+                            <p class="wp-desc">Cắt đứt gân cốt và mở toang những cánh cửa bị khóa kín trong khu nhà hoang.</p>
+                            <div class="wp-stats-bars">
+                                <div class="wp-stat-bar-group">
+                                    <div class="wp-stat-label">
+                                        <span>SÁT THƯƠNG:</span>
+                                        <span>94 / 100</span>
+                                    </div>
+                                    <div class="stat-progress">
+                                        <div class="progress-bar-fill" style="width: 94%;"></div>
+                                    </div>
+                                </div>
+                                <div class="wp-stat-bar-group">
+                                    <div class="wp-stat-label">
+                                        <span>ĐẶC TÍNH:</span>
+                                        <span class="text-accent-red">Xuyên Giáp Cao</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="weapon-item-card">
+                        <div class="wp-icon-stage">
+                            <span class="wp-icon">💥</span>
+                            <span class="wp-category">Hỏa Lực Cận Chiến</span>
+                        </div>
+                        <div class="wp-info">
+                            <h4 class="wp-name">Súng Shotgun Cưa Nòng 'Nightmare'</h4>
+                            <p class="wp-desc">Âm thanh cực lớn sẽ thu hút cả đàn zombie, nhưng là vị cứu tinh khi bị dồn vào ngõ cụt.</p>
+                            <div class="wp-stats-bars">
+                                <div class="wp-stat-bar-group">
+                                    <div class="wp-stat-label">
+                                        <span>SÁT THƯƠNG:</span>
+                                        <span>99 / 100</span>
+                                    </div>
+                                    <div class="stat-progress">
+                                        <div class="progress-bar-fill" style="width: 99%;"></div>
+                                    </div>
+                                </div>
+                                <div class="wp-stat-bar-group">
+                                    <div class="wp-stat-label">
+                                        <span>ĐẶC TÍNH:</span>
+                                        <span class="text-accent-red">Độ Giật Lớn</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="weapon-item-card">
+                        <div class="wp-icon-stage">
+                            <span class="wp-icon">🏹</span>
+                            <span class="wp-category">Ám Sát Tầm Xa</span>
+                        </div>
+                        <div class="wp-info">
+                            <h4 class="wp-name">Nỏ Săn Bắn Giảm Thanh</h4>
+                            <p class="wp-desc">Tiêu diệt mục tiêu trong bóng đêm mà không làm lộ vị trí của bạn.</p>
+                            <div class="wp-stats-bars">
+                                <div class="wp-stat-bar-group">
+                                    <div class="wp-stat-label">
+                                        <span>SÁT THƯƠNG:</span>
+                                        <span>78 / 100</span>
+                                    </div>
+                                    <div class="stat-progress">
+                                        <div class="progress-bar-fill" style="width: 78%;"></div>
+                                    </div>
+                                </div>
+                                <div class="wp-stat-bar-group">
+                                    <div class="wp-stat-label">
+                                        <span>ĐẶC TÍNH:</span>
+                                        <span class="text-accent-red">Hoàn Toàn Im Lặng</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: SURVIVOR CLASSES -->
+        <section class="section-horror section-classes" id="classes">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <div class="section-pre-title">ĐỘI HÌNH SỐNG SÓT</div>
+                    <h2 class="section-main-title">LỰA CHỌN NHÂN VẬT</h2>
+                    <div class="section-blood-line"></div>
+                </div>
+
+                <div class="classes-grid">
+                    <div class="class-card">
+                        <div class="class-card-header">
+                            <div class="class-avatar-symbol">👤</div>
+                            <div class="class-name-box">
+                                <h4 class="class-codename">Trinh Sát Đảo Hoang (Sam B)</h4>
+                                <span class="class-role">Trinh Sát & Tấn Công</span>
+                            </div>
+                        </div>
+                        <div class="class-body">
+                            <div class="class-perk-row">
+                                <span class="perk-label">KỸ NĂNG ĐẶC BIỆT:</span>
+                                <p class="perk-text">Tăng 40% sát thương tay không, phát hiện zombie từ khoảng cách xa.</p>
+                            </div>
+                            <div class="class-trait-row">
+                                <span class="perk-label">ĐẶC TÍNH NỔI TRỘI:</span>
+                                <span class="trait-badge">Tốc độ chạy bền bỉ</span>
+                            </div>
+                            <div class="class-survival-stat">
+                                <span>TỶ LỆ SỐNG SÓT:</span>
+                                <span class="survival-percent">72%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="class-card">
+                        <div class="class-card-header">
+                            <div class="class-avatar-symbol">👤</div>
+                            <div class="class-name-box">
+                                <h4 class="class-codename">Cựu Binh Đặc Nhiệm (Marcus)</h4>
+                                <span class="class-role">Chiến Đấu & Đột Kích</span>
+                            </div>
+                        </div>
+                        <div class="class-body">
+                            <div class="class-perk-row">
+                                <span class="perk-label">KỸ NĂNG ĐẶC BIỆT:</span>
+                                <p class="perk-text">Sức sát thương cận chiến +35%, khả năng chịu đau vượt trội khi bị vây ép.</p>
+                            </div>
+                            <div class="class-trait-row">
+                                <span class="perk-label">ĐẶC TÍNH NỔI TRỘI:</span>
+                                <span class="trait-badge">Phá vây điêu luyện</span>
+                            </div>
+                            <div class="class-survival-stat">
+                                <span>TỶ LỆ SỐNG SÓT:</span>
+                                <span class="survival-percent">82%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="class-card">
+                        <div class="class-card-header">
+                            <div class="class-avatar-symbol">👤</div>
+                            <div class="class-name-box">
+                                <h4 class="class-codename">Kỹ Sư Cơ Khí (Elena)</h4>
+                                <span class="class-role">Chế Tạo & Phòng Thủ</span>
+                            </div>
+                        </div>
+                        <div class="class-body">
+                            <div class="class-perk-row">
+                                <span class="perk-label">KỸ NĂNG ĐẶC BIỆT:</span>
+                                <p class="perk-text">Chế tạo vũ khí đặc biệt từ phế liệu trên đảo, sửa chữa rào chắn nhanh gấp đôi.</p>
+                            </div>
+                            <div class="class-trait-row">
+                                <span class="perk-label">ĐẶC TÍNH NỔI TRỘI:</span>
+                                <span class="trait-badge">Khéo léo & sáng tạo</span>
+                            </div>
+                            <div class="class-survival-stat">
+                                <span>TỶ LỆ SỐNG SÓT:</span>
+                                <span class="survival-percent">74%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="class-card">
+                        <div class="class-card-header">
+                            <div class="class-avatar-symbol">👤</div>
+                            <div class="class-name-box">
+                                <h4 class="class-codename">Bác Sĩ Cấp Cứu (Daniel)</h4>
+                                <span class="class-role">Hỗ Trợ & Trị Liệu</span>
+                            </div>
+                        </div>
+                        <div class="class-body">
+                            <div class="class-perk-row">
+                                <span class="perk-label">KỸ NĂNG ĐẶC BIỆT:</span>
+                                <p class="perk-text">Chế tạo huyết thanh giải độc zombie và hồi máu tức thì cho đồng đội.</p>
+                            </div>
+                            <div class="class-trait-row">
+                                <span class="perk-label">ĐẶC TÍNH NỔI TRỘI:</span>
+                                <span class="trait-badge">Tinh thần thép</span>
+                            </div>
+                            <div class="class-survival-stat">
+                                <span>TỶ LỆ SỐNG SÓT:</span>
+                                <span class="survival-percent">79%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: DEV LOGS & NEWS -->
+        <section class="section-horror section-devlogs" id="devlogs">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <div class="section-pre-title">NHẬT KÝ PHÁT TRIỂN</div>
+                    <h2 class="section-main-title">BẢN CẬP NHẬT MỚI NHẤT</h2>
+                    <div class="section-blood-line"></div>
+                </div>
+
+                <div class="devlogs-timeline">
+                    <div class="timeline-entry">
+                        <div class="timeline-date-marker">
+                            <span class="marker-dot"></span>
+                            <span class="marker-date">05/10/2026</span>
+                        </div>
+                        <div class="timeline-card">
+                            <div class="timeline-badge-row">
+                                <span class="badge-version">v1.4.2</span>
+                                <span class="badge-tag">GRAPHICS UPDATE</span>
+                            </div>
+                            <h4 class="timeline-title">Cập nhật Đồ Họa Ray Tracing & Hệ Thống Thời Tiết Động 3D</h4>
+                            <p class="timeline-summary">Tối ưu hóa ánh sáng thể tích, nâng cấp hệ thống thời tiết động và hiệu ứng sương mù trên đảo.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-entry">
+                        <div class="timeline-date-marker">
+                            <span class="marker-dot"></span>
+                            <span class="marker-date">28/09/2026</span>
+                        </div>
+                        <div class="timeline-card">
+                            <div class="timeline-badge-row">
+                                <span class="badge-version">v1.4.0</span>
+                                <span class="badge-tag">NEW ZONE</span>
+                            </div>
+                            <h4 class="timeline-title">Khu Vực Mới: Tầng Hầm Bệnh Viện Tâm Thần Đảo Tử Thần</h4>
+                            <p class="timeline-summary">Mở rộng 12 phòng giam bí mật với hệ thống câu đố áp lực cao và các sinh vật biến dị nguy hiểm mới.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-entry">
+                        <div class="timeline-date-marker">
+                            <span class="marker-dot"></span>
+                            <span class="marker-date">15/09/2026</span>
+                        </div>
+                        <div class="timeline-card">
+                            <div class="timeline-badge-row">
+                                <span class="badge-version">v1.3.8</span>
+                                <span class="badge-tag">AI & BALANCE</span>
+                            </div>
+                            <h4 class="timeline-title">Cân Bằng Gameplay Co-Op & Cải Thiện Zombie Horde AI</h4>
+                            <p class="timeline-summary">Nâng cao độ thông minh của bầy đàn zombie, phản ứng nhanh hơn với tiếng bước chân và ánh đèn pin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: SYSTEM REQUIREMENTS -->
+        <section class="section-horror section-specs" id="specs">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <div class="section-pre-title">THÔNG SỐ KỸ THUẬT</div>
+                    <h2 class="section-main-title">CẤU HÌNH YÊU CẦU</h2>
+                    <div class="section-blood-line"></div>
+                </div>
+
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <div class="spec-card-head">
+                            <span class="spec-level">CẤU HÌNH TỐI THIỂU (1080p 60FPS)</span>
+                        </div>
+                        <ul class="spec-items">
+                            <li><strong>Hệ điều hành:</strong> Windows 10 / 11 64-bit</li>
+                            <li><strong>Vi xử lý:</strong> Intel Core i5-8400 / AMD Ryzen 5 2600</li>
+                            <li><strong>Bộ nhớ RAM:</strong> 8 GB RAM</li>
+                            <li><strong>Card đồ họa:</strong> NVIDIA GTX 1060 (6GB) / AMD Radeon RX 580</li>
+                            <li><strong>DirectX:</strong> Phiên bản 12</li>
+                            <li><strong>Dung lượng ổ cứng:</strong> 45 GB còn trống (Khuyên dùng SSD)</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-card spec-card-recommended">
+                        <div class="spec-card-head">
+                            <span class="spec-level">CẤU HÌNH ĐỀ NGHỊ (2K/4K Ray Tracing)</span>
+                        </div>
+                        <ul class="spec-items">
+                            <li><strong>Hệ điều hành:</strong> Windows 11 64-bit</li>
+                            <li><strong>Vi xử lý:</strong> Intel Core i7-13700K / AMD Ryzen 7 7800X3D</li>
+                            <li><strong>Bộ nhớ RAM:</strong> 16 GB - 32 GB RAM</li>
+                            <li><strong>Card đồ họa:</strong> NVIDIA RTX 4070 (12GB) / AMD Radeon RX 7800 XT</li>
+                            <li><strong>DirectX:</strong> Phiên bản 12 Ultimate</li>
+                            <li><strong>Dung lượng ổ cứng:</strong> 45 GB SSD NVMe M.2 tốc độ cao</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: CLOSED BETA REGISTRATION -->
+        <section class="section-horror section-subscribe" id="subscribe">
+            <div class="container">
+                <div class="subscribe-box-horror">
+                    <div class="sub-blood-glow"></div>
+                    <div class="sub-header-content">
+                        <span class="sub-eyebrow">CLOSED BETA CHÍNH THỨC</span>
+                        <h2 class="sub-title">THAM GIA THỬ NGHIỆM ĐẢO CHẾT</h2>
+                        <p class="sub-desc">
+                            Đăng ký email ngay hôm nay để nhận mã bản quyền Closed Beta sớm nhất và trang bị độc quyền dành cho những người tiên phong của VIBIO Technology.
+                        </p>
+                    </div>
+
+                    <form id="betaSubscribeForm" class="sub-form" method="post">
+                        <div class="platform-selector-group">
+                            <label class="platform-pill active">
+                                <input type="radio" name="Platform" value="PC" checked>
+                                <span>💻 PC (Windows)</span>
+                            </label>
+                            <label class="platform-pill">
+                                <input type="radio" name="Platform" value="PS5">
+                                <span>🎮 PlayStation 5</span>
+                            </label>
+                            <label class="platform-pill">
+                                <input type="radio" name="Platform" value="Xbox">
+                                <span>🟩 Xbox Series X</span>
+                            </label>
+                            <label class="platform-pill">
+                                <input type="radio" name="Platform" value="Mobile">
+                                <span>📱 Mobile Cloud</span>
+                            </label>
+                        </div>
+
+                        <div class="input-action-row">
+                            <div class="input-wrapper">
+                                <span class="input-icon">✉️</span>
+                                <input type="email" id="subEmail" name="Email" class="sub-input" placeholder="Nhập địa chỉ email của bạn..." required>
+                            </div>
+                            <button type="submit" class="btn-sub-submit" id="btnSubSubmit">
+                                <span class="btn-submit-text">NHẬN MÃ BETA</span>
+                                <span class="btn-spinner" id="subSpinner"></span>
+                            </button>
+                        </div>
+
+                        <div class="checkbox-row">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="JoinBeta" value="true" checked>
+                                <span class="chk-box"></span>
+                                <span class="chk-label">Tôi đồng ý nhận thông báo cập nhật game và tham gia chiến dịch máy chủ thử nghiệm kín.</span>
+                            </label>
+                        </div>
+                    </form>
+
+                    <div class="sub-result-panel" id="subResultPanel" style="display: none;">
+                        <div class="result-card">
+                            <div class="result-check">✔</div>
+                            <h4 class="result-heading" id="resultHeading">ĐĂNG KÝ THÀNH CÔNG!</h4>
+                            <p class="result-msg" id="resultMsg"></p>
+                            <div class="beta-code-display" id="betaCodeDisplay"></div>
+                            <button type="button" class="btn-copy-code" id="btnCopyCode">SAO CHÉP MÃ BETA</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand-col">
+                    <div class="brand-logo footer-logo">
+                        <div class="logo-mark">
+                            <span class="logo-glyph">☣</span>
+                        </div>
+                        <div class="logo-text-group">
+                            <span class="logo-brand"><span class="accent-red">V</span>IBIO</span>
+                            <span class="logo-sub">TECHNOLOGY</span>
+                        </div>
+                    </div>
+                    <p class="footer-tagline">
+                        VIBIO Technology là studio phát triển trò chơi điện tử thế hệ mới, tiên phong ứng dụng công nghệ đồ họa chân thực và không gian kinh dị tâm lý tột đỉnh.
+                    </p>
+                    <div class="server-status-pill">
+                        <span class="status-dot-pulse"></span>
+                        <span>MÁY CHỦ BETA: <strong class="status-green">HOẠT ĐỘNG</strong> (Ping: 18ms)</span>
+                    </div>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4 class="footer-heading">ĐIỀU HƯỚNG</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#hero">Trang Chủ</a></li>
+                        <li><a href="#about">Về VIBIO Studio</a></li>
+                        <li><a href="#game">Dead Island Survival</a></li>
+                        <li><a href="#features">Tính Năng Độc Quyền</a></li>
+                        <li><a href="#specs">Cấu Hình Đề Nghị</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4 class="footer-heading">CỘNG ĐỒNG SỐNG SÓT</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="javascript:void(0)" class="community-trigger" data-type="discord">Máy chủ Discord (48k+)</a></li>
+                        <li><a href="javascript:void(0)" class="community-trigger" data-type="steam">Nhóm Steam Community</a></li>
+                        <li><a href="javascript:void(0)" class="community-trigger" data-type="youtube">Kênh YouTube Chính Thức</a></li>
+                        <li><a href="javascript:void(0)" class="community-trigger" data-type="facebook">Hội Game Thủ Việt Nam</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4 class="footer-heading">CÔNG NGHỆ VIBIO</h4>
+                    <p class="tech-stack-desc">
+                        Xây dựng trên nền tảng đám mây thế hệ mới, đồ họa âm thanh thời gian thực Web Audio API, và VIBIO Horror Engine độc quyền.
+                    </p>
+                    <div class="rating-badge">
+                        <span class="star-rating">★★★★★</span>
+                        <span>4.9 / 5.0 (150,000+ Bình chọn)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copyright-text">
+                    &copy; 2026 <strong>VIBIO TECHNOLOGY</strong>. Bảo lưu mọi quyền. DEAD ISLAND SURVIVAL™ là tài sản trí tuệ của VIBIO Technology.
+                </div>
+                <div class="footer-sub-links">
+                    <a href="javascript:void(0)">Chính Sách Bảo Mật</a>
+                    <span>•</span>
+                    <a href="javascript:void(0)">Điều Khoản Dịch Vụ</a>
+                    <span>•</span>
+                    <a href="javascript:void(0)">Liên Hệ Hỗ Trợ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal / Trailer Preview -->
+    <div class="modal-overlay" id="trailerModal">
+        <div class="modal-content">
+            <button class="modal-close" id="btnModalClose">&times;</button>
+            <div class="modal-header">
+                <h3>🎬 DEAD ISLAND SURVIVAL - OFFICIAL GAMEPLAY TEASER</h3>
+                <span class="badge-outlast">VIBIO ENGINE RECORDING</span>
+            </div>
+            <div class="modal-video-box">
+                <div class="modal-video-bg">
+                    <div class="camcorder-preview-screen">
+                        <div class="preview-noise"></div>
+                        <div class="preview-glitch-text">
+                            [TÍN HIỆU TRINH SÁT DEAD ISLAND SURVIVAL]
+                            <p class="preview-warning">CẢNH BÁO: TẬP TIN CHỨA HÌNH ẢNH KINH DỊ MẠNH</p>
+                            <p class="preview-loc">TỌA ĐỘ: HÒN ĐẢO BIỆT LẬP VIBIO - KHU DINH THỰ HOANG</p>
+                            <div class="loading-wave">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/site.js"></script>
+
+    <!-- Firebase SDK (Modular) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-analytics.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCe7tgZN54Kq9rtA1Mj3cCZa2xA1jk5yXs",
+            authDomain: "vibiotechnology-dis.firebaseapp.com",
+            projectId: "vibiotechnology-dis",
+            storageBucket: "vibiotechnology-dis.firebasestorage.app",
+            messagingSenderId: "1014078285924",
+            appId: "1:1014078285924:web:63592222a7145473e05771",
+            measurementId: "G-CT24CRJKEF"
+        };
+
+        // Initialize Firebase & Analytics
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        console.log("%c[FIREBASE]%c Initialized successfully for vibiotechnology-dis", "color: #ffca28; font-weight: bold;", "color: #00ff66;");
+    </script>
+</body>
+</html>
