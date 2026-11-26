@@ -4,248 +4,250 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="VIBIO Technology - Dead Island Survival. Trải nghiệm game sinh tồn kinh dị rùng rợn đỉnh cao với hiệu ứng camera sinh tồn chân thực." />
-    <meta name="theme-color" content="#070a0e" />
-    <title>@ViewData["Title"] - VIBIO TECHNOLOGY | Dead Island Survival</title>
+    <meta name="description" content="VIBIO TECHNOLOGY - Studio tiên phong nghiên cứu, phát triển Engine đồ họa 3D thời gian thực, giải pháp AI thích ứng và hệ sinh thái sản phẩm giải trí tương tác đa nền tảng." />
+    <meta name="theme-color" content="#05070e" />
+    <title>@ViewData["Title"] - VIBIO TECHNOLOGY | Next-Gen Interactive Studio</title>
 
-    <!-- Google Fonts: Outfit (modern UI), Special Elite / VT323 (Camcorder HUD), Creepster (Horror) -->
+    <!-- Google Fonts: Plus Jakarta Sans, Be Vietnam Pro, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Outfit:wght@300;400;500;600;700;800;900&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Stylesheets -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body class="horror-body">
-    <!-- Dead Island Survival Animated Moving Background Container -->
-    <div class="outlast-bg-wrapper" id="outlastBgWrapper">
-        <div class="outlast-bg-img" id="outlastBgImg" style="background-image: url('@Url.Content("~/images/background.jpg")');"></div>
-        <div class="outlast-bg-glitch" id="outlastBgGlitch" style="background-image: url('@Url.Content("~/images/background.jpg")');"></div>
-        <div class="outlast-fog fog-layer-1"></div>
-        <div class="outlast-fog fog-layer-2"></div>
-        <div class="outlast-fog fog-layer-3"></div>
-        <div class="outlast-night-vision-layer" id="nightVisionLayer"></div>
-        <div class="outlast-lightning" id="lightningFlash"></div>
-        <canvas id="particlesCanvas" class="outlast-particles-canvas"></canvas>
-        <div class="outlast-scanlines"></div>
-        <div class="outlast-noise"></div>
-        <div class="outlast-vignette"></div>
-        <div class="outlast-blood-drops">
-            <div class="drip drip-1"></div>
-            <div class="drip drip-2"></div>
-            <div class="drip drip-3"></div>
-            <div class="drip drip-4"></div>
-            <div class="drip drip-5"></div>
+<body class="vibio-body is-loading">
+    <!-- Intro Preloader -->
+    <div class="vibio-preloader" id="vibioPreloader" aria-hidden="true">
+        <div class="preloader-inner">
+            <svg viewBox="0 0 36 36" fill="none" class="preloader-logo">
+                <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#38BDF8" stroke-width="1.6" fill="rgba(59, 130, 246, 0.15)" />
+                <path d="M18 3L31 10.5L18 18L5 10.5L18 3Z" fill="#3B82F6" opacity="0.9" />
+                <path d="M18 18V33L31 25.5V10.5L18 18Z" fill="#6366F1" opacity="0.75" />
+                <circle cx="18" cy="18" r="2.4" fill="#E0F2FE" />
+            </svg>
+            <div class="preloader-brand">VIBIO</div>
+            <div class="preloader-sub">TECHNOLOGY</div>
+            <div class="preloader-bar"><span id="preloaderBar"></span></div>
+            <div class="preloader-status" id="preloaderStatus">INITIALIZING VIBIO ENGINE...</div>
         </div>
     </div>
 
-    <!-- Top Camcorder HUD Bar (Survival Camera style) -->
-    <div class="camcorder-hud" id="camcorderHud">
-        <div class="hud-left">
-            <div class="hud-rec">
-                <span class="rec-dot"></span>
-                <span class="rec-text">REC</span>
-            </div>
-            <div class="hud-item hud-timestamp">
-                <span id="hudClock">2026-10-05 23:08:00</span>
-            </div>
-            <div class="hud-item hud-sp">
-                <span>SP</span>
-                <span class="hud-badge">HD 60FPS</span>
-            </div>
-        </div>
-
-        <div class="hud-center">
-            <div class="hud-audio-meter" title="Cảm biến âm thanh môi trường">
-                <span class="audio-label">MIC [L/R]</span>
-                <div class="audio-bars">
-                    <span class="bar" style="--h: 60%"></span>
-                    <span class="bar" style="--h: 80%"></span>
-                    <span class="bar" style="--h: 40%"></span>
-                    <span class="bar" style="--h: 90%"></span>
-                    <span class="bar" style="--h: 50%"></span>
-                    <span class="bar" style="--h: 70%"></span>
-                    <span class="bar" style="--h: 30%"></span>
-                    <span class="bar" style="--h: 85%"></span>
-                </div>
-            </div>
-        </div>
-
-        <div class="hud-right">
-            <!-- Audio Toggle -->
-            <button class="hud-btn" id="btnAudioToggle" title="Bật/Tắt âm thanh môi trường kinh dị">
-                <span class="hud-btn-icon" id="audioIcon">🔇</span>
-                <span class="hud-btn-label">ÂM THANH</span>
-            </button>
-
-            <!-- Night Vision Toggle Button -->
-            <button class="hud-btn hud-btn-nv" id="btnNightVisionToggle" title="Kích hoạt chế độ nhìn đêm hồng ngoại">
-                <span class="nv-indicator-dot"></span>
-                <span class="hud-btn-icon">👁️</span>
-                <span class="hud-btn-label">NIGHT VISION</span>
-            </button>
-
-            <!-- Zoom Controller -->
-            <div class="hud-zoom-control">
-                <button class="zoom-btn" id="btnZoomOut" title="Thu nhỏ">-</button>
-                <span class="zoom-val" id="zoomValue">1.0x</span>
-                <button class="zoom-btn" id="btnZoomIn" title="Phóng to">+</button>
-            </div>
-
-            <!-- Battery Indicator -->
-            <div class="hud-battery" title="Năng lượng đèn pin">
-                <div class="battery-icon">
-                    <div class="battery-fill" id="batteryFill" style="width: 85%;"></div>
-                </div>
-                <span class="battery-text" id="batteryText">85%</span>
-            </div>
-        </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+    <!-- Ambient High-Tech Background & Interactive Neural Particle Canvas -->
+    <div class="ambient-bg-wrapper" aria-hidden="true">
+        <div class="aurora-glow aurora-blue"></div>
+        <div class="aurora-glow aurora-indigo"></div>
+        <div class="aurora-glow aurora-crimson"></div>
+        <div class="aurora-glow aurora-cyan"></div>
+        <div class="tech-grid-overlay"></div>
+        <canvas id="neuralCanvas" class="neural-particles-canvas"></canvas>
     </div>
 
-    <!-- Main Navigation Bar -->
+    <!-- Floating Pill Glass Navigation Bar -->
     <header class="site-header" id="siteHeader">
-        <nav class="nav-container">
-            <a href="#hero" class="brand-logo">
-                <div class="logo-mark">
-                    <span class="logo-glyph">☣</span>
-                </div>
-                <div class="logo-text-group">
-                    <span class="logo-brand"><span class="accent-red">V</span>IBIO</span>
-                    <span class="logo-sub">TECHNOLOGY</span>
-                </div>
-            </a>
-
-            <div class="nav-menu" id="navMenu">
-                <a href="#hero" class="nav-item active">TRANG CHỦ</a>
-                <a href="#about" class="nav-item">GIỚI THIỆU</a>
-                <a href="#game" class="nav-item">DEAD ISLAND</a>
-                <a href="#features" class="nav-item">TÍNH NĂNG</a>
-                <a href="#weapons" class="nav-item">VŨ KHÍ</a>
-                <a href="#classes" class="nav-item">NHÂN VẬT</a>
-                <a href="#devlogs" class="nav-item">BẢN TIN</a>
-                <a href="#subscribe" class="nav-item nav-highlight">CLOSED BETA</a>
-            </div>
-
-            <div class="nav-actions">
-                <a href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3" target="_blank" rel="noopener noreferrer" class="btn-nav-action" title="Tải file nén game .7z (Giải nén bằng 7-Zip / WinRAR)">
-                    <span class="btn-text">📥 TẢI GAME (.7Z)</span>
-                    <span class="btn-glow-bar"></span>
+        <div class="header-shell">
+            <nav class="nav-pill-container" aria-label="Điều hướng chính">
+                <!-- Brand Logo -->
+                <a href="#hero" class="brand-logo">
+                    <div class="logo-cube-mark">
+                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="cube-svg">
+                            <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="url(#logoGrad1)" stroke-width="2" fill="rgba(59, 130, 246, 0.12)" />
+                            <path d="M18 3L31 10.5L18 18L5 10.5L18 3Z" fill="url(#logoGrad2)" opacity="0.85" />
+                            <path d="M18 18V33L31 25.5V10.5L18 18Z" fill="url(#logoGrad1)" opacity="0.65" />
+                            <circle cx="18" cy="18" r="2.5" fill="#38BDF8" />
+                            <defs>
+                                <linearGradient id="logoGrad1" x1="5" y1="3" x2="31" y2="33" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38BDF8" />
+                                    <stop offset="1" stop-color="#6366F1" />
+                                </linearGradient>
+                                <linearGradient id="logoGrad2" x1="5" y1="3" x2="31" y2="18" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#60A5FA" />
+                                    <stop offset="1" stop-color="#3B82F6" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="logo-text-group">
+                        <span class="logo-brand">VIBIO</span>
+                        <span class="logo-sub">TECHNOLOGY</span>
+                    </div>
                 </a>
-                <button class="nav-mobile-toggle" id="navToggle" aria-label="Menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </nav>
+
+                <!-- Navigation Menu -->
+                <div class="nav-menu" id="navMenu">
+                    <a href="#hero" class="nav-item active">Trang Chủ</a>
+                    <a href="#about" class="nav-item">Về VIBIO</a>
+                    <a href="#core-tech" class="nav-item">Công Nghệ Lõi</a>
+                    <a href="#products" class="nav-item">Sản Phẩm</a>
+                    <a href="#devlogs" class="nav-item">Tin Tức R&amp;D</a>
+                    <a href="#subscribe" class="nav-item">Trải Nghiệm Sớm</a>
+                </div>
+
+                <!-- Right Status & CTA -->
+                <div class="nav-actions">
+                    <div class="cloud-status-badge" title="Hệ thống máy chủ VIBIO Cloud hoạt động ổn định">
+                        <span class="status-dot"></span>
+                        <span class="status-text">VIBIO CLOUD: <strong>ONLINE</strong></span>
+                    </div>
+
+                    <button class="nav-mobile-toggle" id="navToggle" aria-label="Mở menu điều hướng">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
     </header>
 
-    <!-- Viewfinder Brackets Overlay -->
-    <div class="viewfinder-overlay pointer-events-none">
-        <div class="corner corner-tl"></div>
-        <div class="corner corner-tr"></div>
-        <div class="corner corner-bl"></div>
-        <div class="corner corner-br"></div>
-        <div class="center-crosshair">
-            <span class="ch-h"></span>
-            <span class="ch-v"></span>
-        </div>
-    </div>
-
-    <!-- Body Content Rendered by ASP.NET Core -->
+    <!-- Main Content -->
     <main role="main" class="main-content">
         @RenderBody()
     </main>
 
-    <!-- Global Footer -->
+    <!-- Corporate High-Tech Footer -->
     <footer class="site-footer">
-        <div class="footer-container">
+        <div class="container">
             <div class="footer-top">
+                <!-- Brand Info Column -->
                 <div class="footer-brand-col">
-                    <div class="brand-logo footer-logo">
-                        <div class="logo-mark">
-                            <span class="logo-glyph">☣</span>
+                    <a href="#hero" class="brand-logo footer-logo">
+                        <div class="logo-cube-mark">
+                            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="cube-svg">
+                                <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#38BDF8" stroke-width="2" fill="rgba(59, 130, 246, 0.15)" />
+                                <path d="M18 3L31 10.5L18 18L5 10.5L18 3Z" fill="#3B82F6" opacity="0.85" />
+                                <path d="M18 18V33L31 25.5V10.5L18 18Z" fill="#6366F1" opacity="0.65" />
+                            </svg>
                         </div>
                         <div class="logo-text-group">
-                            <span class="logo-brand"><span class="accent-red">V</span>IBIO</span>
+                            <span class="logo-brand">VIBIO</span>
                             <span class="logo-sub">TECHNOLOGY</span>
                         </div>
-                    </div>
+                    </a>
+
                     <p class="footer-tagline">
-                        VIBIO Technology là studio phát triển trò chơi điện tử thế hệ mới, tiên phong ứng dụng công nghệ đồ họa chân thực và không gian kinh dị tâm lý tột đỉnh.
+                        VIBIO Technology là studio công nghệ &amp; phát triển phần mềm giải trí tương tác thế hệ mới, tiên phong ứng dụng đồ họa 3D thời gian thực, AI thích ứng và hạ tầng đám mây hiệu năng cao.
                     </p>
+
                     <div class="server-status-pill">
-                        <span class="status-dot-pulse"></span>
-                        <span>MÁY CHỦ BETA: <strong class="status-green">HOẠT ĐỘNG</strong> (Ping: 18ms)</span>
+                        <span class="status-dot"></span>
+                        <span>HỆ THỐNG MÁY CHỦ: <strong class="text-emerald">HOẠT ĐỘNG</strong> (Ping: 18ms)</span>
+                    </div>
+
+                    <div class="footer-socials">
+                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="facebook" aria-label="Facebook">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="youtube" aria-label="YouTube">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="discord" aria-label="Discord">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286z"/></svg>
+                        </a>
+                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="steam" aria-label="Steam">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg>
+                        </a>
                     </div>
                 </div>
 
+                <!-- Navigation Columns -->
                 <div class="footer-links-col">
-                    <h4 class="footer-heading">ĐIỀU HƯỚNG</h4>
+                    <h4 class="footer-heading">CÔNG TY</h4>
                     <ul class="footer-links-list">
                         <li><a href="#hero">Trang Chủ</a></li>
                         <li><a href="#about">Về VIBIO Studio</a></li>
-                        <li><a href="#game">Dead Island Survival</a></li>
-                        <li><a href="#features">Tính Năng Độc Quyền</a></li>
-                        <li><a href="#specs">Cấu Hình Đề Nghị</a></li>
+                        <li><a href="#core-tech">Năng Lực R&amp;D</a></li>
+                        <li><a href="#devlogs">Nhật Ký Kỹ Thuật</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-links-col">
-                    <h4 class="footer-heading">CỘNG ĐỒNG SỐNG SÓT</h4>
+                    <h4 class="footer-heading">SẢN PHẨM &amp; GIẢI PHÁP</h4>
                     <ul class="footer-links-list">
-                        <li><a href="javascript:void(0)" class="community-trigger" data-type="discord">Máy chủ Discord (48k+)</a></li>
-                        <li><a href="javascript:void(0)" class="community-trigger" data-type="steam">Nhóm Steam Community</a></li>
-                        <li><a href="javascript:void(0)" class="community-trigger" data-type="youtube">Kênh YouTube Chính Thức</a></li>
-                        <li><a href="javascript:void(0)" class="community-trigger" data-type="facebook">Hội Game Thủ Việt Nam</a></li>
+                        <li><a href="#products">Dead Island Survival</a></li>
+                        <li><a href="#core-tech">VIBIO 3D Engine™</a></li>
+                        <li><a href="#features">VIBIO Neural Swarm AI</a></li>
+                        <li><a href="#systems">Hệ Thống Chuyên Sâu</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-links-col">
-                    <h4 class="footer-heading">CÔNG NGHỆ VIBIO</h4>
-                    <p class="tech-stack-desc">
-                        Xây dựng trên nền tảng <strong>ASP.NET Core .NET 10</strong>, đồ họa âm thanh thời gian thực Web Audio API, và VIBIO Horror Engine độc quyền.
-                    </p>
-                    <div class="rating-badge">
-                        <span class="star-rating">★★★★★</span>
-                        <span>4.9 / 5.0 (150,000+ Bình chọn)</span>
-                    </div>
+                    <h4 class="footer-heading">HỖ TRỢ &amp; TÀI NGUYÊN</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#subscribe">Cổng Early Access</a></li>
+                        <li><a href="#specs">Cấu Hình Hệ Thống</a></li>
+                        <li><a href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3" target="_blank" rel="noopener noreferrer">Tải Bản Cài Đặt (.7z)</a></li>
+                        <li><a href="javascript:void(0)" class="community-trigger" data-type="support">Trung Tâm Hỗ Trợ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tech Stack Badges Pill Bar -->
+            <div class="footer-tech-bar">
+                <div class="tech-pill">
+                    <span class="dot-blue"></span>
+                    <span>VIBIO 3D ENGINE v3.2</span>
+                </div>
+                <div class="tech-pill">
+                    <span class="dot-cyan"></span>
+                    <span>ASP.NET CORE .NET 10</span>
+                </div>
+                <div class="tech-pill">
+                    <span class="dot-indigo"></span>
+                    <span>DIRECTX 12 ULTIMATE</span>
+                </div>
+                <div class="tech-pill">
+                    <span class="dot-emerald"></span>
+                    <span>CLOUD CLUSTER: ONLINE</span>
                 </div>
             </div>
 
             <div class="footer-bottom">
                 <div class="copyright-text">
-                    &copy; 2026 <strong>VIBIO TECHNOLOGY</strong>. Bảo lưu mọi quyền. DEAD ISLAND SURVIVAL™ là tài sản trí tuệ của VIBIO Technology.
+                    &copy; 2026 <strong>VIBIO TECHNOLOGY</strong>. Bảo lưu mọi quyền. Dead Island Survival™ là sản phẩm thuộc sở hữu trí tuệ của VIBIO Technology.
                 </div>
                 <div class="footer-sub-links">
                     <a href="javascript:void(0)">Chính Sách Bảo Mật</a>
                     <span>•</span>
                     <a href="javascript:void(0)">Điều Khoản Dịch Vụ</a>
                     <span>•</span>
-                    <a href="javascript:void(0)">Liên Hệ Hỗ Trợ</a>
+                    <a href="javascript:void(0)">Tiêu Chuẩn Kỹ Thuật</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Video Modal / Trailer Preview -->
-    <div class="modal-overlay" id="trailerModal">
-        <div class="modal-content">
-            <button class="modal-close" id="btnModalClose">&times;</button>
+    <!-- Product Teaser / Engine Showcase Modal -->
+    <div class="modal-overlay" id="trailerModal" aria-hidden="true">
+        <div class="modal-content glass-panel">
+            <button class="modal-close" id="btnModalClose" aria-label="Đóng">&times;</button>
             <div class="modal-header">
-                <h3>🎬 DEAD ISLAND SURVIVAL - OFFICIAL GAMEPLAY TEASER</h3>
-                <span class="badge-outlast">VIBIO ENGINE RECORDING</span>
+                <div class="modal-title-group">
+                    <span class="modal-badge">VIBIO 3D ENGINE // REAL-TIME RENDER</span>
+                    <h3>DEAD ISLAND SURVIVAL — OFFICIAL PRODUCT TEASER</h3>
+                </div>
             </div>
             <div class="modal-video-box">
-                <div class="modal-video-bg">
-                    <div class="camcorder-preview-screen">
-                        <div class="preview-noise"></div>
-                        <div class="preview-glitch-text">
-                            [TÍN HIỆU TRINH SÁT DEAD ISLAND SURVIVAL]
-                            <p class="preview-warning">CẢNH BÁO: TẬP TIN CHỨA HÌNH ẢNH KINH DỊ MẠNH</p>
-                            <p class="preview-loc">TỌA ĐỘ: HÒN ĐẢO BIỆT LẬP VIBIO - KHU NHÀ HOANG 04</p>
-                            <div class="loading-wave">
-                                <span></span><span></span><span></span><span></span>
+                <div class="modal-video-bg" style="background-image: url('@Url.Content("~/images/background.jpg")');">
+                    <div class="engine-preview-overlay">
+                        <div class="engine-hud-top">
+                            <span>RENDER PIPELINE: 4K RAY TRACING</span>
+                            <span>FPS: 144.0</span>
+                            <span>LATENCY: 6.8ms</span>
+                        </div>
+                        <div class="engine-center-callout">
+                            <div class="callout-tag">VIBIO TECHNOLOGY FLAGSHIP SHOWCASE</div>
+                            <h4>TRẢI NGHIỆM ĐỒ HỌA ÁNH SÁNG THỂ TÍCH &amp; AI THỜI GIAN THỰC</h4>
+                            <p>Tải xuống bản phát hành thử nghiệm (.7z) để trải nghiệm trực tiếp toàn bộ công nghệ của VIBIO.</p>
+                            <div class="modal-cta-row">
+                                <a href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn-primary-glow">
+                                    <span>Tải Bản Phát Hành (.7z)</span>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -278,7 +280,7 @@
 
         const app = initializeApp(firebaseConfig);
         const analytics = getAnalytics(app);
-        console.log("%c[FIREBASE]%c Initialized successfully for vibiotechnology-dis", "color: #ffca28; font-weight: bold;", "color: #00ff66;");
+        console.log("%c[VIBIO CLOUD]%c Firebase Telemetry Initialized", "color: #38bdf8; font-weight: bold;", "color: #10b981;");
     </script>
 </body>
 </html>

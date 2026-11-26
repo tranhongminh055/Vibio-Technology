@@ -3,487 +3,846 @@
     ViewData["Title"] = "Trang Chủ";
 }
 
-<!-- HERO SECTION -->
+<!-- ==========================================================================
+     1. HERO SECTION: VIBIO TECHNOLOGY STUDIO & FLAGSHIP ECOSYSTEM
+     ========================================================================== -->
 <section class="hero-section" id="hero">
-    <div class="container hero-container">
-        <!-- Game Status Indicator Badge -->
-        <div class="hero-cam-badge animate-fade-in">
-            <span class="badge-pulse-indicator"></span>
-            <span class="badge-label">VIBIO TECHNOLOGY PRESENTS // CLASSIFIED FOOTAGE</span>
-            <span class="cam-battery-pill">IR ON-DEMAND</span>
-        </div>
-
-        <!-- Main Title with Glitch Animation & Horror Typography -->
-        <div class="hero-title-group">
-            <h1 class="hero-glitch-title" data-text="DEAD ISLAND">
-                <span class="glitch-word word-dead">DEAD ISLAND</span>
-                <span class="glitch-word word-survival">SURVIVAL</span>
-            </h1>
-            <p class="hero-tagline">
-                @Model.Tagline
-            </p>
-        </div>
-
-        <p class="hero-description">
-            Bước qua cánh cổng rỉ sét của biệt thự hòn đảo biệt lập. Trang bị vũ khí tự chế và đèn pin còn ít ỏi pin, đối đầu với bầy đàn zombie biến dị khát máu và giải mã âm mưu thí nghiệm ngầm của tập đoàn cổ xưa.
-        </p>
-
-        <!-- Interactive Control Dock -->
-        <div class="hero-cam-controls-panel">
-            <div class="panel-header">
-                <span class="panel-title">⚡ BẢNG ĐIỀU KHIỂN DEAD ISLAND</span>
-                <span class="panel-status" id="hudNvStatus">CHẾ ĐỘ THƯỜNG</span>
-            </div>
-            <div class="controls-action-grid">
-                <button type="button" class="ctrl-btn ctrl-btn-nv" id="btnHeroNightVision">
-                    <span class="ctrl-icon">👁️</span>
-                    <span class="ctrl-text">
-                        <strong>BẬT NIGHT VISION</strong>
-                        <small>Chế độ nhìn đêm hồng ngoại</small>
-                    </span>
-                </button>
-
-                <button type="button" class="ctrl-btn ctrl-btn-audio" id="btnHeroAudio">
-                    <span class="ctrl-icon">🔊</span>
-                    <span class="ctrl-text">
-                        <strong id="heroAudioTitle">BẬT ÂM THANH KINH DỊ</strong>
-                        <small>Tiếng drone rùng rợn thời gian thực</small>
-                    </span>
-                </button>
-
-                <button type="button" class="ctrl-btn ctrl-btn-glitch" id="btnHeroGlitch">
-                    <span class="ctrl-icon">⚡</span>
-                    <span class="ctrl-text">
-                        <strong>TẠO NHIỄU SÓNG</strong>
-                        <small>Rung lắc camera & Glitch RGB</small>
-                    </span>
-                </button>
-
-                <button type="button" class="ctrl-btn ctrl-btn-trailer" id="btnHeroTrailer">
-                    <span class="ctrl-icon">🎬</span>
-                    <span class="ctrl-text">
-                        <strong>XEM TEASER TRAILER</strong>
-                        <small>Đoạn phim trinh sát 4K</small>
-                    </span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Primary Action Callouts -->
-        <div class="hero-cta-group">
-            <a href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3" target="_blank" rel="noopener noreferrer" class="btn-primary-horror" title="Tải file nén game .7z (Giải nén bằng 7-Zip / WinRAR)">
-                <span class="btn-inner">
-                    <span class="btn-icon">📥</span>
-                    <span class="btn-title">TẢI GAME BẢN NÉN (.7Z)</span>
-                </span>
-                <span class="btn-pulse-glow"></span>
-            </a>
-            <a href="#subscribe" class="btn-secondary-horror">
-                <span class="btn-inner">
-                    <span class="btn-icon">☣</span>
-                    <span class="btn-title">NHẬN MÃ BETA</span>
-                </span>
-            </a>
-            <a href="#game" class="btn-secondary-horror">
-                <span class="btn-inner">
-                    <span class="btn-icon">📖</span>
-                    <span class="btn-title">CỐT TRUYỆN</span>
-                </span>
-            </a>
-        </div>
-
-        <!-- Live Server & Game Statistics Bar -->
-        <div class="hero-stats-deck">
-            <div class="stat-card">
-                <div class="stat-value" id="statSurvivors" data-target="@Model.ActivePlayers">168,950+</div>
-                <div class="stat-caption">NGƯỜI SỐNG SÓT ĐĂNG KÝ</div>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-card">
-                <div class="stat-value">@Model.Rating / 5.0</div>
-                <div class="stat-caption">ĐÁNH GIÁ CHUYÊN MÔN</div>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-card">
-                <div class="stat-value">@Model.TotalMissions+</div>
-                <div class="stat-caption">NHIỆM VỤ SINH TỬ</div>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-card">
-                <div class="stat-value">4 NGƯỜI</div>
-                <div class="stat-caption">CO-OP CHIẾN DỊCH</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mouse Scroll Down Hint -->
-    <a href="#about" class="hero-scroll-cue">
-        <span class="cue-mouse">
-            <span class="cue-wheel"></span>
-        </span>
-        <span class="cue-text">CUỘN ĐỂ KHÁM PHÁ</span>
-    </a>
-</section>
-
-<!-- SECTION: ABOUT VIBIO TECHNOLOGY -->
-<section class="section-horror section-about" id="about">
     <div class="container">
-        <div class="section-title-wrap">
-            <div class="section-pre-title">THƯƠNG HIỆU & CÔNG NGHỆ</div>
-            <h2 class="section-main-title">VIBIO TECHNOLOGY STUDIO</h2>
-            <div class="section-blood-line"></div>
-            <p class="section-lead-desc">
-                VIBIO Technology là studio phát triển game chuyên nghiệp tại Việt Nam, tập trung vào các trải nghiệm nhập vai sinh tồn kinh dị đỉnh cao với công nghệ đồ họa thế hệ mới và mô phỏng vật lý chân thực.
-            </p>
+        <div class="hero-grid">
+            <!-- Left Column: Brand Statement & CTAs -->
+            <div class="hero-content reveal-item">
+                <div class="eyebrow-badge">
+                    <span class="eyebrow-dot"></span>
+                    <span class="cipher-text" data-text="VIBIO TECHNOLOGY // NEXT-GEN SOFTWARE & GAME STUDIO">VIBIO TECHNOLOGY // NEXT-GEN SOFTWARE &amp; GAME STUDIO</span>
+                </div>
+
+                <h1 class="hero-display-title">
+                    <span class="title-white">KIẾN TẠO</span> <span class="title-gradient-blue">CÔNG</span><br />
+                    <span class="title-gradient-cyan">NGHỆ &amp; TRẢI NGHIỆM</span><br />
+                    <span class="title-gradient-soft">TƯƠNG TÁC THẾ HỆ</span><br />
+                    <span class="title-white">MỚI</span>
+                </h1>
+
+                <p class="hero-lead">
+                    <strong>VIBIO TECHNOLOGY</strong> là studio tiên phong nghiên cứu, phát triển Engine đồ họa 3D thời gian thực, giải pháp AI thích ứng và kiến tạo hệ sinh thái sản phẩm giải trí tương tác đa nền tảng với hiệu năng vượt trội.
+                </p>
+
+                <div class="hero-cta-row">
+                    <a href="#products" class="btn-primary-glow">
+                        <span>Khám Phá Sản Phẩm</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column: 3D Isometric Tech Core & Floating Telemetry / Product Cards -->
+            <div class="hero-visual-stage reveal-item" style="--delay: 0.15s;">
+                <div class="core-ambient-orb"></div>
+
+                <!-- Floating Telemetry Card (Top-Left) -->
+                <div class="floating-telemetry-card glass-panel tilt-card">
+                    <div class="telemetry-header">
+                        <span class="telemetry-title">ENGINE TELEMETRY</span>
+                        <span class="telemetry-live"><span class="live-dot"></span>REAL-TIME</span>
+                    </div>
+                    <div class="telemetry-metrics">
+                        <div class="fps-readout">
+                            <span class="fps-num" id="liveFpsCounter">240</span>
+                            <span class="fps-unit">FPS</span>
+                        </div>
+                        <span class="frame-time">4.1ms Frame</span>
+                    </div>
+                    <div class="telemetry-chart">
+                        <svg viewBox="0 0 220 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="waveform-svg">
+                            <defs>
+                                <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="56" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38BDF8" stop-opacity="0.42" />
+                                    <stop offset="1" stop-color="#3B82F6" stop-opacity="0.0" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M0 42 C20 36, 35 18, 55 24 C75 30, 90 10, 110 16 C130 22, 145 8, 165 14 C185 20, 200 6, 220 12 L220 56 L0 56 Z" fill="url(#waveFill)" />
+                            <path d="M0 42 C20 36, 35 18, 55 24 C75 30, 90 10, 110 16 C130 22, 145 8, 165 14 C185 20, 200 6, 220 12" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" class="wave-line-path" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Center 3D Isometric VIBIO Tech Cube -->
+                <div class="isometric-cube-container" id="techCoreCube">
+                    <div class="orbit-ring orbit-ring-1"></div>
+                    <div class="orbit-ring orbit-ring-2"></div>
+                    <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-cube-svg">
+                        <defs>
+                            <linearGradient id="cubeTop" x1="50" y1="40" x2="210" y2="130" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#60A5FA" />
+                                <stop offset="1" stop-color="#3B82F6" />
+                            </linearGradient>
+                            <linearGradient id="cubeLeft" x1="50" y1="85" x2="130" y2="225" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#2563EB" />
+                                <stop offset="1" stop-color="#1D4ED8" />
+                            </linearGradient>
+                            <linearGradient id="cubeRight" x1="130" y1="130" x2="210" y2="225" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#4F46E5" />
+                                <stop offset="1" stop-color="#312E81" />
+                            </linearGradient>
+                            <filter id="coreGlow" x="-30%" y="-30%" width="160%" height="160%">
+                                <feGaussianBlur stdDeviation="10" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                        </defs>
+                        <!-- Base Grid Shadow -->
+                        <polygon points="130,242 220,192 130,142 40,192" fill="rgba(56, 189, 248, 0.08)" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1" stroke-dasharray="4 4" />
+                        <!-- Cube Faces -->
+                        <polygon points="130,45 212,92 130,139 48,92" fill="url(#cubeTop)" opacity="0.92" stroke="#93C5FD" stroke-width="1.5" />
+                        <polygon points="48,92 130,139 130,225 48,178" fill="url(#cubeLeft)" opacity="0.9" stroke="#60A5FA" stroke-width="1.2" />
+                        <polygon points="130,139 212,92 212,178 130,225" fill="url(#cubeRight)" opacity="0.92" stroke="#818CF8" stroke-width="1.2" />
+                        <!-- Inner Circuit Lines -->
+                        <line x1="130" y1="45" x2="130" y2="139" stroke="rgba(255,255,255,0.35)" stroke-width="1" />
+                        <line x1="89" y1="68" x2="171" y2="115" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
+                        <!-- Glowing Core Apex -->
+                        <circle cx="130" cy="92" r="10" fill="#E0F2FE" filter="url(#coreGlow)" class="cube-pulse-node" />
+                        <circle cx="130" cy="92" r="5" fill="#FFFFFF" />
+                    </svg>
+                </div>
+
+                <!-- Floating Flagship Product Mini-Card (Bottom-Right) -->
+                <a href="#products" class="floating-product-card glass-panel tilt-card">
+                    <div class="fp-thumb" style="background-image: url('@Url.Content("~/images/background.jpg")');">
+                        <span class="fp-badge">FLAGSHIP PRODUCT</span>
+                    </div>
+                    <div class="fp-footer">
+                        <div class="fp-info">
+                            <span class="fp-label">VIBIO ORIGINAL IP</span>
+                            <h4 class="fp-title">@Model.GameTitle</h4>
+                        </div>
+                        <span class="fp-action-btn" title="Khám phá sản phẩm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+            </div>
         </div>
 
-        <div class="about-pillars-grid">
-            <div class="pillar-card hover-tilt">
-                <div class="pillar-icon">🎮</div>
-                <h3 class="pillar-title">VIBIO Horror Engine™</h3>
-                <p class="pillar-desc">
-                    Hệ thống đồ họa kinh dị độc quyền với hiệu ứng ánh sáng thể tích, sương mù động, nhiễu hạt phim độc đáo và chuyển động camera rất thực tế.
-                </p>
-                <div class="pillar-meta">Công nghệ cốt lõi VIBIO</div>
+        <!-- Studio Telemetry & Achievement Bar -->
+        <div class="hero-metrics-bar glass-panel reveal-item" style="--delay: 0.25s;" id="about">
+            <div class="metric-item">
+                <div class="metric-value">
+                    <span class="counter-num" data-target="@Model.ActivePlayers">168,950</span><span>+</span>
+                </div>
+                <div class="metric-label">NGƯỜI DÙNG HỆ SINH THÁI</div>
             </div>
 
-            <div class="pillar-card hover-tilt">
-                <div class="pillar-icon">🧟</div>
-                <h3 class="pillar-title">Hệ Thống Trí Tuệ Nhân Tạo Bầy Đàn</h3>
-                <p class="pillar-desc">
-                    AI Zombie thế hệ mới nhận biết tiếng động, ánh đèn pin và chuyển động của người chơi theo thời gian thực. Chúng biết phục kích, bao vây và gọi đàn khi bạn bị dồn vào đường cùng.
-                </p>
-                <div class="pillar-meta">Hành vi thích ứng 360°</div>
+            <div class="metric-divider"></div>
+
+            <div class="metric-item">
+                <div class="metric-value">
+                    <span>@Model.Rating</span><span class="metric-star">★</span>
+                </div>
+                <div class="metric-label">ĐÁNH GIÁ CHẤT LƯỢNG</div>
             </div>
 
-            <div class="pillar-card hover-tilt">
-                <div class="pillar-icon">🌐</div>
-                <h3 class="pillar-title">Nền Tảng ASP.NET Core Siêu Tốc</h3>
-                <p class="pillar-desc">
-                    Hạ tầng máy chủ nhiều người chơi xây dựng trên kiến trúc .NET 10 hiệu năng cao, độ trễ cực thấp (sub-20ms) và đồng bộ trạng thái thế giới mở không giới hạn.
-                </p>
-                <div class="pillar-meta">Độ trễ thấp & bảo mật cao</div>
-            </div>
-        </div>
-    </div>
-</section>
+            <div class="metric-divider"></div>
 
-<!-- SECTION: GAME SHOWCASE -->
-<section class="section-horror section-game" id="game">
-    <div class="container">
-        <div class="section-title-wrap">
-            <div class="section-pre-title">TIÊU ĐIỂM SẢN PHẨM</div>
-            <h2 class="section-main-title">DEAD ISLAND SURVIVAL</h2>
-            <div class="section-blood-line"></div>
-            <p class="section-lead-desc">
-                Nơi ranh giới giữa sự sống và cái chết chỉ cách nhau một nhát rìu và vài viên đạn cuối cùng.
-            </p>
-        </div>
-
-        <div class="game-dossier-wrapper">
-            <div class="dossier-image-frame">
-                <img src="@Url.Content("~/images/background.jpg")" alt="Dead Island Survival Mansion" class="dossier-img" id="dossierImg">
-                <div class="dossier-frame-overlay"></div>
-                <div class="dossier-stamp">VIBIO CLASSIFIED</div>
-                <div class="dossier-lens-hud">
-                    <span>FOCAL: 28MM</span>
-                    <span>ISO: 6400</span>
-                    <span>REC: 00:48:19</span>
+            <div class="metric-item">
+                <div class="metric-value">
+                    <span class="counter-num" data-target="24">24</span>
                 </div>
+                <div class="metric-label">MODULE R&amp;D ĐỘC QUYỀN</div>
             </div>
 
-            <div class="dossier-details">
-                <div class="dossier-tags">
-                    <span class="tag-pill tag-danger">SURVIVAL HORROR</span>
-                    <span class="tag-pill tag-warning">OPEN WORLD</span>
-                    <span class="tag-pill tag-info">UNREAL AUDIO</span>
-                </div>
+            <div class="metric-divider"></div>
 
-                <h3 class="dossier-heading">Cơn Ác Mộng Tại Dinh Thự Đảo Hoang</h3>
-                <p class="dossier-paragraph">
-                    Một hòn đảo nhiệt đới từng bị xóa tên khỏi bản đồ quốc tế bỗng phát đi tín hiệu khẩn cấp bí ẩn. Bạn vào vai người sống sót cuối cùng, trang bị vũ khí tự chế và đèn pin để thâm nhập vào khu dinh thự cổ và phòng thí nghiệm ngầm bỏ hoang.
-                </p>
-                <p class="dossier-paragraph">
-                    Bóng tối dày đặc, tiếng gầm gừ vang vọng trong hành lang, và năng lượng pin sụt giảm từng giây. Bạn sẽ chọn chiến đấu để sinh tồn hay trốn chạy trong sợ hãi tột cùng?
-                </p>
-
-                <div class="dossier-specs-list">
-                    <div class="spec-row">
-                        <span class="spec-name">Thể loại:</span>
-                        <span class="spec-val">Sinh Tồn Kinh Dị Tâm Lý / Góc Nhìn Thứ Nhất (FPS)</span>
-                    </div>
-                    <div class="spec-row">
-                        <span class="spec-name">Động cơ đồ họa:</span>
-                        <span class="spec-val">VIBIO Horror Engine v3.2</span>
-                    </div>
-                    <div class="spec-row">
-                        <span class="spec-name">Chế độ chơi:</span>
-                        <span class="spec-val">Chiến dịch Đơn (Single-player) & Co-Op 4 Người</span>
-                    </div>
-                    <div class="spec-row">
-                        <span class="spec-name">Nền tảng hỗ trợ:</span>
-                        <span class="spec-val">PC (Steam), PlayStation 5, Xbox Series X, Cloud Mobile</span>
-                    </div>
+            <div class="metric-item">
+                <div class="metric-value metric-platforms">
+                    <span>PC · PS5 · Xbox</span>
+                    <small>Cloud Mobile</small>
                 </div>
+                <div class="metric-label">HỖ TRỢ ĐA NỀN TẢNG</div>
+            </div>
 
-                <div class="dossier-action-bar">
-                    <a href="#features" class="btn-horror-sm">Xem Các Tính Năng Đột Phá &rarr;</a>
+            <div class="metric-divider"></div>
+
+            <div class="metric-item">
+                <div class="metric-value text-cyan">
+                    <span>99.98%</span>
                 </div>
+                <div class="metric-label">CLOUD UPTIME</div>
+            </div>
+
+            <div class="metric-divider"></div>
+
+            <div class="metric-item">
+                <div class="metric-value text-cyan">
+                    <span>&lt;18ms</span>
+                </div>
+                <div class="metric-label">ĐỘ TRỄ MÁY CHỦ</div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- SECTION: GAME FEATURES -->
-<section class="section-horror section-features" id="features">
+<!-- ==========================================================================
+     2. CORE TECHNOLOGIES SECTION: NĂNG LỰC CÔNG NGHỆ LÕI CỦA VIBIO (BENTO GRID)
+     ========================================================================== -->
+<section class="section-block section-core-tech" id="core-tech">
     <div class="container">
-        <div class="section-title-wrap">
-            <div class="section-pre-title">TÍNH NĂNG ĐỘT PHÁ</div>
-            <h2 class="section-main-title">TRẢI NGHIỆM ĐỈNH CAO</h2>
-            <div class="section-blood-line"></div>
+        <div class="section-split-header reveal-item">
+            <div class="split-header-left">
+                <div class="section-eyebrow">KIẾN TRÚC &amp; NĂNG LỰC R&amp;D</div>
+                <h2 class="section-heading">
+                    Năng Lực <span class="text-gradient-blue">Công Nghệ Lõi của</span><br />
+                    VIBIO
+                </h2>
+            </div>
+            <div class="split-header-right">
+                <p class="section-subtext">
+                    Mỗi sản phẩm của VIBIO Technology được vận hành bởi hệ thống Engine đồ họa 3D tự phát triển, trí tuệ nhân tạo hành vi thích ứng và hạ tầng máy chủ đám mây .NET 10 tốc độ cao, mang lại trải nghiệm chân thực và ổn định tuyệt đối.
+                </p>
+            </div>
         </div>
 
-        <div class="features-cards-grid">
+        <!-- Bento Grid -->
+        <div class="bento-tech-grid">
+            <!-- Large Left Card: VIBIO 3D & Atmospheric Engine -->
+            <div class="bento-card bento-card-large glass-panel spotlight-card reveal-item">
+                <div class="bento-card-top">
+                    <div class="tech-icon-box icon-blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <span class="bento-tag">CORE ENGINE v3.2</span>
+                </div>
+
+                <h3 class="bento-title">VIBIO 3D &amp; Atmospheric Engine™</h3>
+                <p class="bento-desc">
+                    Hệ thống kết xuất đồ họa thời gian thực độc quyền với ánh sáng thể tích (Volumetric Lighting), sương mù động đa lớp, hạt vật lý GPU và hiệu ứng hậu kỳ điện ảnh tối ưu hóa cho phần cứng thế hệ mới.
+                </p>
+
+                <div class="bento-meters">
+                    <div class="meter-group">
+                        <div class="meter-label">
+                            <span>Hiệu suất kết xuất Ray-Traced Lighting</span>
+                            <span class="meter-val">98%</span>
+                        </div>
+                        <div class="meter-track">
+                            <div class="meter-fill fill-blue" data-width="98%"></div>
+                        </div>
+                    </div>
+
+                    <div class="meter-group">
+                        <div class="meter-label">
+                            <span>Mô phỏng sương mù thể tích &amp; hạt môi trường</span>
+                            <span class="meter-val">95%</span>
+                        </div>
+                        <div class="meter-track">
+                            <div class="meter-fill fill-cyan" data-width="95%"></div>
+                        </div>
+                    </div>
+
+                    <div class="meter-group">
+                        <div class="meter-label">
+                            <span>Tối ưu hóa đa luồng CPU / GPU Pipeline</span>
+                            <span class="meter-val">99%</span>
+                        </div>
+                        <div class="meter-track">
+                            <div class="meter-fill fill-indigo" data-width="99%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top-Right Card: VIBIO Neural Swarm AI -->
+            <div class="bento-card glass-panel spotlight-card reveal-item" style="--delay: 0.1s;">
+                <div class="bento-card-top">
+                    <div class="tech-icon-box icon-indigo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </div>
+                    <!-- Neural Network Mini SVG -->
+                    <svg width="78" height="36" viewBox="0 0 78 36" fill="none" class="neural-mini-graphic">
+                        <line x1="12" y1="18" x2="38" y2="8" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" />
+                        <line x1="12" y1="18" x2="38" y2="28" stroke="rgba(99,102,241,0.4)" stroke-width="1.2" />
+                        <line x1="38" y1="8" x2="66" y2="14" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" />
+                        <line x1="38" y1="28" x2="66" y2="22" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" />
+                        <circle cx="12" cy="18" r="3.5" fill="#38BDF8" />
+                        <circle cx="38" cy="8" r="3" fill="#6366F1" />
+                        <circle cx="38" cy="28" r="3" fill="#60A5FA" />
+                        <circle cx="66" cy="14" r="3.5" fill="#38BDF8" />
+                        <circle cx="66" cy="22" r="2.5" fill="#818CF8" />
+                    </svg>
+                </div>
+
+                <h3 class="bento-title">VIBIO Neural Swarm AI</h3>
+                <p class="bento-desc">
+                    Trí tuệ nhân tạo điều khiển tác nhân độc lập nhận diện âm thanh, ánh sáng và địa hình theo thời gian thực để phối hợp chiến thuật 360°.
+                </p>
+
+                <div class="bento-chip-list">
+                    <span class="tech-chip">Behavior Tree 360°</span>
+                    <span class="tech-chip">Acoustic Sensing</span>
+                    <span class="tech-chip">Dynamic Pathfinding</span>
+                </div>
+            </div>
+
+            <!-- Bottom-Right Card: Cloud .NET 10 Infrastructure -->
+            <div class="bento-card glass-panel spotlight-card reveal-item" style="--delay: 0.2s;">
+                <div class="bento-card-top">
+                    <div class="tech-icon-box icon-cyan">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <span class="bento-tag tag-emerald">SUB-18MS LATENCY</span>
+                </div>
+
+                <h3 class="bento-title">Hạ Tầng Cloud .NET 10 Hiệu Năng Cao</h3>
+                <p class="bento-desc">
+                    Kiến trúc máy chủ nhiều người chơi xây dựng trên nền tảng ASP.NET Core .NET 10, đồng bộ hóa trạng thái thế giới mở với độ trễ cực thấp.
+                </p>
+
+                <div class="meter-group" style="margin-top: auto;">
+                    <div class="meter-label">
+                        <span>Độ ổn định cụm máy chủ &amp; bảo mật</span>
+                        <span class="meter-val text-emerald">99.98%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill fill-emerald" data-width="99.9%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Full-Width Pipeline Efficiency Bar -->
+            <div class="bento-pipeline-bar glass-panel reveal-item" style="--delay: 0.25s;">
+                <div class="pipeline-info">
+                    <span class="pipeline-dot"></span>
+                    <span class="pipeline-title">HIỆU SUẤT ĐỒNG BỘ HỆ SINH THÁI VIBIO ENGINE &amp; CLOUD</span>
+                </div>
+                <div class="pipeline-track">
+                    <div class="pipeline-fill" data-width="96%"></div>
+                </div>
+                <div class="pipeline-stats">
+                    <span>99.4% Optimization</span>
+                    <span>•</span>
+                    <span class="text-cyan">Zero-Latency Sync</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     3. FLAGSHIP PRODUCT SHOWCASE: DEAD ISLAND SURVIVAL
+     ========================================================================== -->
+<section class="section-block section-product-spotlight" id="products">
+    <div class="container">
+        <div class="product-showcase-shell glass-panel reveal-item" id="game">
+            <!-- Left Artwork Frame -->
+            <div class="product-visual-col">
+                <div class="product-art-wrapper">
+                    <img src="@Url.Content("~/images/background.jpg")" alt="@Model.GameTitle - VIBIO Flagship Product" class="product-art-img" />
+                    <div class="product-art-gradient"></div>
+
+                    <div class="product-top-badges">
+                        <span class="ip-badge">
+                            <span class="ip-dot"></span>
+                            VIBIO ORIGINAL IP // @Model.ReleaseYear
+                        </span>
+                    </div>
+
+                    <div class="product-bottom-overlay">
+                        <h2 class="product-art-title">
+                            Dead Island <span class="text-gradient-crimson">Survival</span>
+                        </h2>
+                        <p class="product-art-sub">
+                            @Model.Tagline — Phát triển &amp; phát hành bởi VIBIO Technology
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Product Commercial Specs & Details -->
+            <div class="product-details-col">
+                <div class="product-eyebrow">SẢN PHẨM THƯƠNG MẠI CHỦ LỰC // FLAGSHIP TITLE</div>
+
+                <div class="product-genre-pills">
+                    <span class="genre-pill pill-active-crimson">Survival Horror</span>
+                    <span class="genre-pill">Open World</span>
+                    <span class="genre-pill">Co-Op @Model.CoOpMaxPlayers Người</span>
+                    <span class="genre-pill">VIBIO 3D Engine</span>
+                </div>
+
+                <p class="product-description">
+                    Một hòn đảo biệt lập phát đi tín hiệu khẩn cấp bí ẩn. Bước qua cánh cổng dinh thự cổ, ứng dụng hệ thống vũ khí vật lý tự chế và nguồn sáng giới hạn để sinh tồn trước bầy đàn zombie biến dị được điều khiển bởi <strong>VIBIO Neural Swarm AI</strong>.
+                </p>
+
+                <!-- Technical Specs Table -->
+                <div class="product-specs-box">
+                    <div class="p-spec-row">
+                        <span class="p-spec-key">Nhà phát triển:</span>
+                        <span class="p-spec-val">@Model.StudioName</span>
+                    </div>
+                    <div class="p-spec-row">
+                        <span class="p-spec-key">Động cơ đồ họa:</span>
+                        <span class="p-spec-val text-cyan">VIBIO 3D &amp; Atmospheric Engine v3.2</span>
+                    </div>
+                    <div class="p-spec-row">
+                        <span class="p-spec-key">Chế độ vận hành:</span>
+                        <span class="p-spec-val">Chiến dịch Đơn &amp; Co-Op @Model.CoOpMaxPlayers Người</span>
+                    </div>
+                    <div class="p-spec-row">
+                        <span class="p-spec-key">Quy mô nội dung:</span>
+                        <span class="p-spec-val">@Model.TotalMissions+ Nhiệm vụ &amp; Thế giới mở 36 km²</span>
+                    </div>
+                </div>
+
+                <!-- Supported Platforms Icons -->
+                <div class="product-platforms-row">
+                    <span class="platform-label">Nền tảng hỗ trợ:</span>
+                    <div class="platform-icons-list">
+                        <span class="plat-chip" title="PC (Windows / Steam)">PC</span>
+                        <span class="plat-chip" title="PlayStation 5">PS5</span>
+                        <span class="plat-chip" title="Xbox Series X|S">XBOX</span>
+                        <span class="plat-chip" title="Cloud Mobile">CLOUD</span>
+                    </div>
+                </div>
+
+                <!-- Product CTA Row -->
+                <div class="product-actions-row">
+                    <button type="button" class="btn-outline-sleek" id="btnHeroTrailer">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        <span>Xem Teaser Sản Phẩm</span>
+                    </button>
+
+                    <a href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-crimson-glow"
+                       title="Tải file nén sản phẩm .7z">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span>Tải Game Bản Nén (.7z)</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     4. BREAKTHROUGH FEATURES: CÔNG NGHỆ & TÍNH NĂNG ĐỘT PHÁ
+     ========================================================================== -->
+<section class="section-block section-features" id="features">
+    <div class="container">
+        <div class="section-center-header reveal-item">
+            <h2 class="section-heading">
+                Công Nghệ &amp; <span class="text-gradient-blue">Tính Năng Đột Phá</span>
+            </h2>
+            <p class="section-subtext">
+                Những công nghệ độc quyền và cơ chế gameplay tiên tiến được đội ngũ kỹ sư VIBIO Technology tích hợp trong sản phẩm
+            </p>
+        </div>
+
+        <div class="features-matrix-grid">
+            @{
+                var featureGlowClasses = new[] { "glow-blue", "glow-cyan", "glow-indigo", "glow-cyan", "glow-blue", "glow-emerald" };
+                int fIndex = 0;
+            }
             @foreach (var feat in Model.Features)
             {
-                <div class="feature-horror-card hover-glow">
-                    <div class="f-card-header">
-                        <div class="f-icon-circle">@feat.Icon</div>
-                        <span class="f-tag">@feat.Tag</span>
+                var glowClass = featureGlowClasses[fIndex % featureGlowClasses.Length];
+                <div class="feature-tech-card glass-panel spotlight-card reveal-item @glowClass" style="--delay: @(fIndex * 0.08)s;">
+                    <div class="ft-card-top">
+                        <div class="ft-icon-box">
+                            @switch (fIndex)
+                            {
+                                case 0:
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                                    break;
+                                case 1:
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                                    break;
+                                case 2:
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                                    break;
+                                case 3:
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path><path d="M12 12 2.1 10.5"></path></svg>
+                                    break;
+                                case 4:
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9"></path></svg>
+                                    break;
+                                default:
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    break;
+                            }
+                        </div>
+                        <span class="ft-module-num">0@(fIndex + 1)</span>
                     </div>
-                    <h3 class="f-card-title">@feat.Title</h3>
-                    <p class="f-card-desc">@feat.Description</p>
-                    <div class="f-card-footer">
-                        <span class="f-stat-badge">@feat.Stat</span>
-                        <span class="f-arrow">→</span>
+
+                    <h3 class="ft-title">@feat.Title</h3>
+                    <p class="ft-desc">@feat.Description</p>
+
+                    <div class="ft-footer">
+                        <span class="ft-badge">@feat.Tag</span>
+                        <span class="ft-stat">@feat.Stat</span>
                     </div>
                 </div>
+                fIndex++;
             }
         </div>
     </div>
 </section>
 
-<!-- SECTION: WEAPONS ARSENAL -->
-<section class="section-horror section-weapons" id="weapons">
+<!-- ==========================================================================
+     5. IN-DEPTH SYSTEM CATALOG: DANH MỤC HỆ THỐNG CHUYÊN SÂU (WEAPONS & CLASSES)
+     ========================================================================== -->
+<section class="section-block section-systems" id="systems">
     <div class="container">
-        <div class="section-title-wrap">
-            <div class="section-pre-title">KHO VŨ KHÍ SINH TỒN</div>
-            <h2 class="section-main-title">TRANG BỊ CHIẾN ĐẤU</h2>
-            <div class="section-blood-line"></div>
-            <p class="section-lead-desc">
-                Trong một thế giới đầy rẫy xác sống biến dị, mọi vật dụng trong tầm tay đều có thể trở thành vũ khí cứu mạng bạn.
-            </p>
-        </div>
-
-        <div class="weapons-grid">
-            @foreach (var wp in Model.Weapons)
-            {
-                <div class="weapon-item-card">
-                    <div class="wp-icon-stage">
-                        <span class="wp-icon">@wp.Icon</span>
-                        <span class="wp-category">@wp.Category</span>
-                    </div>
-                    <div class="wp-info">
-                        <h4 class="wp-name">@wp.Name</h4>
-                        <p class="wp-desc">@wp.Description</p>
-                        <div class="wp-stats-bars">
-                            <div class="wp-stat-bar-group">
-                                <div class="wp-stat-label">
-                                    <span>SÁT THƯƠNG:</span>
-                                    <span>@wp.Damage</span>
-                                </div>
-                                <div class="stat-progress">
-                                    <div class="progress-bar-fill" style="width: @(wp.Damage.Split('/')[0].Trim())%;"></div>
-                                </div>
-                            </div>
-                            <div class="wp-stat-bar-group">
-                                <div class="wp-stat-label">
-                                    <span>ĐẶC TÍNH:</span>
-                                    <span class="text-accent-red">@wp.Handling</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            }
-        </div>
-    </div>
-</section>
-
-<!-- SECTION: SURVIVOR CLASSES -->
-<section class="section-horror section-classes" id="classes">
-    <div class="container">
-        <div class="section-title-wrap">
-            <div class="section-pre-title">ĐỘI HÌNH SỐNG SÓT</div>
-            <h2 class="section-main-title">LỰA CHỌN NHÂN VẬT</h2>
-            <div class="section-blood-line"></div>
-        </div>
-
-        <div class="classes-grid">
-            @foreach (var sc in Model.SurvivorClasses)
-            {
-                <div class="class-card">
-                    <div class="class-card-header">
-                        <div class="class-avatar-symbol">👤</div>
-                        <div class="class-name-box">
-                            <h4 class="class-codename">@sc.CodeName</h4>
-                            <span class="class-role">@sc.Role</span>
-                        </div>
-                    </div>
-                    <div class="class-body">
-                        <div class="class-perk-row">
-                            <span class="perk-label">KỸ NĂNG ĐẶC BIỆT:</span>
-                            <p class="perk-text">@sc.SpecialAbility</p>
-                        </div>
-                        <div class="class-trait-row">
-                            <span class="perk-label">ĐẶC TÍNH NỔI TRỘI:</span>
-                            <span class="trait-badge">@sc.Trait</span>
-                        </div>
-                        <div class="class-survival-stat">
-                            <span>TỶ LỆ SỐNG SÓT:</span>
-                            <span class="survival-percent">@sc.SurvivalRate</span>
-                        </div>
-                    </div>
-                </div>
-            }
-        </div>
-    </div>
-</section>
-
-<!-- SECTION: DEV LOGS & NEWS -->
-<section class="section-horror section-devlogs" id="devlogs">
-    <div class="container">
-        <div class="section-title-wrap">
-            <div class="section-pre-title">NHẬT KÝ PHÁT TRIỂN</div>
-            <h2 class="section-main-title">BẢN CẬP NHẬT MỚI NHẤT</h2>
-            <div class="section-blood-line"></div>
-        </div>
-
-        <div class="devlogs-timeline">
-            @foreach (var log in Model.DevLogs)
-            {
-                <div class="timeline-entry">
-                    <div class="timeline-date-marker">
-                        <span class="marker-dot"></span>
-                        <span class="marker-date">@log.Date</span>
-                    </div>
-                    <div class="timeline-card">
-                        <div class="timeline-badge-row">
-                            <span class="badge-version">@log.Version</span>
-                            <span class="badge-tag">@log.Tag</span>
-                        </div>
-                        <h4 class="timeline-title">@log.Title</h4>
-                        <p class="timeline-summary">@log.Summary</p>
-                    </div>
-                </div>
-            }
-        </div>
-    </div>
-</section>
-
-<!-- SECTION: SYSTEM REQUIREMENTS -->
-<section class="section-horror section-specs" id="specs">
-    <div class="container">
-        <div class="section-title-wrap">
-            <div class="section-pre-title">THÔNG SỐ KỸ THUẬT</div>
-            <h2 class="section-main-title">CẤU HÌNH YÊU CẦU</h2>
-            <div class="section-blood-line"></div>
-        </div>
-
-        <div class="specs-grid">
-            <div class="spec-card">
-                <div class="spec-card-head">
-                    <span class="spec-level">CẤU HÌNH TỐI THIỂU (1080p 60FPS)</span>
-                </div>
-                <ul class="spec-items">
-                    <li><strong>Hệ điều hành:</strong> Windows 10 / 11 64-bit</li>
-                    <li><strong>Vi xử lý:</strong> Intel Core i5-8400 / AMD Ryzen 5 2600</li>
-                    <li><strong>Bộ nhớ RAM:</strong> 8 GB RAM</li>
-                    <li><strong>Card đồ họa:</strong> NVIDIA GTX 1060 (6GB) / AMD Radeon RX 580</li>
-                    <li><strong>DirectX:</strong> Phiên bản 12</li>
-                    <li><strong>Dung lượng ổ cứng:</strong> 45 GB còn trống (Khuyên dùng SSD)</li>
-                </ul>
+        <div class="systems-header-bar reveal-item" id="weapons">
+            <div class="systems-title-group">
+                <h2 class="section-heading">
+                    Danh Mục <span class="text-gradient-blue">Hệ Thống Chuyên Sâu</span>
+                </h2>
             </div>
 
-            <div class="spec-card spec-card-recommended">
-                <div class="spec-card-head">
-                    <span class="spec-level">CẤU HÌNH ĐỀ NGHỊ (2K/4K Ray Tracing)</span>
-                </div>
-                <ul class="spec-items">
-                    <li><strong>Hệ điều hành:</strong> Windows 11 64-bit</li>
-                    <li><strong>Vi xử lý:</strong> Intel Core i7-13700K / AMD Ryzen 7 7800X3D</li>
-                    <li><strong>Bộ nhớ RAM:</strong> 16 GB - 32 GB RAM</li>
-                    <li><strong>Card đồ họa:</strong> NVIDIA RTX 4070 (12GB) / AMD Radeon RX 7800 XT</li>
-                    <li><strong>DirectX:</strong> Phiên bản 12 Ultimate</li>
-                    <li><strong>Dung lượng ổ cứng:</strong> 45 GB SSD NVMe M.2 tốc độ cao</li>
-                </ul>
+            <!-- Interactive Tab Switcher -->
+            <div class="systems-tab-switcher" role="tablist" aria-label="Danh mục hệ thống sản phẩm">
+                <button type="button" class="sys-tab-btn active" data-target="tabWeapons" role="tab" aria-selected="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    <span>Hệ Thống Vũ Khí &amp; Vật Lý</span>
+                </button>
+                <button type="button" class="sys-tab-btn" data-target="tabClasses" role="tab" aria-selected="false" id="classes">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    <span>Lớp Nhân Vật &amp; AI</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB PANEL 1: WEAPONS & PHYSICS SYSTEM -->
+        <div class="systems-tab-panel active" id="tabWeapons" role="tabpanel">
+            <div class="catalog-cards-grid">
+                @{
+                    int wIdx = 0;
+                    var mobilityScores = new[] { 82, 88, 74, 96 };
+                    var precisionScores = new[] { 85, 91, 95, 98 };
+                }
+                @foreach (var wp in Model.Weapons)
+                {
+                    var dmgValue = wp.Damage.Split('/')[0].Trim();
+                    var isFeatured = wIdx == 1;
+                    <div class="catalog-card glass-panel spotlight-card @(isFeatured ? "card-featured-cyan" : "")">
+                        <div class="cat-card-top">
+                            <div class="cat-icon-box">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="22" y1="12" x2="18" y2="12"></line>
+                                    <line x1="6" y1="12" x2="2" y2="12"></line>
+                                    <line x1="12" y1="6" x2="12" y2="2"></line>
+                                    <line x1="12" y1="22" x2="12" y2="18"></line>
+                                </svg>
+                            </div>
+                            <span class="cat-badge @(isFeatured ? "badge-cyan-highlight" : "")">@wp.Category</span>
+                        </div>
+
+                        <h4 class="cat-title">@wp.Name</h4>
+                        <p class="cat-desc">@wp.Description</p>
+
+                        <div class="cat-metrics-list">
+                            <div class="cat-metric-row">
+                                <div class="cat-metric-head">
+                                    <span>Sát thương vật lý</span>
+                                    <span class="cat-metric-num">@dmgValue%</span>
+                                </div>
+                                <div class="meter-track">
+                                    <div class="meter-fill fill-blue" data-width="@(dmgValue)%"></div>
+                                </div>
+                            </div>
+
+                            <div class="cat-metric-row">
+                                <div class="cat-metric-head">
+                                    <span>Độ cơ động &amp; Tốc độ</span>
+                                    <span class="cat-metric-num">@(mobilityScores[wIdx % 4])%</span>
+                                </div>
+                                <div class="meter-track">
+                                    <div class="meter-fill fill-cyan" data-width="@(mobilityScores[wIdx % 4])%"></div>
+                                </div>
+                            </div>
+
+                            <div class="cat-metric-row">
+                                <div class="cat-metric-head">
+                                    <span>Đặc tính: @wp.Handling</span>
+                                    <span class="cat-metric-num">@(precisionScores[wIdx % 4])%</span>
+                                </div>
+                                <div class="meter-track">
+                                    <div class="meter-fill fill-indigo" data-width="@(precisionScores[wIdx % 4])%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    wIdx++;
+                }
+            </div>
+        </div>
+
+        <!-- TAB PANEL 2: SURVIVOR CLASSES & AI -->
+        <div class="systems-tab-panel" id="tabClasses" role="tabpanel">
+            <div class="catalog-cards-grid">
+                @{
+                    int cIdx = 0;
+                    var staminaScores = new[] { 90, 95, 84, 88 };
+                    var techScores = new[] { 80, 86, 98, 96 };
+                }
+                @foreach (var sc in Model.SurvivorClasses)
+                {
+                    var isFeaturedClass = cIdx == 1;
+                    <div class="catalog-card glass-panel spotlight-card @(isFeaturedClass ? "card-featured-cyan" : "")">
+                        <div class="cat-card-top">
+                            <div class="cat-icon-box">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </div>
+                            <span class="cat-badge @(isFeaturedClass ? "badge-cyan-highlight" : "")">@sc.Role</span>
+                        </div>
+
+                        <h4 class="cat-title">@sc.CodeName</h4>
+                        <p class="cat-desc">@sc.SpecialAbility</p>
+
+                        <div class="cat-metrics-list">
+                            <div class="cat-metric-row">
+                                <div class="cat-metric-head">
+                                    <span>Tỷ lệ sống sót mô phỏng</span>
+                                    <span class="cat-metric-num">@sc.SurvivalRate</span>
+                                </div>
+                                <div class="meter-track">
+                                    <div class="meter-fill fill-cyan" data-width="@sc.SurvivalRate"></div>
+                                </div>
+                            </div>
+
+                            <div class="cat-metric-row">
+                                <div class="cat-metric-head">
+                                    <span>Chỉ số sức bền chiến thuật</span>
+                                    <span class="cat-metric-num">@(staminaScores[cIdx % 4])%</span>
+                                </div>
+                                <div class="meter-track">
+                                    <div class="meter-fill fill-blue" data-width="@(staminaScores[cIdx % 4])%"></div>
+                                </div>
+                            </div>
+
+                            <div class="cat-metric-row">
+                                <div class="cat-metric-head">
+                                    <span>Ưu thế: @sc.Trait</span>
+                                    <span class="cat-metric-num">@(techScores[cIdx % 4])%</span>
+                                </div>
+                                <div class="meter-track">
+                                    <div class="meter-fill fill-indigo" data-width="@(techScores[cIdx % 4])%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    cIdx++;
+                }
             </div>
         </div>
     </div>
 </section>
 
-<!-- SECTION: CLOSED BETA REGISTRATION (AJAX FORM) -->
-<section class="section-horror section-subscribe" id="subscribe">
+<!-- ==========================================================================
+     6. TECHNICAL CHANGELOG & SYSTEM REQUIREMENTS (SIDE-BY-SIDE 2-COLUMN)
+     ========================================================================== -->
+<section class="section-block section-logs-specs" id="devlogs">
     <div class="container">
-        <div class="subscribe-box-horror">
-            <div class="sub-blood-glow"></div>
-            <div class="sub-header-content">
-                <span class="sub-eyebrow">CLOSED BETA CHÍNH THỨC</span>
-                <h2 class="sub-title">THAM GIA THỬ NGHIỆM ĐẢO CHẾT</h2>
-                <p class="sub-desc">
-                    Đăng ký email ngay hôm nay để nhận mã bản quyền Closed Beta sớm nhất và trang bị độc quyền dành cho những người tiên phong của VIBIO Technology.
+        <div class="logs-specs-grid">
+            <!-- Left Column: Technical Update Logs -->
+            <div class="logs-column reveal-item">
+                <h2 class="section-heading">
+                    Nhật Ký <span class="text-gradient-blue">Cập Nhật Kỹ Thuật</span>
+                </h2>
+
+                <div class="tech-timeline">
+                    @foreach (var log in Model.DevLogs)
+                    {
+                        <div class="tech-timeline-item">
+                            <span class="timeline-node"></span>
+                            <div class="timeline-glass-card glass-panel spotlight-card">
+                                <div class="tl-meta-row">
+                                    <div class="tl-badges">
+                                        <span class="tl-version">@log.Version</span>
+                                        <span class="tl-tag">@log.Tag</span>
+                                    </div>
+                                    <span class="tl-date">@log.Date</span>
+                                </div>
+                                <h4 class="tl-title">@log.Title</h4>
+                                <p class="tl-summary">@log.Summary</p>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Additional Core Engine Milestone -->
+                    <div class="tech-timeline-item">
+                        <span class="timeline-node"></span>
+                        <div class="timeline-glass-card glass-panel spotlight-card">
+                            <div class="tl-meta-row">
+                                <div class="tl-badges">
+                                    <span class="tl-version">v1.3.0</span>
+                                    <span class="tl-tag">CLOUD INFRASTRUCTURE</span>
+                                </div>
+                                <span class="tl-date">01/09/2026</span>
+                            </div>
+                            <h4 class="tl-title">Triển Khai Cụm Máy Chủ ASP.NET Core .NET 10 Đa Vùng</h4>
+                            <p class="tl-summary">Tối ưu hóa giao thức đồng bộ trạng thái thời gian thực, giảm độ trễ mạng xuống dưới 18ms cho chế độ Co-Op 4 người.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Hardware System Requirements Matrix -->
+            <div class="specs-column reveal-item" style="--delay: 0.15s;" id="specs">
+                <h2 class="section-heading">
+                    Cấu Hình <span class="text-gradient-blue">Hệ Thống</span>
+                </h2>
+
+                <div class="specs-matrix-card glass-panel">
+                    <div class="specs-table-header">
+                        <div class="spec-col-label">THÀNH PHẦN</div>
+                        <div class="spec-col-min">TIÊU CHUẨN (1080P 60FPS)</div>
+                        <div class="spec-col-rec">KHUYẾN NGHỊ (4K RAY TRACING)</div>
+                    </div>
+
+                    <div class="specs-table-body">
+                        <div class="spec-matrix-row">
+                            <div class="spec-col-label">HỆ ĐIỀU HÀNH</div>
+                            <div class="spec-col-min">Windows 10 / 11 (64-bit)</div>
+                            <div class="spec-col-rec">Windows 11 64-bit (23H2+)</div>
+                        </div>
+
+                        <div class="spec-matrix-row">
+                            <div class="spec-col-label">VI XỬ LÝ (CPU)</div>
+                            <div class="spec-col-min">Intel Core i5-8400 / Ryzen 5 2600</div>
+                            <div class="spec-col-rec">Intel Core i7-13700K / Ryzen 7 7800X3D</div>
+                        </div>
+
+                        <div class="spec-matrix-row">
+                            <div class="spec-col-label">BỘ NHỚ RAM</div>
+                            <div class="spec-col-min">8 GB Dual-Channel</div>
+                            <div class="spec-col-rec">16 GB – 32 GB DDR5</div>
+                        </div>
+
+                        <div class="spec-matrix-row">
+                            <div class="spec-col-label">ĐỒ HỌA (GPU)</div>
+                            <div class="spec-col-min">NVIDIA GTX 1060 6GB / RX 580</div>
+                            <div class="spec-col-rec">NVIDIA RTX 4070 12GB / RX 7800 XT</div>
+                        </div>
+
+                        <div class="spec-matrix-row">
+                            <div class="spec-col-label">API ĐỒ HỌA</div>
+                            <div class="spec-col-min">DirectX 12</div>
+                            <div class="spec-col-rec">DirectX 12 Ultimate</div>
+                        </div>
+
+                        <div class="spec-matrix-row">
+                            <div class="spec-col-label">LƯU TRỮ</div>
+                            <div class="spec-col-min">45 GB trống (Khuyên dùng SSD)</div>
+                            <div class="spec-col-rec">45 GB SSD NVMe Gen4 M.2</div>
+                        </div>
+
+                        <div class="spec-matrix-row">
+                            <div class="spec-col-label">KẾT NỐI MẠNG</div>
+                            <div class="spec-col-min">Băng thông rộng ổn định</div>
+                            <div class="spec-col-rec">Cáp quang tốc độ cao (&lt;20ms)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     7. EARLY ACCESS / CLOSED BETA REGISTRATION PORTAL
+     ========================================================================== -->
+<section class="section-block section-subscribe" id="subscribe">
+    <div class="container">
+        <div class="early-access-portal glass-panel reveal-item">
+            <div class="portal-ambient-glow"></div>
+
+            <div class="portal-header">
+                <span class="section-eyebrow">CỔNG ĐĂNG KÝ TRẢI NGHIỆM SỚM // VIBIO EARLY ACCESS</span>
+                <h2 class="section-heading">
+                    Nhận Mã Bản Quyền <span class="text-gradient-blue">Closed Beta</span>
+                </h2>
+                <p class="section-subtext">
+                    Đăng ký email để nhận ngay mã kích hoạt trải nghiệm sớm sản phẩm <strong>Dead Island Survival</strong> và các bản cập nhật công nghệ mới nhất từ VIBIO Technology.
                 </p>
             </div>
 
-            <form id="betaSubscribeForm" class="sub-form" method="post">
+            <form id="betaSubscribeForm" class="portal-form" method="post">
                 @Html.AntiForgeryToken()
 
                 <div class="platform-selector-group">
                     <label class="platform-pill active">
-                        <input type="radio" name="Platform" value="PC" checked>
-                        <span>💻 PC (Steam)</span>
+                        <input type="radio" name="Platform" value="PC" checked />
+                        <span>PC (Steam / Windows)</span>
                     </label>
                     <label class="platform-pill">
-                        <input type="radio" name="Platform" value="PS5">
-                        <span>🎮 PlayStation 5</span>
+                        <input type="radio" name="Platform" value="PS5" />
+                        <span>PlayStation 5</span>
                     </label>
                     <label class="platform-pill">
-                        <input type="radio" name="Platform" value="Xbox">
-                        <span>🟩 Xbox Series X</span>
+                        <input type="radio" name="Platform" value="Xbox" />
+                        <span>Xbox Series X|S</span>
                     </label>
                     <label class="platform-pill">
-                        <input type="radio" name="Platform" value="Mobile">
-                        <span>📱 Mobile Cloud</span>
+                        <input type="radio" name="Platform" value="Mobile" />
+                        <span>Cloud Mobile</span>
                     </label>
                 </div>
 
-                <div class="input-action-row">
-                    <div class="input-wrapper">
-                        <span class="input-icon">✉️</span>
-                        <input type="email" id="subEmail" name="Email" class="sub-input" placeholder="Nhập địa chỉ email của bạn..." required>
+                <div class="portal-input-row">
+                    <div class="portal-input-wrap">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-svg-icon">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <input type="email" id="subEmail" name="Email" class="portal-input" placeholder="Nhập địa chỉ email của bạn..." required />
                     </div>
-                    <button type="submit" class="btn-sub-submit" id="btnSubSubmit">
-                        <span class="btn-submit-text">NHẬN MÃ BETA</span>
-                        <span class="btn-spinner" id="subSpinner"></span>
+                    <button type="submit" class="btn-primary-glow portal-submit-btn" id="btnSubSubmit">
+                        <span class="btn-submit-text">Nhận Mã Early Access</span>
                     </button>
                 </div>
 
-                <div class="checkbox-row">
+                <div class="portal-checkbox-row">
                     <label class="custom-checkbox">
-                        <input type="checkbox" name="JoinBeta" value="true" checked>
-                        <span class="chk-box"></span>
-                        <span class="chk-label">Tôi đồng ý nhận thông báo cập nhật game và tham gia chiến dịch máy chủ thử nghiệm kín.</span>
+                        <input type="checkbox" name="JoinBeta" value="true" checked />
+                        <span class="chk-label">Tôi đồng ý nhận thông tin phát hành sản phẩm và tài liệu kỹ thuật từ VIBIO Technology.</span>
                     </label>
                 </div>
             </form>
 
+            <!-- AJAX Beta Key Result Panel -->
             <div class="sub-result-panel" id="subResultPanel" style="display: none;">
                 <div class="result-card">
-                    <div class="result-check">✔</div>
-                    <h4 class="result-heading" id="resultHeading">ĐĂNG KÝ THÀNH CÔNG!</h4>
+                    <div class="result-badge-check">✓ CẤP QUYỀN TRUY CẬP THÀNH CÔNG</div>
                     <p class="result-msg" id="resultMsg"></p>
                     <div class="beta-code-display" id="betaCodeDisplay"></div>
-                    <button type="button" class="btn-copy-code" id="btnCopyCode">SAO CHÉP MÃ BETA</button>
+                    <button type="button" class="btn-copy-code" id="btnCopyCode">Sao Chép Mã Bản Quyền</button>
                 </div>
             </div>
         </div>
