@@ -338,17 +338,36 @@
     }
 
     /* ======================================================================
-       7. LIVE FPS TELEMETRY
+       7. LIVE FPS TELEMETRY (matches Figma 144 FPS / 12ms LATENCY)
        ====================================================================== */
     function initTelemetry() {
         const fps = $('#liveFpsCounter');
+        const lat = $('#liveLatencyCounter');
         if (!fps) return;
         setInterval(() => {
-            const v = 232 + Math.round(Math.random() * 16);
+            const v = 141 + Math.round(Math.random() * 6);
             fps.textContent = v;
-            const ft = fps.closest('.telemetry-metrics')?.querySelector('.frame-time');
-            if (ft) ft.textContent = (1000 / v).toFixed(1) + 'ms Frame';
-        }, 900);
+            if (lat) lat.textContent = (11 + Math.round(Math.random() * 2)) + 'ms';
+        }, 1200);
+    }
+
+    /* ======================================================================
+       7B. FLAGSHIP PRODUCT SPOTLIGHT TABS (Tổng Quan / Thông Số / Nền Tảng)
+       ====================================================================== */
+    function initProductTabs() {
+        const btns = $$('.p-tab-btn');
+        const desc = $('#productTabDesc');
+        if (!btns.length || !desc) return;
+        const copy = {
+            overview: 'Nền tảng công nghệ trọn gói, vận hành trên VIBIO 3D & Atmospheric Engine™ với dữ liệu thời gian thực, giám sát linh hoạt và hệ thống AI thích nghi.',
+            specs: 'Hỗ trợ kết xuất 4K 3840×2160 Ray-Tracing, đường ống GPU đa luồng tối ưu VRAM và gói triển khai nén gọn 38.6 GB (.7z).',
+            platforms: 'Đồng bộ liền mạch đa nền tảng trên Windows Desktop, Console, Web Cloud và thiết bị di động với độ trễ mạng dưới 18ms.'
+        };
+        btns.forEach(btn => btn.addEventListener('click', () => {
+            btns.forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn); });
+            const key = btn.dataset.ptab || 'overview';
+            desc.textContent = copy[key] || copy.overview;
+        }));
     }
 
     /* ======================================================================
@@ -454,7 +473,7 @@
                 form.reset();
             } finally {
                 if (btn) btn.disabled = false;
-                if (label) label.textContent = 'Nhận Mã Early Access';
+                if (label) label.textContent = 'Đăng Ký';
             }
         });
 
@@ -514,6 +533,7 @@
         initPointerEffects();
         initNeuralCanvas();
         initTelemetry();
+        initProductTabs();
         initTabs();
         initModal();
         initBetaForm();

@@ -29,152 +29,160 @@ public class HomeController : Controller
             {
                 new()
                 {
-                    Title = "Chiến Đấu Cận Chiến Khốc Liệt",
-                    Description = "Hệ thống combat đa dạng với hàng trăm loại vũ khí tự chế từ đồ vật trên đảo. Mỗi cú đánh đều mang tính sống còn.",
-                    Icon = "⚔️",
-                    Tag = "MELEE COMBAT",
-                    Stat = "200+ Vũ Khí"
+                    Title = "Đồ Họa Thế Hệ Mới",
+                    Description = "Ray-tracing thời gian thực, ánh sáng toàn cục và vật liệu PBR chân thực đến từng chi tiết.",
+                    Icon = "3d",
+                    Tag = "REAL-TIME 3D",
+                    Stat = "4K · 144 FPS"
                 },
                 new()
                 {
-                    Title = "Hệ Thống Thể Chất & Hoảng Loạn",
-                    Description = "Nhịp tim tăng tốc khi bị truy đuổi, tiếng thở dốc làm mờ ống kính, tạo cảm giác kinh hoàng ngột ngạt chân thực tối đa.",
-                    Icon = "🫀",
-                    Tag = "PSYCHOLOGICAL",
-                    Stat = "180+ BPM Stress"
+                    Title = "Âm Thanh 3D Không Gian",
+                    Description = "Âm thanh định vị theo vật thể, phản xạ môi trường động mang lại cảm giác đắm chìm tuyệt đối.",
+                    Icon = "audio",
+                    Tag = "SPATIAL AUDIO",
+                    Stat = "7.1.4 ATMOS"
                 },
                 new()
                 {
-                    Title = "Môi Trường Mở Đảo Chết Chóc",
-                    Description = "Khám phá biệt thự hoang tàn, đường hầm bí mật dưới lòng đất và rừng sương mù độc hại phủ kín tàn tích.",
-                    Icon = "🏚️",
-                    Tag = "OPEN WORLD",
-                    Stat = "36 km² Khám Phá"
+                    Title = "AI Thông Minh",
+                    Description = "Thực thể tự học từ hành vi người dùng, thích nghi quy trình và đưa ra gợi ý thông minh theo ngữ cảnh.",
+                    Icon = "ai",
+                    Tag = "NEURAL AI",
+                    Stat = "0.8ms INFERENCE"
                 },
                 new()
                 {
-                    Title = "Zombie AI Biến Dị Cấp Cao",
-                    Description = "Kẻ thù có thính giác siêu nhạy, khả năng phối hợp săn mồi và biến đổi hành vi theo chu kỳ ngày đêm trên đảo.",
-                    Icon = "🧟",
-                    Tag = "DYNAMIC AI",
-                    Stat = "12 Chủng Loại"
+                    Title = "Hệ Thống Tương Tác Vật Lý",
+                    Description = "Mô phỏng vật liệu, kết cấu và chuyển động chính xác theo định luật vật lý cho mô hình số.",
+                    Icon = "physics",
+                    Tag = "PHYSICS ENGINE",
+                    Stat = "240Hz PHYSICS"
                 },
                 new()
                 {
-                    Title = "Chế Tạo & Nâng Cấp Tự Do",
-                    Description = "Tận dụng mọi phế liệu từ hòn đảo để chế tạo vũ khí cận chiến, bẫy rập, thuốc hồi phục và nâng cấp trang bị sinh tồn.",
-                    Icon = "⚙️",
-                    Tag = "CRAFTING",
-                    Stat = "150+ Công Thức"
+                    Title = "Cộng Tác Đa Người Dùng",
+                    Description = "Làm việc nhóm thời gian thực với đồng bộ trạng thái mượt mà trên mọi nền tảng.",
+                    Icon = "coop",
+                    Tag = "MULTIPLAYER",
+                    Stat = "UP TO 16 USERS"
                 },
                 new()
                 {
-                    Title = "Co-op 4 Người Cùng Sinh Tồn",
-                    Description = "Kề vai sát cánh cùng đồng đội, phân chia vũ khí và tài nguyên cứu thương trong các chiến dịch sinh tồn trên đảo.",
-                    Icon = "👥",
-                    Tag = "CO-OP MULTIPLAYER",
-                    Stat = "4 Người Chơi"
+                    Title = "Bảo Mật & Đồng Bộ Cloud",
+                    Description = "Mã hóa đầu cuối, lưu tiến trình trên đám mây và xác thực đa lớp bảo vệ tài khoản.",
+                    Icon = "cloud",
+                    Tag = "CLOUD SECURITY",
+                    Stat = "AES-256 · E2E"
                 }
             },
             Weapons = new List<SurvivalWeapon>
             {
                 new()
                 {
-                    Name = "Gậy Bóng Chày Dây Thép Gai",
-                    Category = "Cận Chiến Nặng",
+                    Name = "Cloud Hosting",
+                    Category = "",
+                    Damage = "72 / 100",
+                    Handling = "HIỆU NĂNG",
+                    Description = "Máy chủ ảo hóa hiệu năng cao với khả năng mở rộng linh hoạt.",
+                    Icon = "cloud"
+                },
+                new()
+                {
+                    Name = "AI Platform",
+                    Category = "ĐANG CHỌN",
                     Damage = "88 / 100",
-                    Handling = "Lực Đập Chí Mạng",
-                    Description = "Vũ khí thô sơ nhưng cực kỳ hiệu quả để đập nát hộp sọ của những kẻ biến dị.",
-                    Icon = "🏏"
+                    Handling = "HIỆU NĂNG",
+                    Description = "Huấn luyện, triển khai và tinh chỉnh mô hình AI doanh nghiệp.",
+                    Icon = "ai"
                 },
                 new()
                 {
-                    Name = "Rìu Cứu Hỏa Đột Kích",
-                    Category = "Chặt Chém",
-                    Damage = "94 / 100",
-                    Handling = "Xuyên Giáp Cao",
-                    Description = "Cắt đứt gân cốt và mở toang những cánh cửa bị khóa kín trong khu nhà hoang.",
-                    Icon = "🪓"
+                    Name = "Dev Tools",
+                    Category = "",
+                    Damage = "120 / 100",
+                    Handling = "MODULE",
+                    Description = "Bộ công cụ SDK, API và CI/CD để xây dựng ứng dụng nhanh hơn.",
+                    Icon = "sdk"
                 },
                 new()
                 {
-                    Name = "Súng Shotgun Cưa Nòng 'Nightmare'",
-                    Category = "Hỏa Lực Cận Chiến",
-                    Damage = "99 / 100",
-                    Handling = "Độ Giật Lớn",
-                    Description = "Âm thanh cực lớn sẽ thu hút cả đàn zombie, nhưng là vị cứu tinh khi bị dồn vào ngõ cụt.",
-                    Icon = "💥"
-                },
-                new()
-                {
-                    Name = "Nỏ Săn Bắn Giảm Thanh",
-                    Category = "Ám Sát Tầm Xa",
-                    Damage = "78 / 100",
-                    Handling = "Hoàn Toàn Im Lặng",
-                    Description = "Tiêu diệt mục tiêu trong bóng đêm mà không làm lộ vị trí của bạn.",
-                    Icon = "🏹"
+                    Name = "Bảo Mật",
+                    Category = "",
+                    Damage = "66 / 100",
+                    Handling = "BẢO VỆ",
+                    Description = "Xác thực đa lớp, mã hóa và giám sát an ninh thời gian thực.",
+                    Icon = "security"
                 }
             },
             SurvivorClasses = new List<SurvivorClass>
             {
                 new()
                 {
-                    CodeName = "Trinh Sát Đảo Hoang (Sam B)",
-                    Role = "Trinh Sát & Tấn Công",
-                    SpecialAbility = "Tăng 40% sát thương tay không, phát hiện zombie từ khoảng cách xa.",
-                    SurvivalRate = "72%",
-                    Trait = "Tốc độ chạy bền bỉ"
+                    CodeName = "Dead Island Survival",
+                    Role = "Flagship Game IP",
+                    SpecialAbility = "Tựa game sinh tồn thế giới mở ứng dụng toàn bộ sức mạnh của VIBIO 3D Engine & Swarm AI.",
+                    SurvivalRate = "96%",
+                    Trait = "Co-Op 4 Người"
                 },
                 new()
                 {
-                    CodeName = "Cựu Binh Đặc Nhiệm (Marcus)",
-                    Role = "Chiến Đấu & Đột Kích",
-                    SpecialAbility = "Sức sát thương cận chiến +35%, khả năng chịu đau vượt trội khi bị vây ép.",
-                    SurvivalRate = "82%",
-                    Trait = "Phá vây điêu luyện"
+                    CodeName = "Vibio Cloud Gateway",
+                    Role = "Cloud Infrastructure",
+                    SpecialAbility = "Cổng định tuyến thông minh tự động chọn node máy chủ gần nhất với độ trễ dưới 18ms.",
+                    SurvivalRate = "99%",
+                    Trait = "Auto-Scaling"
                 },
                 new()
                 {
-                    CodeName = "Kỹ Sư Cơ Khí (Elena)",
-                    Role = "Chế Tạo & Phòng Thủ",
-                    SpecialAbility = "Chế tạo vũ khí đặc biệt từ phế liệu trên đảo, sửa chữa rào chắn nhanh gấp đôi.",
-                    SurvivalRate = "74%",
-                    Trait = "Khéo léo & sáng tạo"
+                    CodeName = "VIBIO Spatial Studio",
+                    Role = "Audio & VFX Suite",
+                    SpecialAbility = "Bộ công cụ thiết kế âm thanh không gian 3D và hiệu ứng hạt GPU trực quan.",
+                    SurvivalRate = "94%",
+                    Trait = "Real-time Preview"
                 },
                 new()
                 {
-                    CodeName = "Bác Sĩ Cấp Cứu (Daniel)",
-                    Role = "Hỗ Trợ & Trị Liệu",
-                    SpecialAbility = "Chế tạo huyết thanh giải độc zombie và hồi máu tức thì cho đồng đội.",
-                    SurvivalRate = "79%",
-                    Trait = "Tinh thần thép"
+                    CodeName = "VIBIO Telemetry Hub",
+                    Role = "Analytics & Ops",
+                    SpecialAbility = "Giám sát hiệu năng khung hình, băng thông và trạng thái máy chủ theo thời gian thực.",
+                    SurvivalRate = "98%",
+                    Trait = "Zero-Overhead"
                 }
             },
             DevLogs = new List<DevLogEntry>
             {
                 new()
                 {
-                    Date = "05/10/2026",
-                    Version = "v1.4.2",
-                    Title = "Cập nhật Đồ Họa Ray Tracing & Hệ Thống Thời Tiết Động 3D",
-                    Summary = "Tối ưu hóa ánh sáng thể tích, nâng cấp hệ thống thời tiết động và hiệu ứng sương mù trên đảo.",
-                    Tag = "GRAPHICS UPDATE"
+                    Date = "12/05/2025",
+                    Version = "v2.4.0",
+                    Title = "Nền tảng Vibio thế hệ mới",
+                    Summary = "Kiến trúc mô-đun mới giúp tăng 22% hiệu năng xử lý và rút ngắn thời gian triển khai cho doanh nghiệp.",
+                    Tag = "NỀN TẢNG"
                 },
                 new()
                 {
-                    Date = "28/09/2026",
-                    Version = "v1.4.0",
-                    Title = "Khu Vực Mới: Tầng Hầm Bệnh Viện Tâm Thần Đảo Tử Thần",
-                    Summary = "Mở rộng 12 phòng giam bí mật với hệ thống câu đố áp lực cao và các sinh vật biến dị nguy hiểm mới.",
-                    Tag = "NEW ZONE"
+                    Date = "28/04/2025",
+                    Version = "v2.3.2",
+                    Title = "Vibio AI: trợ lý tự học thích nghi",
+                    Summary = "Mô hình mới học từ dữ liệu vận hành, tự động hóa quy trình và giảm độ trễ suy luận xuống 0.8ms.",
+                    Tag = "AI"
                 },
                 new()
                 {
-                    Date = "15/09/2026",
-                    Version = "v1.3.8",
-                    Title = "Cân Bằng Gameplay Co-Op & Cải Thiện Zombie Horde AI",
-                    Summary = "Nâng cao độ thông minh của bầy đàn zombie, phản ứng nhanh hơn với tiếng bước chân và ánh đèn pin.",
-                    Tag = "AI & BALANCE"
+                    Date = "09/04/2025",
+                    Version = "v2.3.0",
+                    Title = "Hạ tầng đám mây toàn cầu",
+                    Summary = "Mở rộng thêm 6 trung tâm dữ liệu, độ trễ trung bình giảm còn dưới 18ms cho mọi khu vực.",
+                    Tag = "CLOUD"
+                },
+                new()
+                {
+                    Date = "21/03/2025",
+                    Version = "v2.2.5",
+                    Title = "Tăng cường bảo mật dữ liệu",
+                    Summary = "Mã hóa đầu cuối và xác thực đa lớp, giảm 15% tài nguyên cho các hệ thống quy mô lớn.",
+                    Tag = "BẢO MẬT"
                 }
             }
         };

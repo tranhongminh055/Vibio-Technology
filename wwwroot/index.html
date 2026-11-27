@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="VIBIO TECHNOLOGY - Studio tiên phong nghiên cứu, phát triển Engine đồ họa 3D thời gian thực, giải pháp AI thích ứng và hệ sinh thái sản phẩm giải trí tương tác đa nền tảng." />
-    <meta name="theme-color" content="#05070e" />
-    <title>Trang Ch&#x1EE7; - VIBIO TECHNOLOGY | Next-Gen Interactive Studio</title>
+    <meta name="description" content="VIBIO TECHNOLOGY - Công ty tiên phong trong phát triển Engine đồ họa 3D, trí tuệ nhân tạo thời gian thực và nền tảng phần mềm, cloud đa nền tảng." />
+    <meta name="theme-color" content="#06080f" />
+    <title>Trang Ch&#x1EE7; - VIBIO TECHNOLOGY | Next-Gen Software &amp; Cloud Platform</title>
 
     <!-- Google Fonts: Plus Jakarta Sans, Be Vietnam Pro, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,60 +13,44 @@
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="/css/site.css?v=NEdmL-S4K3Bm_-TBilH5-_fLJ-bB7AfIL4YM1a9_QWs" />
+    <link rel="stylesheet" href="/css/site.css?v=S_BOCytNksSZOl4kjtS0V8y6gKKPMrWKl4Cch6OQqq8" />
 </head>
 <body class="vibio-body is-loading">
     <!-- Intro Preloader -->
     <div b-noi4yfpq3k class="vibio-preloader" id="vibioPreloader" aria-hidden="true">
         <div b-noi4yfpq3k class="preloader-inner">
-            <svg b-noi4yfpq3k viewBox="0 0 36 36" fill="none" class="preloader-logo">
-                <path b-noi4yfpq3k d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#38BDF8" stroke-width="1.6" fill="rgba(59, 130, 246, 0.15)" />
-                <path b-noi4yfpq3k d="M18 3L31 10.5L18 18L5 10.5L18 3Z" fill="#3B82F6" opacity="0.9" />
-                <path b-noi4yfpq3k d="M18 18V33L31 25.5V10.5L18 18Z" fill="#6366F1" opacity="0.75" />
-                <circle b-noi4yfpq3k cx="18" cy="18" r="2.4" fill="#E0F2FE" />
-            </svg>
+            <img src="/images/figma/nav-logo.svg" alt="" class="preloader-logo" width="68" height="72" />
             <div b-noi4yfpq3k class="preloader-brand">VIBIO</div>
             <div b-noi4yfpq3k class="preloader-sub">TECHNOLOGY</div>
             <div b-noi4yfpq3k class="preloader-bar"><span b-noi4yfpq3k id="preloaderBar"></span></div>
-            <div b-noi4yfpq3k class="preloader-status" id="preloaderStatus">INITIALIZING VIBIO ENGINE...</div>
+            <div b-noi4yfpq3k class="preloader-status" id="preloaderStatus">INITIALIZING VIBIO CORE...</div>
         </div>
     </div>
 
     <div b-noi4yfpq3k class="scroll-progress" id="scrollProgress"></div>
     <div b-noi4yfpq3k class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-    <!-- Ambient High-Tech Background & Interactive Neural Particle Canvas -->
+
+    <!-- Ambient High-Tech Background matching Figma 3:1545 -->
     <div b-noi4yfpq3k class="ambient-bg-wrapper" aria-hidden="true">
         <div b-noi4yfpq3k class="aurora-glow aurora-blue"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-indigo"></div>
-        <div b-noi4yfpq3k class="aurora-glow aurora-crimson"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-cyan"></div>
+        <div b-noi4yfpq3k class="figma-bg-mesh">
+            <img src="/images/figma/bg-lines.svg" alt="" class="bg-mesh-lines" />
+            <img src="/images/figma/bg-nodes.svg" alt="" class="bg-mesh-nodes" />
+        </div>
         <div b-noi4yfpq3k class="tech-grid-overlay"></div>
         <canvas b-noi4yfpq3k id="neuralCanvas" class="neural-particles-canvas"></canvas>
     </div>
 
-    <!-- Floating Pill Glass Navigation Bar -->
+    <!-- Floating Pill Glass Navigation Bar matching Figma 3:1578 -->
     <header b-noi4yfpq3k class="site-header" id="siteHeader">
         <div b-noi4yfpq3k class="header-shell">
             <nav b-noi4yfpq3k class="nav-pill-container" aria-label="Điều hướng chính">
                 <!-- Brand Logo -->
                 <a b-noi4yfpq3k href="#hero" class="brand-logo">
                     <div b-noi4yfpq3k class="logo-cube-mark">
-                        <svg b-noi4yfpq3k viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="cube-svg">
-                            <path b-noi4yfpq3k d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="url(#logoGrad1)" stroke-width="2" fill="rgba(59, 130, 246, 0.12)" />
-                            <path b-noi4yfpq3k d="M18 3L31 10.5L18 18L5 10.5L18 3Z" fill="url(#logoGrad2)" opacity="0.85" />
-                            <path b-noi4yfpq3k d="M18 18V33L31 25.5V10.5L18 18Z" fill="url(#logoGrad1)" opacity="0.65" />
-                            <circle b-noi4yfpq3k cx="18" cy="18" r="2.5" fill="#38BDF8" />
-                            <defs b-noi4yfpq3k>
-                                <linearGradient b-noi4yfpq3k id="logoGrad1" x1="5" y1="3" x2="31" y2="33" gradientUnits="userSpaceOnUse">
-                                    <stop b-noi4yfpq3k stop-color="#38BDF8" />
-                                    <stop b-noi4yfpq3k offset="1" stop-color="#6366F1" />
-                                </linearGradient>
-                                <linearGradient b-noi4yfpq3k id="logoGrad2" x1="5" y1="3" x2="31" y2="18" gradientUnits="userSpaceOnUse">
-                                    <stop b-noi4yfpq3k stop-color="#60A5FA" />
-                                    <stop b-noi4yfpq3k offset="1" stop-color="#3B82F6" />
-                                </linearGradient>
-                            </defs>
-                        </svg>
+                        <img src="/images/figma/nav-logo.svg" alt="VIBIO Logo" width="36" height="38" />
                     </div>
                     <div b-noi4yfpq3k class="logo-text-group">
                         <span b-noi4yfpq3k class="logo-brand">VIBIO</span>
@@ -84,12 +68,20 @@
                     <a b-noi4yfpq3k href="#subscribe" class="nav-item">Trải Nghiệm Sớm</a>
                 </div>
 
-                <!-- Right Status & CTA -->
+                <!-- Right Status & Contact -->
                 <div b-noi4yfpq3k class="nav-actions">
                     <div b-noi4yfpq3k class="cloud-status-badge" title="Hệ thống máy chủ VIBIO Cloud hoạt động ổn định">
                         <span b-noi4yfpq3k class="status-dot"></span>
                         <span b-noi4yfpq3k class="status-text">VIBIO CLOUD: <strong b-noi4yfpq3k>ONLINE</strong></span>
                     </div>
+
+                    <a b-noi4yfpq3k href="#subscribe" class="btn-nav-contact" title="Đăng ký trải nghiệm sớm &amp; liên hệ">
+                        <svg b-noi4yfpq3k width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path b-noi4yfpq3k d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline b-noi4yfpq3k points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span b-noi4yfpq3k>Liên Hệ</span>
+                    </a>
 
                     <button b-noi4yfpq3k class="nav-mobile-toggle" id="navToggle" aria-label="Mở menu điều hướng">
                         <span b-noi4yfpq3k></span>
@@ -105,338 +97,284 @@
     <main b-noi4yfpq3k role="main" class="main-content">
         
 <!-- ==========================================================================
-     1. HERO SECTION: VIBIO TECHNOLOGY STUDIO & FLAGSHIP ECOSYSTEM
+     1. HERO SECTION (Figma 3:1610)
      ========================================================================== -->
 <section class="hero-section" id="hero">
     <div class="container">
         <div class="hero-grid">
-            <!-- Left Column: Brand Statement & CTAs -->
+            <!-- Left Column: Brand Statement & CTA -->
             <div class="hero-content reveal-item">
                 <div class="eyebrow-badge">
                     <span class="eyebrow-dot"></span>
-                    <span class="cipher-text" data-text="VIBIO TECHNOLOGY // NEXT-GEN SOFTWARE & GAME STUDIO">VIBIO TECHNOLOGY // NEXT-GEN SOFTWARE &amp; GAME STUDIO</span>
+                    <span class="cipher-text" data-text="VIBIO TECHNOLOGY // NEXT-GEN SOFTWARE &amp; CLOUD PLATFORM">VIBIO TECHNOLOGY // NEXT-GEN SOFTWARE &amp; CLOUD PLATFORM</span>
                 </div>
 
                 <h1 class="hero-display-title">
-                    <span class="title-white">KIẾN TẠO</span> <span class="title-gradient-blue">CÔNG</span><br />
-                    <span class="title-gradient-cyan">NGHỆ &amp; TRẢI NGHIỆM</span><br />
-                    <span class="title-gradient-soft">TƯƠNG TÁC THẾ HỆ</span><br />
-                    <span class="title-white">MỚI</span>
+                    KIẾN TẠO CÔNG<br />
+                    NGHỆ &amp; TRẢI NGHIỆM<br />
+                    TƯƠNG TÁC THẾ HỆ<br />
+                    MỚI
                 </h1>
 
                 <p class="hero-lead">
-                    <strong>VIBIO TECHNOLOGY</strong> là studio tiên phong nghiên cứu, phát triển Engine đồ họa 3D thời gian thực, giải pháp AI thích ứng và kiến tạo hệ sinh thái sản phẩm giải trí tương tác đa nền tảng với hiệu năng vượt trội.
+                    VIBIO TECHNOLOGY là công ty tiên phong trong phát triển Engine đồ họa, trí tuệ nhân tạo thời gian thực và các giải pháp phần mềm, cloud đa nền tảng — mang đến hiệu năng vượt trội, trực quan và trải nghiệm tương tác chưa từng có.
                 </p>
 
                 <div class="hero-cta-row">
                     <a href="#products" class="btn-primary-glow">
-                        <span>Khám Phá Sản Phẩm</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
+                        <span>Khám Phá Sản Phẩm Chủ Lực</span>
+                        <img src="/images/figma/hero-arrow.svg" alt="" width="16" height="16" class="btn-arrow-svg" />
                     </a>
                 </div>
             </div>
 
-            <!-- Right Column: 3D Isometric Tech Core & Floating Telemetry / Product Cards -->
+            <!-- Right Column: Exact Figma 3D Isometric VIBIO CORE + Floating Cards -->
             <div class="hero-visual-stage reveal-item" style="--delay: 0.15s;">
                 <div class="core-ambient-orb"></div>
 
-                <!-- Floating Telemetry Card (Top-Left) -->
+                <!-- Figma Orbit Rings & Connector Lines -->
+                <div class="hero-orbits-layer" aria-hidden="true">
+                    <img src="/images/figma/hero-orbit-1.svg" alt="" class="figma-orbit-svg orbit-spin-slow" width="500" height="500" />
+                    <img src="/images/figma/hero-orbit-2.svg" alt="" class="figma-orbit-svg orbit-spin-rev" width="500" height="500" />
+                    <img src="/images/figma/hero-connectors.svg" alt="" class="figma-connectors-svg" width="588" height="560" />
+                </div>
+
+                <!-- Center 3D Isometric VIBIO CORE Cube (exact Figma layers 3:1647) -->
+                <div class="isometric-cube-container" id="techCoreCube">
+                    <div class="figma-cube-stack">
+                        <img src="/images/figma/hero-cube-glow.svg" alt="" class="cube-layer layer-glow" />
+                        <img src="/images/figma/hero-cube-top.svg" alt="" class="cube-layer layer-top" />
+                        <img src="/images/figma/hero-cube-left.svg" alt="" class="cube-layer layer-left" />
+                        <img src="/images/figma/hero-cube-right.svg" alt="" class="cube-layer layer-right" />
+                        <img src="/images/figma/hero-cube-outline.svg" alt="" class="cube-layer layer-outline" />
+                        <img src="/images/figma/hero-cube-grid.svg" alt="" class="cube-layer layer-grid" />
+                        <img src="/images/figma/hero-cube-halo.svg" alt="" class="cube-layer layer-halo" />
+                        <img src="/images/figma/hero-cube-core.svg" alt="" class="cube-layer layer-core" />
+                        <span class="cube-core-label">VIBIO CORE</span>
+                    </div>
+                </div>
+
+                <!-- Floating Telemetry Card (Top-Left, Figma 3:1663) -->
                 <div class="floating-telemetry-card glass-panel tilt-card">
                     <div class="telemetry-header">
-                        <span class="telemetry-title">ENGINE TELEMETRY</span>
-                        <span class="telemetry-live"><span class="live-dot"></span>REAL-TIME</span>
+                        <span class="telemetry-title">REAL-TIME PERF</span>
+                        <span class="telemetry-live"><span class="live-dot"></span>LIVE</span>
                     </div>
                     <div class="telemetry-metrics">
                         <div class="fps-readout">
-                            <span class="fps-num" id="liveFpsCounter">240</span>
+                            <span class="fps-num" id="liveFpsCounter">144</span>
                             <span class="fps-unit">FPS</span>
                         </div>
-                        <span class="frame-time">4.1ms Frame</span>
+                        <div class="latency-readout">
+                            <span class="latency-num" id="liveLatencyCounter">12ms</span>
+                            <span class="latency-label">LATENCY</span>
+                        </div>
                     </div>
                     <div class="telemetry-chart">
-                        <svg viewBox="0 0 220 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="waveform-svg">
-                            <defs>
-                                <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="56" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#38BDF8" stop-opacity="0.42" />
-                                    <stop offset="1" stop-color="#3B82F6" stop-opacity="0.0" />
-                                </linearGradient>
-                            </defs>
-                            <path d="M0 42 C20 36, 35 18, 55 24 C75 30, 90 10, 110 16 C130 22, 145 8, 165 14 C185 20, 200 6, 220 12 L220 56 L0 56 Z" fill="url(#waveFill)" />
-                            <path d="M0 42 C20 36, 35 18, 55 24 C75 30, 90 10, 110 16 C130 22, 145 8, 165 14 C185 20, 200 6, 220 12" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" class="wave-line-path" />
-                        </svg>
+                        <img src="/images/figma/hero-perf-chart.svg" alt="" width="210" height="52" class="perf-chart-img" />
                     </div>
                 </div>
 
-                <!-- Center 3D Isometric VIBIO Tech Cube -->
-                <div class="isometric-cube-container" id="techCoreCube">
-                    <div class="orbit-ring orbit-ring-1"></div>
-                    <div class="orbit-ring orbit-ring-2"></div>
-                    <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-cube-svg">
-                        <defs>
-                            <linearGradient id="cubeTop" x1="50" y1="40" x2="210" y2="130" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#60A5FA" />
-                                <stop offset="1" stop-color="#3B82F6" />
-                            </linearGradient>
-                            <linearGradient id="cubeLeft" x1="50" y1="85" x2="130" y2="225" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#2563EB" />
-                                <stop offset="1" stop-color="#1D4ED8" />
-                            </linearGradient>
-                            <linearGradient id="cubeRight" x1="130" y1="130" x2="210" y2="225" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#4F46E5" />
-                                <stop offset="1" stop-color="#312E81" />
-                            </linearGradient>
-                            <filter id="coreGlow" x="-30%" y="-30%" width="160%" height="160%">
-                                <feGaussianBlur stdDeviation="10" result="blur" />
-                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                            </filter>
-                        </defs>
-                        <!-- Base Grid Shadow -->
-                        <polygon points="130,242 220,192 130,142 40,192" fill="rgba(56, 189, 248, 0.08)" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1" stroke-dasharray="4 4" />
-                        <!-- Cube Faces -->
-                        <polygon points="130,45 212,92 130,139 48,92" fill="url(#cubeTop)" opacity="0.92" stroke="#93C5FD" stroke-width="1.5" />
-                        <polygon points="48,92 130,139 130,225 48,178" fill="url(#cubeLeft)" opacity="0.9" stroke="#60A5FA" stroke-width="1.2" />
-                        <polygon points="130,139 212,92 212,178 130,225" fill="url(#cubeRight)" opacity="0.92" stroke="#818CF8" stroke-width="1.2" />
-                        <!-- Inner Circuit Lines -->
-                        <line x1="130" y1="45" x2="130" y2="139" stroke="rgba(255,255,255,0.35)" stroke-width="1" />
-                        <line x1="89" y1="68" x2="171" y2="115" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
-                        <!-- Glowing Core Apex -->
-                        <circle cx="130" cy="92" r="10" fill="#E0F2FE" filter="url(#coreGlow)" class="cube-pulse-node" />
-                        <circle cx="130" cy="92" r="5" fill="#FFFFFF" />
-                    </svg>
-                </div>
-
-                <!-- Floating Flagship Product Mini-Card (Bottom-Right) -->
-                <a href="#products" class="floating-product-card glass-panel tilt-card">
-                    <div class="fp-thumb" style="background-image: url('/images/background.jpg');">
-                        <span class="fp-badge">FLAGSHIP PRODUCT</span>
-                    </div>
-                    <div class="fp-footer">
-                        <div class="fp-info">
-                            <span class="fp-label">VIBIO ORIGINAL IP</span>
-                            <h4 class="fp-title">DEAD ISLAND SURVIVAL</h4>
+                <!-- Floating Flagship Showcase Card (Bottom-Right, Figma 3:1684) -->
+                <a href="#products" class="floating-product-shell tilt-card">
+                    <div class="floating-product-inner">
+                        <div class="fp-glow-corner" aria-hidden="true"></div>
+                        <div class="fp-thumb-box">
+                            <img src="/images/figma/hero-showcase-thumb.png" alt="Vibio Cloud Platform" class="fp-thumb-img" />
+                            <div class="fp-thumb-fade"></div>
+                            <span class="fp-badge">NEW RELEASE</span>
                         </div>
-                        <span class="fp-action-btn" title="Khám phá sản phẩm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                            </svg>
-                        </span>
+                        <div class="fp-footer">
+                            <div class="fp-info">
+                                <span class="fp-label">FLAGSHIP SHOWCASE</span>
+                                <h4 class="fp-title">Vibio Cloud Platform</h4>
+                            </div>
+                            <span class="fp-action-btn" title="Khám phá Vibio Cloud Platform">
+                                <img src="/images/figma/hero-card-arrow.svg" alt="" width="14" height="14" />
+                            </span>
+                        </div>
                     </div>
                 </a>
             </div>
         </div>
 
-        <!-- Studio Telemetry & Achievement Bar -->
+        <!-- 6-Column Studio Metrics Bar (Figma 3:1702) -->
         <div class="hero-metrics-bar glass-panel reveal-item" style="--delay: 0.25s;" id="about">
             <div class="metric-item">
                 <div class="metric-value">
-                    <span class="counter-num" data-target="168950">168,950</span><span>+</span>
+                    <span class="counter-num" data-target="168950">168,950</span><span class="text-cyan">+</span>
                 </div>
                 <div class="metric-label">NGƯỜI DÙNG HỆ SINH THÁI</div>
             </div>
 
-            <div class="metric-divider"></div>
-
             <div class="metric-item">
                 <div class="metric-value">
-                    <span>4.9</span><span class="metric-star">★</span>
+                    <span>4.9</span><span class="metric-denom">/5</span>
                 </div>
-                <div class="metric-label">ĐÁNH GIÁ CHẤT LƯỢNG</div>
+                <div class="metric-label">ĐIỂM ĐÁNH GIÁ</div>
             </div>
-
-            <div class="metric-divider"></div>
 
             <div class="metric-item">
                 <div class="metric-value">
                     <span class="counter-num" data-target="24">24</span>
                 </div>
-                <div class="metric-label">MODULE R&amp;D ĐỘC QUYỀN</div>
+                <div class="metric-label">MODULE R&amp;D</div>
             </div>
-
-            <div class="metric-divider"></div>
 
             <div class="metric-item">
                 <div class="metric-value metric-platforms">
-                    <span>PC · PS5 · Xbox</span>
-                    <small>Cloud Mobile</small>
+                    <span>Web · Windows · iOS</span>
+                    <span>Cloud Mobile</span>
                 </div>
-                <div class="metric-label">HỖ TRỢ ĐA NỀN TẢNG</div>
+                <div class="metric-label">ĐA NỀN TẢNG</div>
             </div>
-
-            <div class="metric-divider"></div>
 
             <div class="metric-item">
                 <div class="metric-value text-cyan">
                     <span>99.98%</span>
                 </div>
-                <div class="metric-label">CLOUD UPTIME</div>
+                <div class="metric-label">UPTIME</div>
             </div>
 
-            <div class="metric-divider"></div>
-
-            <div class="metric-item">
+            <div class="metric-item metric-last">
                 <div class="metric-value text-cyan">
                     <span>&lt;18ms</span>
                 </div>
-                <div class="metric-label">ĐỘ TRỄ MÁY CHỦ</div>
+                <div class="metric-label">ĐỘ TRỄ MẠNG</div>
             </div>
         </div>
     </div>
 </section>
 
 <!-- ==========================================================================
-     2. CORE TECHNOLOGIES SECTION: NĂNG LỰC CÔNG NGHỆ LÕI CỦA VIBIO (BENTO GRID)
+     2. CORE TECHNOLOGIES BENTO SECTION (Figma 3:1736)
      ========================================================================== -->
 <section class="section-block section-core-tech" id="core-tech">
     <div class="container">
         <div class="section-split-header reveal-item">
             <div class="split-header-left">
-                <div class="section-eyebrow">KIẾN TRÚC &amp; NĂNG LỰC R&amp;D</div>
-                <h2 class="section-heading">
-                    Năng Lực <span class="text-gradient-blue">Công Nghệ Lõi của</span><br />
+                <h2 class="section-heading heading-gradient">
+                    Năng Lực Công Nghệ Lõi Của<br />
                     VIBIO
                 </h2>
             </div>
             <div class="split-header-right">
                 <p class="section-subtext">
-                    Mỗi sản phẩm của VIBIO Technology được vận hành bởi hệ thống Engine đồ họa 3D tự phát triển, trí tuệ nhân tạo hành vi thích ứng và hạ tầng máy chủ đám mây .NET 10 tốc độ cao, mang lại trải nghiệm chân thực và ổn định tuyệt đối.
+                    Tầm nhìn của VIBIO là xây dựng nền tảng công nghệ tự chủ — từ Engine đồ họa, AI phản xạ thông minh đến hạ tầng cloud hiệu năng cao — để mọi sản phẩm tương tác đều đạt chuẩn điện ảnh và vận hành mượt mà ở quy mô toàn cầu.
                 </p>
             </div>
         </div>
 
         <!-- Bento Grid -->
         <div class="bento-tech-grid">
-            <!-- Large Left Card: VIBIO 3D & Atmospheric Engine -->
-            <div class="bento-card bento-card-large glass-panel spotlight-card reveal-item">
+            <!-- Left Large Card: VIBIO 3D & Atmospheric Engine™ -->
+            <div class="bento-card bento-card-large bento-glow-indigo glass-panel spotlight-card reveal-item">
+                <div class="bento-corner-orb" aria-hidden="true"></div>
                 <div class="bento-card-top">
-                    <div class="tech-icon-box icon-blue">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                        </svg>
+                    <div class="tech-icon-box icon-primary-gradient">
+                        <img src="/images/figma/core-engine-icon.svg" alt="" width="28" height="28" />
                     </div>
-                    <span class="bento-tag">CORE ENGINE v3.2</span>
+                    <span class="bento-tag">ENGINE v4.2</span>
                 </div>
 
                 <h3 class="bento-title">VIBIO 3D &amp; Atmospheric Engine™</h3>
                 <p class="bento-desc">
-                    Hệ thống kết xuất đồ họa thời gian thực độc quyền với ánh sáng thể tích (Volumetric Lighting), sương mù động đa lớp, hạt vật lý GPU và hiệu ứng hậu kỳ điện ảnh tối ưu hóa cho phần cứng thế hệ mới.
+                    Đồ họa thế hệ mới với ánh sáng thể tích, mô phỏng khí quyển động và hệ vật lý thời gian thực — tái hiện thế giới sống động ở độ phân giải 4K.
                 </p>
 
                 <div class="bento-meters">
                     <div class="meter-group">
                         <div class="meter-label">
-                            <span>Hiệu suất kết xuất Ray-Traced Lighting</span>
-                            <span class="meter-val">98%</span>
+                            <span>RENDER THROUGHPUT</span>
+                            <span class="meter-val">96%</span>
                         </div>
-                        <div class="meter-track">
-                            <div class="meter-fill fill-blue" data-width="98%"></div>
-                        </div>
-                    </div>
-
-                    <div class="meter-group">
-                        <div class="meter-label">
-                            <span>Mô phỏng sương mù thể tích &amp; hạt môi trường</span>
-                            <span class="meter-val">95%</span>
-                        </div>
-                        <div class="meter-track">
-                            <div class="meter-fill fill-cyan" data-width="95%"></div>
+                        <div class="meter-track meter-track-lg">
+                            <div class="meter-fill fill-blue-indigo" data-width="96%"></div>
                         </div>
                     </div>
 
                     <div class="meter-group">
                         <div class="meter-label">
-                            <span>Tối ưu hóa đa luồng CPU / GPU Pipeline</span>
-                            <span class="meter-val">99%</span>
+                            <span>VOLUMETRIC LIGHTING</span>
+                            <span class="meter-val">92%</span>
                         </div>
-                        <div class="meter-track">
-                            <div class="meter-fill fill-indigo" data-width="99%"></div>
+                        <div class="meter-track meter-track-lg">
+                            <div class="meter-fill fill-blue-cyan" data-width="92%"></div>
+                        </div>
+                    </div>
+
+                    <div class="meter-group">
+                        <div class="meter-label">
+                            <span>PHYSICS SIMULATION</span>
+                            <span class="meter-val">88%</span>
+                        </div>
+                        <div class="meter-track meter-track-lg">
+                            <div class="meter-fill fill-indigo-cyan" data-width="88%"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Top-Right Card: VIBIO Neural Swarm AI -->
-            <div class="bento-card glass-panel spotlight-card reveal-item" style="--delay: 0.1s;">
-                <div class="bento-card-top">
-                    <div class="tech-icon-box icon-indigo">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="3"></circle>
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                        </svg>
+            <!-- Right Stacked Column -->
+            <div class="bento-right-stack">
+                <!-- Top-Right Card: VIBIO Neural Swarm AI -->
+                <div class="bento-card bento-glow-cyan glass-panel spotlight-card reveal-item" style="--delay: 0.1s;">
+                    <div class="bento-card-top">
+                        <div class="tech-icon-box icon-cyan">
+                            <img src="/images/figma/core-ai-icon.svg" alt="" width="26" height="26" />
+                        </div>
+                        <div class="ai-graph-box" aria-hidden="true">
+                            <img src="/images/figma/core-ai-graph-1.svg" alt="" class="ai-graph-layer" />
+                            <img src="/images/figma/core-ai-graph-2.svg" alt="" class="ai-graph-layer" />
+                        </div>
                     </div>
-                    <!-- Neural Network Mini SVG -->
-                    <svg width="78" height="36" viewBox="0 0 78 36" fill="none" class="neural-mini-graphic">
-                        <line x1="12" y1="18" x2="38" y2="8" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" />
-                        <line x1="12" y1="18" x2="38" y2="28" stroke="rgba(99,102,241,0.4)" stroke-width="1.2" />
-                        <line x1="38" y1="8" x2="66" y2="14" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" />
-                        <line x1="38" y1="28" x2="66" y2="22" stroke="rgba(56,189,248,0.4)" stroke-width="1.2" />
-                        <circle cx="12" cy="18" r="3.5" fill="#38BDF8" />
-                        <circle cx="38" cy="8" r="3" fill="#6366F1" />
-                        <circle cx="38" cy="28" r="3" fill="#60A5FA" />
-                        <circle cx="66" cy="14" r="3.5" fill="#38BDF8" />
-                        <circle cx="66" cy="22" r="2.5" fill="#818CF8" />
-                    </svg>
+
+                    <h3 class="bento-title">VIBIO Neural Swarm AI</h3>
+                    <p class="bento-desc">
+                        Phân tích hành vi, phản xạ tự động và điều phối đàn thực thể thông minh theo thời gian thực.
+                    </p>
+
+                    <div class="bento-chip-list">
+                        <span class="tech-chip chip-cyan">2.4M NODES</span>
+                        <span class="tech-chip chip-cyan">0.8ms INFER</span>
+                    </div>
                 </div>
 
-                <h3 class="bento-title">VIBIO Neural Swarm AI</h3>
-                <p class="bento-desc">
-                    Trí tuệ nhân tạo điều khiển tác nhân độc lập nhận diện âm thanh, ánh sáng và địa hình theo thời gian thực để phối hợp chiến thuật 360°.
-                </p>
-
-                <div class="bento-chip-list">
-                    <span class="tech-chip">Behavior Tree 360°</span>
-                    <span class="tech-chip">Acoustic Sensing</span>
-                    <span class="tech-chip">Dynamic Pathfinding</span>
-                </div>
-            </div>
-
-            <!-- Bottom-Right Card: Cloud .NET 10 Infrastructure -->
-            <div class="bento-card glass-panel spotlight-card reveal-item" style="--delay: 0.2s;">
-                <div class="bento-card-top">
-                    <div class="tech-icon-box icon-cyan">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                        </svg>
+                <!-- Bottom-Right Card: Cloud .NET 10 -->
+                <div class="bento-card bento-glow-indigo glass-panel spotlight-card reveal-item" style="--delay: 0.2s;">
+                    <div class="bento-card-top">
+                        <div class="tech-icon-box icon-indigo">
+                            <img src="/images/figma/core-cloud-icon.svg" alt="" width="26" height="26" />
+                        </div>
                     </div>
-                    <span class="bento-tag tag-emerald">SUB-18MS LATENCY</span>
-                </div>
 
-                <h3 class="bento-title">Hạ Tầng Cloud .NET 10 Hiệu Năng Cao</h3>
-                <p class="bento-desc">
-                    Kiến trúc máy chủ nhiều người chơi xây dựng trên nền tảng ASP.NET Core .NET 10, đồng bộ hóa trạng thái thế giới mở với độ trễ cực thấp.
-                </p>
+                    <h3 class="bento-title">Hạ Tầng Cloud .NET 10 Hiệu Năng Cao</h3>
+                    <p class="bento-desc">
+                        Máy chủ phân tán độ trễ &lt;18ms, bảo mật đa lớp, mở rộng linh hoạt cho hàng trăm nghìn người dùng.
+                    </p>
 
-                <div class="meter-group" style="margin-top: auto;">
-                    <div class="meter-label">
-                        <span>Độ ổn định cụm máy chủ &amp; bảo mật</span>
-                        <span class="meter-val text-emerald">99.98%</span>
-                    </div>
-                    <div class="meter-track">
-                        <div class="meter-fill fill-emerald" data-width="99.9%"></div>
+                    <div class="meter-group" style="margin-top: auto;">
+                        <div class="meter-label">
+                            <span>UPTIME</span>
+                            <span class="meter-val text-emerald">99.98%</span>
+                        </div>
+                        <div class="meter-track meter-track-lg">
+                            <div class="meter-fill fill-indigo-emerald" data-width="99%"></div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Bottom Full-Width Pipeline Efficiency Bar -->
+            <!-- Bottom Full-Width SYSTEM SPEC Bar (Figma 3:1832) -->
             <div class="bento-pipeline-bar glass-panel reveal-item" style="--delay: 0.25s;">
                 <div class="pipeline-info">
-                    <span class="pipeline-dot"></span>
-                    <span class="pipeline-title">HIỆU SUẤT ĐỒNG BỘ HỆ SINH THÁI VIBIO ENGINE &amp; CLOUD</span>
+                    <span class="pipeline-title">SYSTEM SPEC</span>
                 </div>
                 <div class="pipeline-track">
-                    <div class="pipeline-fill" data-width="96%"></div>
+                    <div class="pipeline-fill" data-width="94%"></div>
                 </div>
                 <div class="pipeline-stats">
-                    <span>99.4% Optimization</span>
-                    <span>•</span>
-                    <span class="text-cyan">Zero-Latency Sync</span>
+                    <span class="pipeline-pct">94% HIỆU SUẤT TỐI ƯU</span>
                 </div>
             </div>
         </div>
@@ -444,102 +382,84 @@
 </section>
 
 <!-- ==========================================================================
-     3. FLAGSHIP PRODUCT SHOWCASE: DEAD ISLAND SURVIVAL
+     3. FLAGSHIP PRODUCT SPOTLIGHT: VIBIO CLOUD PLATFORM (Figma 3:1839)
      ========================================================================== -->
 <section class="section-block section-product-spotlight" id="products">
     <div class="container">
         <div class="product-showcase-shell glass-panel reveal-item" id="game">
-            <!-- Left Artwork Frame -->
+            <div class="spotlight-crimson-orb" aria-hidden="true"></div>
+
+            <!-- Left Artwork Frame: Vibio Cloud Platform Tech Visual -->
             <div class="product-visual-col">
-                <div class="product-art-wrapper">
-                    <img src="/images/background.jpg" alt="DEAD ISLAND SURVIVAL - VIBIO Flagship Product" class="product-art-img" />
-                    <div class="product-art-gradient"></div>
+                <div class="product-art-wrapper vibio-platform-art">
+                    <div class="platform-grid-bg"></div>
+                    <div class="platform-orb-orange"></div>
+
+                    <!-- Concentric Tech Rings -->
+                    <div class="platform-ring ring-sm"></div>
+                    <div class="platform-ring ring-md"></div>
+                    <div class="platform-ring ring-lg"></div>
+
+                    <!-- Floating Data Cards matching Figma 5:1186, 5:1187 -->
+                    <div class="platform-data-card dc-top-left" aria-hidden="true"></div>
+                    <div class="platform-data-card dc-mid-right" aria-hidden="true"></div>
+
+                    <!-- Central Circuit Lines & Chip V matching Figma 5:1184, 5:1185 -->
+                    <div class="platform-center-stage">
+                        <div class="circuit-line line-top"><span class="circuit-dot dot-top"></span></div>
+                        <div class="circuit-line line-left"><span class="circuit-dot dot-left"></span></div>
+                        <div class="circuit-line line-right"><span class="circuit-dot dot-right"></span></div>
+
+                        <div class="platform-v-box">
+                            <span class="v-letter">V</span>
+                        </div>
+                    </div>
+
+                    <div class="platform-bottom-fade"></div>
 
                     <div class="product-top-badges">
-                        <span class="ip-badge">
-                            <span class="ip-dot"></span>
-                            VIBIO ORIGINAL IP // 2026
-                        </span>
+                        <span class="ip-badge">VIBIO TECHNOLOGY</span>
                     </div>
 
                     <div class="product-bottom-overlay">
                         <h2 class="product-art-title">
-                            Dead Island <span class="text-gradient-crimson">Survival</span>
+                            Vibio Cloud <span class="text-gradient-crimson">Platform</span>
                         </h2>
                         <p class="product-art-sub">
-                            S&#x1EF1; S&#x1ED1;ng S&#xF3;t L&#xE0; &#x110;&#x1EB7;c Quy&#x1EC1;n Duy Nh&#x1EA5;t Trong &#x110;&#xEA;m T&#x1ED1;i — Phát triển &amp; phát hành bởi VIBIO Technology
+                            Nền tảng công nghệ giúp doanh nghiệp vận hành thông minh, an toàn và hiệu quả.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Product Commercial Specs & Details -->
+            <!-- Right Details Column matching Figma 3:1853 -->
             <div class="product-details-col">
-                <div class="product-eyebrow">SẢN PHẨM THƯƠNG MẠI CHỦ LỰC // FLAGSHIP TITLE</div>
-
-                <div class="product-genre-pills">
-                    <span class="genre-pill pill-active-crimson">Survival Horror</span>
-                    <span class="genre-pill">Open World</span>
-                    <span class="genre-pill">Co-Op 4 Người</span>
-                    <span class="genre-pill">VIBIO 3D Engine</span>
-                </div>
-
-                <p class="product-description">
-                    Một hòn đảo biệt lập phát đi tín hiệu khẩn cấp bí ẩn. Bước qua cánh cổng dinh thự cổ, ứng dụng hệ thống vũ khí vật lý tự chế và nguồn sáng giới hạn để sinh tồn trước bầy đàn zombie biến dị được điều khiển bởi <strong>VIBIO Neural Swarm AI</strong>.
+                <p class="product-description" id="productTabDesc">
+                    Nền tảng công nghệ trọn gói, vận hành trên VIBIO 3D &amp; Atmospheric Engine™ với dữ liệu thời gian thực, giám sát linh hoạt và hệ thống AI thích nghi.
                 </p>
 
-                <!-- Technical Specs Table -->
+                <!-- 5-Row Specs Table matching Figma 3:1866 -->
                 <div class="product-specs-box">
                     <div class="p-spec-row">
-                        <span class="p-spec-key">Nhà phát triển:</span>
-                        <span class="p-spec-val">VIBIO TECHNOLOGY</span>
+                        <span class="p-spec-key">PHIÊN BẢN</span>
+                        <span class="p-spec-val">v2.4.0-stable</span>
                     </div>
                     <div class="p-spec-row">
-                        <span class="p-spec-key">Động cơ đồ họa:</span>
-                        <span class="p-spec-val text-cyan">VIBIO 3D &amp; Atmospheric Engine v3.2</span>
+                        <span class="p-spec-key">ENGINE</span>
+                        <span class="p-spec-val text-cyan">VIBIO Atmospheric 4.2</span>
                     </div>
                     <div class="p-spec-row">
-                        <span class="p-spec-key">Chế độ vận hành:</span>
-                        <span class="p-spec-val">Chiến dịch Đơn &amp; Co-Op 4 Người</span>
+                        <span class="p-spec-key">ĐỘ PHÂN GIẢI TỐI ĐA</span>
+                        <span class="p-spec-val">4K / 3840×2160</span>
                     </div>
                     <div class="p-spec-row">
-                        <span class="p-spec-key">Quy mô nội dung:</span>
-                        <span class="p-spec-val">96+ Nhiệm vụ &amp; Thế giới mở 36 km²</span>
+                        <span class="p-spec-key">RAY-TRACING</span>
+                        <span class="p-spec-val text-emerald">HỖ TRỢ</span>
                     </div>
-                </div>
-
-                <!-- Supported Platforms Icons -->
-                <div class="product-platforms-row">
-                    <span class="platform-label">Nền tảng hỗ trợ:</span>
-                    <div class="platform-icons-list">
-                        <span class="plat-chip" title="PC (Windows / Steam)">PC</span>
-                        <span class="plat-chip" title="PlayStation 5">PS5</span>
-                        <span class="plat-chip" title="Xbox Series X|S">XBOX</span>
-                        <span class="plat-chip" title="Cloud Mobile">CLOUD</span>
+                    <div class="p-spec-row">
+                        <span class="p-spec-key">DUNG LƯỢNG</span>
+                        <span class="p-spec-val">38.6 GB (.7z)</span>
                     </div>
-                </div>
-
-                <!-- Product CTA Row -->
-                <div class="product-actions-row">
-                    <button type="button" class="btn-outline-sleek" id="btnHeroTrailer">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                        </svg>
-                        <span>Xem Teaser Sản Phẩm</span>
-                    </button>
-
-                    <a href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="btn-crimson-glow"
-                       title="Tải file nén sản phẩm .7z">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                            <polyline points="7 10 12 15 17 10" />
-                            <line x1="12" y1="15" x2="12" y2="3" />
-                        </svg>
-                        <span>Tải Game Bản Nén (.7z)</span>
-                    </a>
                 </div>
             </div>
         </div>
@@ -547,114 +467,78 @@
 </section>
 
 <!-- ==========================================================================
-     4. BREAKTHROUGH FEATURES: CÔNG NGHỆ & TÍNH NĂNG ĐỘT PHÁ
+     4. BREAKTHROUGH FEATURES (Figma 3:1920)
      ========================================================================== -->
 <section class="section-block section-features" id="features">
     <div class="container">
         <div class="section-center-header reveal-item">
-            <h2 class="section-heading">
-                Công Nghệ &amp; <span class="text-gradient-blue">Tính Năng Đột Phá</span>
+            <h2 class="section-heading heading-gradient">
+                Công Nghệ &amp; Tính Năng Đột Phá
             </h2>
             <p class="section-subtext">
-                Những công nghệ độc quyền và cơ chế gameplay tiên tiến được đội ngũ kỹ sư VIBIO Technology tích hợp trong sản phẩm
+                Sáu trụ cột kỹ thuật tạo nên trải nghiệm tương tác đỉnh cao của VIBIO.
             </p>
         </div>
 
         <div class="features-matrix-grid">
-                <div class="feature-tech-card glass-panel spotlight-card reveal-item glow-blue" style="--delay: 0s;">
-                    <div class="ft-card-top">
-                        <div class="ft-icon-box">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                        </div>
-                        <span class="ft-module-num">01</span>
+                <div class="feature-tech-card glass-panel spotlight-card reveal-item theme-blue" style="--delay: 0s;">
+                    <div class="ft-icon-box">
+                        <img src="/images/figma/feat-1.svg" alt="" width="28" height="28" />
                     </div>
-
-                    <h3 class="ft-title">Chi&#x1EBF;n &#x110;&#x1EA5;u C&#x1EAD;n Chi&#x1EBF;n Kh&#x1ED1;c Li&#x1EC7;t</h3>
-                    <p class="ft-desc">H&#x1EC7; th&#x1ED1;ng combat &#x111;a d&#x1EA1;ng v&#x1EDB;i h&#xE0;ng tr&#x103;m lo&#x1EA1;i v&#x169; kh&#xED; t&#x1EF1; ch&#x1EBF; t&#x1EEB; &#x111;&#x1ED3; v&#x1EAD;t tr&#xEA;n &#x111;&#x1EA3;o. M&#x1ED7;i c&#xFA; &#x111;&#xE1;nh &#x111;&#x1EC1;u mang t&#xED;nh s&#x1ED1;ng c&#xF2;n.</p>
-
-                    <div class="ft-footer">
-                        <span class="ft-badge">MELEE COMBAT</span>
-                        <span class="ft-stat">200&#x2B; V&#x169; Kh&#xED;</span>
+                    <h3 class="ft-title">&#x110;&#x1ED3; H&#x1ECD;a Th&#x1EBF; H&#x1EC7; M&#x1EDB;i</h3>
+                    <p class="ft-desc">Ray-tracing th&#x1EDD;i gian th&#x1EF1;c, &#xE1;nh s&#xE1;ng to&#xE0;n c&#x1EE5;c v&#xE0; v&#x1EAD;t li&#x1EC7;u PBR ch&#xE2;n th&#x1EF1;c &#x111;&#x1EBF;n t&#x1EEB;ng chi ti&#x1EBF;t.</p>
+                    <div class="ft-footer-pill">
+                        <span class="ft-badge-pill">4K &#xB7; 144 FPS</span>
                     </div>
                 </div>
-                <div class="feature-tech-card glass-panel spotlight-card reveal-item glow-cyan" style="--delay: 0.08s;">
-                    <div class="ft-card-top">
-                        <div class="ft-icon-box">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-                        </div>
-                        <span class="ft-module-num">02</span>
+                <div class="feature-tech-card glass-panel spotlight-card reveal-item theme-cyan" style="--delay: 0.08s;">
+                    <div class="ft-icon-box">
+                        <img src="/images/figma/feat-2.svg" alt="" width="28" height="28" />
                     </div>
-
-                    <h3 class="ft-title">H&#x1EC7; Th&#x1ED1;ng Th&#x1EC3; Ch&#x1EA5;t &amp; Ho&#x1EA3;ng Lo&#x1EA1;n</h3>
-                    <p class="ft-desc">Nh&#x1ECB;p tim t&#x103;ng t&#x1ED1;c khi b&#x1ECB; truy &#x111;u&#x1ED5;i, ti&#x1EBF;ng th&#x1EDF; d&#x1ED1;c l&#xE0;m m&#x1EDD; &#x1ED1;ng k&#xED;nh, t&#x1EA1;o c&#x1EA3;m gi&#xE1;c kinh ho&#xE0;ng ng&#x1ED9;t ng&#x1EA1;t ch&#xE2;n th&#x1EF1;c t&#x1ED1;i &#x111;a.</p>
-
-                    <div class="ft-footer">
-                        <span class="ft-badge">PSYCHOLOGICAL</span>
-                        <span class="ft-stat">180&#x2B; BPM Stress</span>
+                    <h3 class="ft-title">&#xC2;m Thanh 3D Kh&#xF4;ng Gian</h3>
+                    <p class="ft-desc">&#xC2;m thanh &#x111;&#x1ECB;nh v&#x1ECB; theo v&#x1EAD;t th&#x1EC3;, ph&#x1EA3;n x&#x1EA1; m&#xF4;i tr&#x1B0;&#x1EDD;ng &#x111;&#x1ED9;ng mang l&#x1EA1;i c&#x1EA3;m gi&#xE1;c &#x111;&#x1EAF;m ch&#xEC;m tuy&#x1EC7;t &#x111;&#x1ED1;i.</p>
+                    <div class="ft-footer-pill">
+                        <span class="ft-badge-pill">7.1.4 ATMOS</span>
                     </div>
                 </div>
-                <div class="feature-tech-card glass-panel spotlight-card reveal-item glow-indigo" style="--delay: 0.16s;">
-                    <div class="ft-card-top">
-                        <div class="ft-icon-box">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-                        </div>
-                        <span class="ft-module-num">03</span>
+                <div class="feature-tech-card glass-panel spotlight-card reveal-item theme-indigo" style="--delay: 0.16s;">
+                    <div class="ft-icon-box">
+                        <img src="/images/figma/feat-3.svg" alt="" width="28" height="28" />
                     </div>
-
-                    <h3 class="ft-title">M&#xF4;i Tr&#x1B0;&#x1EDD;ng M&#x1EDF; &#x110;&#x1EA3;o Ch&#x1EBF;t Ch&#xF3;c</h3>
-                    <p class="ft-desc">Kh&#xE1;m ph&#xE1; bi&#x1EC7;t th&#x1EF1; hoang t&#xE0;n, &#x111;&#x1B0;&#x1EDD;ng h&#x1EA7;m b&#xED; m&#x1EAD;t d&#x1B0;&#x1EDB;i l&#xF2;ng &#x111;&#x1EA5;t v&#xE0; r&#x1EEB;ng s&#x1B0;&#x1A1;ng m&#xF9; &#x111;&#x1ED9;c h&#x1EA1;i ph&#x1EE7; k&#xED;n t&#xE0;n t&#xED;ch.</p>
-
-                    <div class="ft-footer">
-                        <span class="ft-badge">OPEN WORLD</span>
-                        <span class="ft-stat">36 km&#xB2; Kh&#xE1;m Ph&#xE1;</span>
+                    <h3 class="ft-title">AI Th&#xF4;ng Minh</h3>
+                    <p class="ft-desc">Th&#x1EF1;c th&#x1EC3; t&#x1EF1; h&#x1ECD;c t&#x1EEB; h&#xE0;nh vi ng&#x1B0;&#x1EDD;i d&#xF9;ng, th&#xED;ch nghi quy tr&#xEC;nh v&#xE0; &#x111;&#x1B0;a ra g&#x1EE3;i &#xFD; th&#xF4;ng minh theo ng&#x1EEF; c&#x1EA3;nh.</p>
+                    <div class="ft-footer-pill">
+                        <span class="ft-badge-pill">0.8ms INFERENCE</span>
                     </div>
                 </div>
-                <div class="feature-tech-card glass-panel spotlight-card reveal-item glow-cyan" style="--delay: 0.24s;">
-                    <div class="ft-card-top">
-                        <div class="ft-icon-box">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path><path d="M12 12 2.1 10.5"></path></svg>
-                        </div>
-                        <span class="ft-module-num">04</span>
+                <div class="feature-tech-card glass-panel spotlight-card reveal-item theme-cyan" style="--delay: 0.24s;">
+                    <div class="ft-icon-box">
+                        <img src="/images/figma/feat-4.svg" alt="" width="28" height="28" />
                     </div>
-
-                    <h3 class="ft-title">Zombie AI Bi&#x1EBF;n D&#x1ECB; C&#x1EA5;p Cao</h3>
-                    <p class="ft-desc">K&#x1EBB; th&#xF9; c&#xF3; th&#xED;nh gi&#xE1;c si&#xEA;u nh&#x1EA1;y, kh&#x1EA3; n&#x103;ng ph&#x1ED1;i h&#x1EE3;p s&#x103;n m&#x1ED3;i v&#xE0; bi&#x1EBF;n &#x111;&#x1ED5;i h&#xE0;nh vi theo chu k&#x1EF3; ng&#xE0;y &#x111;&#xEA;m tr&#xEA;n &#x111;&#x1EA3;o.</p>
-
-                    <div class="ft-footer">
-                        <span class="ft-badge">DYNAMIC AI</span>
-                        <span class="ft-stat">12 Ch&#x1EE7;ng Lo&#x1EA1;i</span>
+                    <h3 class="ft-title">H&#x1EC7; Th&#x1ED1;ng T&#x1B0;&#x1A1;ng T&#xE1;c V&#x1EAD;t L&#xFD;</h3>
+                    <p class="ft-desc">M&#xF4; ph&#x1ECF;ng v&#x1EAD;t li&#x1EC7;u, k&#x1EBF;t c&#x1EA5;u v&#xE0; chuy&#x1EC3;n &#x111;&#x1ED9;ng ch&#xED;nh x&#xE1;c theo &#x111;&#x1ECB;nh lu&#x1EAD;t v&#x1EAD;t l&#xFD; cho m&#xF4; h&#xEC;nh s&#x1ED1;.</p>
+                    <div class="ft-footer-pill">
+                        <span class="ft-badge-pill">240Hz PHYSICS</span>
                     </div>
                 </div>
-                <div class="feature-tech-card glass-panel spotlight-card reveal-item glow-blue" style="--delay: 0.32s;">
-                    <div class="ft-card-top">
-                        <div class="ft-icon-box">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9"></path></svg>
-                        </div>
-                        <span class="ft-module-num">05</span>
+                <div class="feature-tech-card glass-panel spotlight-card reveal-item theme-blue" style="--delay: 0.32s;">
+                    <div class="ft-icon-box">
+                        <img src="/images/figma/feat-5.svg" alt="" width="28" height="28" />
                     </div>
-
-                    <h3 class="ft-title">Ch&#x1EBF; T&#x1EA1;o &amp; N&#xE2;ng C&#x1EA5;p T&#x1EF1; Do</h3>
-                    <p class="ft-desc">T&#x1EAD;n d&#x1EE5;ng m&#x1ECD;i ph&#x1EBF; li&#x1EC7;u t&#x1EEB; h&#xF2;n &#x111;&#x1EA3;o &#x111;&#x1EC3; ch&#x1EBF; t&#x1EA1;o v&#x169; kh&#xED; c&#x1EAD;n chi&#x1EBF;n, b&#x1EAB;y r&#x1EAD;p, thu&#x1ED1;c h&#x1ED3;i ph&#x1EE5;c v&#xE0; n&#xE2;ng c&#x1EA5;p trang b&#x1ECB; sinh t&#x1ED3;n.</p>
-
-                    <div class="ft-footer">
-                        <span class="ft-badge">CRAFTING</span>
-                        <span class="ft-stat">150&#x2B; C&#xF4;ng Th&#x1EE9;c</span>
+                    <h3 class="ft-title">C&#x1ED9;ng T&#xE1;c &#x110;a Ng&#x1B0;&#x1EDD;i D&#xF9;ng</h3>
+                    <p class="ft-desc">L&#xE0;m vi&#x1EC7;c nh&#xF3;m th&#x1EDD;i gian th&#x1EF1;c v&#x1EDB;i &#x111;&#x1ED3;ng b&#x1ED9; tr&#x1EA1;ng th&#xE1;i m&#x1B0;&#x1EE3;t m&#xE0; tr&#xEA;n m&#x1ECD;i n&#x1EC1;n t&#x1EA3;ng.</p>
+                    <div class="ft-footer-pill">
+                        <span class="ft-badge-pill">UP TO 16 USERS</span>
                     </div>
                 </div>
-                <div class="feature-tech-card glass-panel spotlight-card reveal-item glow-emerald" style="--delay: 0.4s;">
-                    <div class="ft-card-top">
-                        <div class="ft-icon-box">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                        </div>
-                        <span class="ft-module-num">06</span>
+                <div class="feature-tech-card glass-panel spotlight-card reveal-item theme-cyan" style="--delay: 0.4s;">
+                    <div class="ft-icon-box">
+                        <img src="/images/figma/feat-6.svg" alt="" width="28" height="28" />
                     </div>
-
-                    <h3 class="ft-title">Co-op 4 Ng&#x1B0;&#x1EDD;i C&#xF9;ng Sinh T&#x1ED3;n</h3>
-                    <p class="ft-desc">K&#x1EC1; vai s&#xE1;t c&#xE1;nh c&#xF9;ng &#x111;&#x1ED3;ng &#x111;&#x1ED9;i, ph&#xE2;n chia v&#x169; kh&#xED; v&#xE0; t&#xE0;i nguy&#xEA;n c&#x1EE9;u th&#x1B0;&#x1A1;ng trong c&#xE1;c chi&#x1EBF;n d&#x1ECB;ch sinh t&#x1ED3;n tr&#xEA;n &#x111;&#x1EA3;o.</p>
-
-                    <div class="ft-footer">
-                        <span class="ft-badge">CO-OP MULTIPLAYER</span>
-                        <span class="ft-stat">4 Ng&#x1B0;&#x1EDD;i Ch&#x1A1;i</span>
+                    <h3 class="ft-title">B&#x1EA3;o M&#x1EAD;t &amp; &#x110;&#x1ED3;ng B&#x1ED9; Cloud</h3>
+                    <p class="ft-desc">M&#xE3; h&#xF3;a &#x111;&#x1EA7;u cu&#x1ED1;i, l&#x1B0;u ti&#x1EBF;n tr&#xEC;nh tr&#xEA;n &#x111;&#xE1;m m&#xE2;y v&#xE0; x&#xE1;c th&#x1EF1;c &#x111;a l&#x1EDB;p b&#x1EA3;o v&#x1EC7; t&#xE0;i kho&#x1EA3;n.</p>
+                    <div class="ft-footer-pill">
+                        <span class="ft-badge-pill">AES-256 &#xB7; E2E</span>
                     </div>
                 </div>
         </div>
@@ -662,415 +546,325 @@
 </section>
 
 <!-- ==========================================================================
-     5. IN-DEPTH SYSTEM CATALOG: DANH MỤC HỆ THỐNG CHUYÊN SÂU (WEAPONS & CLASSES)
+     5. IN-DEPTH SYSTEM CATALOG (Figma 3:1997)
      ========================================================================== -->
 <section class="section-block section-systems" id="systems">
     <div class="container">
         <div class="systems-header-bar reveal-item" id="weapons">
             <div class="systems-title-group">
-                <h2 class="section-heading">
-                    Danh Mục <span class="text-gradient-blue">Hệ Thống Chuyên Sâu</span>
+                <h2 class="section-heading heading-gradient">
+                    Danh Mục Hệ Thống Chuyên Sâu
                 </h2>
             </div>
 
-            <!-- Interactive Tab Switcher -->
-            <div class="systems-tab-switcher" role="tablist" aria-label="Danh mục hệ thống sản phẩm">
+            <!-- 2-Tab Switcher matching Figma 3:2004 -->
+            <div class="systems-tab-switcher" role="tablist" aria-label="Danh mục hệ thống">
                 <button type="button" class="sys-tab-btn active" data-target="tabWeapons" role="tab" aria-selected="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
-                    <span>Hệ Thống Vũ Khí &amp; Vật Lý</span>
+                    <span>Giải Pháp Hạ Tầng</span>
                 </button>
                 <button type="button" class="sys-tab-btn" data-target="tabClasses" role="tab" aria-selected="false" id="classes">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                    <span>Lớp Nhân Vật &amp; AI</span>
+                    <span>Giải Pháp Ứng Dụng</span>
                 </button>
             </div>
         </div>
 
-        <!-- TAB PANEL 1: WEAPONS & PHYSICS SYSTEM -->
+        <!-- TAB PANEL 1: GIẢI PHÁP HẠ TẦNG (Figma 3:2010) -->
         <div class="systems-tab-panel active" id="tabWeapons" role="tabpanel">
             <div class="catalog-cards-grid">
-                    <div class="catalog-card glass-panel spotlight-card ">
-                        <div class="cat-card-top">
-                            <div class="cat-icon-box">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <line x1="22" y1="12" x2="18" y2="12"></line>
-                                    <line x1="6" y1="12" x2="2" y2="12"></line>
-                                    <line x1="12" y1="6" x2="12" y2="2"></line>
-                                    <line x1="12" y1="22" x2="12" y2="18"></line>
-                                </svg>
+                        <div class="catalog-card glass-panel spotlight-card">
+                            <div class="cat-svg-icon">
+                                <img src="/images/figma/sys-1.svg" alt="" width="40" height="40" />
                             </div>
-                            <span class="cat-badge ">C&#x1EAD;n Chi&#x1EBF;n N&#x1EB7;ng</span>
-                        </div>
-
-                        <h4 class="cat-title">G&#x1EAD;y B&#xF3;ng Ch&#xE0;y D&#xE2;y Th&#xE9;p Gai</h4>
-                        <p class="cat-desc">V&#x169; kh&#xED; th&#xF4; s&#x1A1; nh&#x1B0;ng c&#x1EF1;c k&#x1EF3; hi&#x1EC7;u qu&#x1EA3; &#x111;&#x1EC3; &#x111;&#x1EAD;p n&#xE1;t h&#x1ED9;p s&#x1ECD; c&#x1EE7;a nh&#x1EEF;ng k&#x1EBB; bi&#x1EBF;n d&#x1ECB;.</p>
-
-                        <div class="cat-metrics-list">
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>Sát thương vật lý</span>
-                                    <span class="cat-metric-num">88%</span>
+                            <h4 class="cat-title">Cloud Hosting</h4>
+                            <p class="cat-desc">M&#xE1;y ch&#x1EE7; &#x1EA3;o h&#xF3;a hi&#x1EC7;u n&#x103;ng cao v&#x1EDB;i kh&#x1EA3; n&#x103;ng m&#x1EDF; r&#x1ED9;ng linh ho&#x1EA1;t.</p>
+                            <div class="cat-metrics-list">
+                                <div class="cat-metric-row">
+                                    <div class="cat-metric-head">
+                                        <span>HI&#x1EC6;U N&#x102;NG</span>
+                                        <span class="cat-metric-num">72</span>
+                                    </div>
+                                    <div class="meter-track">
+                                        <div class="meter-fill fill-blue-indigo" data-width="72%"></div>
+                                    </div>
                                 </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-blue" data-width="88%"></div>
+                                <div class="cat-metric-row">
+                                    <div class="cat-metric-head">
+                                        <span>ĐỘ TIN CẬY</span>
+                                        <span class="cat-metric-num">58</span>
+                                    </div>
+                                    <div class="meter-track">
+                                        <div class="meter-fill fill-blue-indigo" data-width="58%"></div>
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>Độ cơ động &amp; Tốc độ</span>
-                                    <span class="cat-metric-num">82%</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-cyan" data-width="82%"></div>
-                                </div>
-                            </div>
-
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>Đặc tính: L&#x1EF1;c &#x110;&#x1EAD;p Ch&#xED; M&#x1EA1;ng</span>
-                                    <span class="cat-metric-num">85%</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-indigo" data-width="85%"></div>
+                                <div class="cat-metric-row">
+                                    <div class="cat-metric-head">
+                                        <span>TỐC ĐỘ</span>
+                                        <span class="cat-metric-num">85</span>
+                                    </div>
+                                    <div class="meter-track">
+                                        <div class="meter-fill fill-blue-indigo" data-width="85%"></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="catalog-card glass-panel spotlight-card card-featured-cyan">
-                        <div class="cat-card-top">
-                            <div class="cat-icon-box">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <line x1="22" y1="12" x2="18" y2="12"></line>
-                                    <line x1="6" y1="12" x2="2" y2="12"></line>
-                                    <line x1="12" y1="6" x2="12" y2="2"></line>
-                                    <line x1="12" y1="22" x2="12" y2="18"></line>
-                                </svg>
-                            </div>
-                            <span class="cat-badge badge-cyan-highlight">Ch&#x1EB7;t Ch&#xE9;m</span>
-                        </div>
-
-                        <h4 class="cat-title">R&#xEC;u C&#x1EE9;u H&#x1ECF;a &#x110;&#x1ED9;t K&#xED;ch</h4>
-                        <p class="cat-desc">C&#x1EAF;t &#x111;&#x1EE9;t g&#xE2;n c&#x1ED1;t v&#xE0; m&#x1EDF; toang nh&#x1EEF;ng c&#xE1;nh c&#x1EED;a b&#x1ECB; kh&#xF3;a k&#xED;n trong khu nh&#xE0; hoang.</p>
-
-                        <div class="cat-metrics-list">
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>Sát thương vật lý</span>
-                                    <span class="cat-metric-num">94%</span>
+                        <div class="catalog-featured-shell">
+                            <div class="catalog-card catalog-card-featured spotlight-card">
+                                <div class="featured-top-glow" aria-hidden="true"></div>
+                                <span class="featured-status-pill">ĐANG CHỌN</span>
+                                <div class="cat-svg-icon">
+                                    <img src="/images/figma/sys-2.svg" alt="" width="40" height="40" />
                                 </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-blue" data-width="94%"></div>
-                                </div>
-                            </div>
-
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>Độ cơ động &amp; Tốc độ</span>
-                                    <span class="cat-metric-num">88%</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-cyan" data-width="88%"></div>
-                                </div>
-                            </div>
-
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>Đặc tính: Xuy&#xEA;n Gi&#xE1;p Cao</span>
-                                    <span class="cat-metric-num">91%</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-indigo" data-width="91%"></div>
+                                <h4 class="cat-title">AI Platform</h4>
+                                <p class="cat-desc">Hu&#x1EA5;n luy&#x1EC7;n, tri&#x1EC3;n khai v&#xE0; tinh ch&#x1EC9;nh m&#xF4; h&#xEC;nh AI doanh nghi&#x1EC7;p.</p>
+                                <div class="cat-metrics-list">
+                                    <div class="cat-metric-row">
+                                        <div class="cat-metric-head">
+                                            <span>HI&#x1EC6;U N&#x102;NG</span>
+                                            <span class="cat-metric-num">88</span>
+                                        </div>
+                                        <div class="meter-track">
+                                            <div class="meter-fill fill-blue-cyan" data-width="88%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="cat-metric-row">
+                                        <div class="cat-metric-head">
+                                            <span>ĐỘ TIN CẬY</span>
+                                            <span class="cat-metric-num">64</span>
+                                        </div>
+                                        <div class="meter-track">
+                                            <div class="meter-fill fill-blue-cyan" data-width="64%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="cat-metric-row">
+                                        <div class="cat-metric-head">
+                                            <span>TỐC ĐỘ</span>
+                                            <span class="cat-metric-num">70</span>
+                                        </div>
+                                        <div class="meter-track">
+                                            <div class="meter-fill fill-blue-cyan" data-width="70%"></div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="catalog-card glass-panel spotlight-card ">
-                        <div class="cat-card-top">
-                            <div class="cat-icon-box">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <line x1="22" y1="12" x2="18" y2="12"></line>
-                                    <line x1="6" y1="12" x2="2" y2="12"></line>
-                                    <line x1="12" y1="6" x2="12" y2="2"></line>
-                                    <line x1="12" y1="22" x2="12" y2="18"></line>
-                                </svg>
+                        <div class="catalog-card glass-panel spotlight-card">
+                            <div class="cat-svg-icon">
+                                <img src="/images/figma/sys-3.svg" alt="" width="40" height="40" />
                             </div>
-                            <span class="cat-badge ">H&#x1ECF;a L&#x1EF1;c C&#x1EAD;n Chi&#x1EBF;n</span>
-                        </div>
-
-                        <h4 class="cat-title">S&#xFA;ng Shotgun C&#x1B0;a N&#xF2;ng &#x27;Nightmare&#x27;</h4>
-                        <p class="cat-desc">&#xC2;m thanh c&#x1EF1;c l&#x1EDB;n s&#x1EBD; thu h&#xFA;t c&#x1EA3; &#x111;&#xE0;n zombie, nh&#x1B0;ng l&#xE0; v&#x1ECB; c&#x1EE9;u tinh khi b&#x1ECB; d&#x1ED3;n v&#xE0;o ng&#xF5; c&#x1EE5;t.</p>
-
-                        <div class="cat-metrics-list">
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>Sát thương vật lý</span>
-                                    <span class="cat-metric-num">99%</span>
+                            <h4 class="cat-title">Dev Tools</h4>
+                            <p class="cat-desc">B&#x1ED9; c&#xF4;ng c&#x1EE5; SDK, API v&#xE0; CI/CD &#x111;&#x1EC3; x&#xE2;y d&#x1EF1;ng &#x1EE9;ng d&#x1EE5;ng nhanh h&#x1A1;n.</p>
+                            <div class="cat-metrics-list">
+                                <div class="cat-metric-row">
+                                    <div class="cat-metric-head">
+                                        <span>MODULE</span>
+                                        <span class="cat-metric-num">120</span>
+                                    </div>
+                                    <div class="meter-track">
+                                        <div class="meter-fill fill-blue-indigo" data-width="80%"></div>
+                                    </div>
                                 </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-blue" data-width="99%"></div>
+                                <div class="cat-metric-row">
+                                    <div class="cat-metric-head">
+                                        <span>ĐỘ TIN CẬY</span>
+                                        <span class="cat-metric-num">76</span>
+                                    </div>
+                                    <div class="meter-track">
+                                        <div class="meter-fill fill-blue-indigo" data-width="76%"></div>
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>Độ cơ động &amp; Tốc độ</span>
-                                    <span class="cat-metric-num">74%</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-cyan" data-width="74%"></div>
-                                </div>
-                            </div>
-
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>Đặc tính: &#x110;&#x1ED9; Gi&#x1EAD;t L&#x1EDB;n</span>
-                                    <span class="cat-metric-num">95%</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-indigo" data-width="95%"></div>
+                                <div class="cat-metric-row">
+                                    <div class="cat-metric-head">
+                                        <span>TỐC ĐỘ</span>
+                                        <span class="cat-metric-num">52</span>
+                                    </div>
+                                    <div class="meter-track">
+                                        <div class="meter-fill fill-blue-indigo" data-width="52%"></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="catalog-card glass-panel spotlight-card ">
-                        <div class="cat-card-top">
-                            <div class="cat-icon-box">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <line x1="22" y1="12" x2="18" y2="12"></line>
-                                    <line x1="6" y1="12" x2="2" y2="12"></line>
-                                    <line x1="12" y1="6" x2="12" y2="2"></line>
-                                    <line x1="12" y1="22" x2="12" y2="18"></line>
-                                </svg>
+                        <div class="catalog-card glass-panel spotlight-card">
+                            <div class="cat-svg-icon">
+                                <img src="/images/figma/sys-4.svg" alt="" width="40" height="40" />
                             </div>
-                            <span class="cat-badge ">&#xC1;m S&#xE1;t T&#x1EA7;m Xa</span>
-                        </div>
-
-                        <h4 class="cat-title">N&#x1ECF; S&#x103;n B&#x1EAF;n Gi&#x1EA3;m Thanh</h4>
-                        <p class="cat-desc">Ti&#xEA;u di&#x1EC7;t m&#x1EE5;c ti&#xEA;u trong b&#xF3;ng &#x111;&#xEA;m m&#xE0; kh&#xF4;ng l&#xE0;m l&#x1ED9; v&#x1ECB; tr&#xED; c&#x1EE7;a b&#x1EA1;n.</p>
-
-                        <div class="cat-metrics-list">
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>Sát thương vật lý</span>
-                                    <span class="cat-metric-num">78%</span>
+                            <h4 class="cat-title">B&#x1EA3;o M&#x1EAD;t</h4>
+                            <p class="cat-desc">X&#xE1;c th&#x1EF1;c &#x111;a l&#x1EDB;p, m&#xE3; h&#xF3;a v&#xE0; gi&#xE1;m s&#xE1;t an ninh th&#x1EDD;i gian th&#x1EF1;c.</p>
+                            <div class="cat-metrics-list">
+                                <div class="cat-metric-row">
+                                    <div class="cat-metric-head">
+                                        <span>B&#x1EA2;O V&#x1EC6;</span>
+                                        <span class="cat-metric-num">66</span>
+                                    </div>
+                                    <div class="meter-track">
+                                        <div class="meter-fill fill-blue-indigo" data-width="66%"></div>
+                                    </div>
                                 </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-blue" data-width="78%"></div>
+                                <div class="cat-metric-row">
+                                    <div class="cat-metric-head">
+                                        <span>ĐỘ TIN CẬY</span>
+                                        <span class="cat-metric-num">80</span>
+                                    </div>
+                                    <div class="meter-track">
+                                        <div class="meter-fill fill-blue-indigo" data-width="80%"></div>
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>Độ cơ động &amp; Tốc độ</span>
-                                    <span class="cat-metric-num">96%</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-cyan" data-width="96%"></div>
-                                </div>
-                            </div>
-
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>Đặc tính: Ho&#xE0;n To&#xE0;n Im L&#x1EB7;ng</span>
-                                    <span class="cat-metric-num">98%</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-indigo" data-width="98%"></div>
+                                <div class="cat-metric-row">
+                                    <div class="cat-metric-head">
+                                        <span>TỐC ĐỘ</span>
+                                        <span class="cat-metric-num">92</span>
+                                    </div>
+                                    <div class="meter-track">
+                                        <div class="meter-fill fill-blue-indigo" data-width="92%"></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
             </div>
         </div>
 
-        <!-- TAB PANEL 2: SURVIVOR CLASSES & AI -->
+        <!-- TAB PANEL 2: GIẢI PHÁP ỨNG DỤNG -->
         <div class="systems-tab-panel" id="tabClasses" role="tabpanel">
             <div class="catalog-cards-grid">
                     <div class="catalog-card glass-panel spotlight-card ">
-                        <div class="cat-card-top">
-                            <div class="cat-icon-box">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="12" cy="7" r="4"></circle>
-                                </svg>
-                            </div>
-                            <span class="cat-badge ">Trinh S&#xE1;t &amp; T&#x1EA5;n C&#xF4;ng</span>
+                        <div class="cat-svg-icon">
+                            <img src="/images/figma/sys-1.svg" alt="" width="40" height="40" />
                         </div>
-
-                        <h4 class="cat-title">Trinh S&#xE1;t &#x110;&#x1EA3;o Hoang (Sam B)</h4>
-                        <p class="cat-desc">T&#x103;ng 40% s&#xE1;t th&#x1B0;&#x1A1;ng tay kh&#xF4;ng, ph&#xE1;t hi&#x1EC7;n zombie t&#x1EEB; kho&#x1EA3;ng c&#xE1;ch xa.</p>
-
+                        <h4 class="cat-title">Dead Island Survival</h4>
+                        <p class="cat-desc">T&#x1EF1;a game sinh t&#x1ED3;n th&#x1EBF; gi&#x1EDB;i m&#x1EDF; &#x1EE9;ng d&#x1EE5;ng to&#xE0;n b&#x1ED9; s&#x1EE9;c m&#x1EA1;nh c&#x1EE7;a VIBIO 3D Engine &amp; Swarm AI.</p>
                         <div class="cat-metrics-list">
                             <div class="cat-metric-row">
                                 <div class="cat-metric-head">
-                                    <span>Tỷ lệ sống sót mô phỏng</span>
-                                    <span class="cat-metric-num">72%</span>
+                                    <span>MỨC ĐỘ HOÀN THIỆN</span>
+                                    <span class="cat-metric-num">96%</span>
                                 </div>
                                 <div class="meter-track">
-                                    <div class="meter-fill fill-cyan" data-width="72%"></div>
+                                    <div class="meter-fill fill-blue-cyan" data-width="96%"></div>
                                 </div>
                             </div>
-
                             <div class="cat-metric-row">
                                 <div class="cat-metric-head">
-                                    <span>Chỉ số sức bền chiến thuật</span>
-                                    <span class="cat-metric-num">90%</span>
+                                    <span>TỐI ƯU HÓA</span>
+                                    <span class="cat-metric-num">90</span>
                                 </div>
                                 <div class="meter-track">
-                                    <div class="meter-fill fill-blue" data-width="90%"></div>
+                                    <div class="meter-fill fill-blue-indigo" data-width="90%"></div>
                                 </div>
                             </div>
-
                             <div class="cat-metric-row">
                                 <div class="cat-metric-head">
-                                    <span>Ưu thế: T&#x1ED1;c &#x111;&#x1ED9; ch&#x1EA1;y b&#x1EC1;n b&#x1EC9;</span>
-                                    <span class="cat-metric-num">80%</span>
+                                    <span>CO-OP 4 NG&#x1AF;&#x1EDC;I</span>
+                                    <span class="cat-metric-num">80</span>
                                 </div>
                                 <div class="meter-track">
-                                    <div class="meter-fill fill-indigo" data-width="80%"></div>
+                                    <div class="meter-fill fill-indigo-cyan" data-width="80%"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="catalog-card glass-panel spotlight-card card-featured-cyan">
-                        <div class="cat-card-top">
-                            <div class="cat-icon-box">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="12" cy="7" r="4"></circle>
-                                </svg>
-                            </div>
-                            <span class="cat-badge badge-cyan-highlight">Chi&#x1EBF;n &#x110;&#x1EA5;u &amp; &#x110;&#x1ED9;t K&#xED;ch</span>
+                        <div class="cat-svg-icon">
+                            <img src="/images/figma/sys-2.svg" alt="" width="40" height="40" />
                         </div>
-
-                        <h4 class="cat-title">C&#x1EF1;u Binh &#x110;&#x1EB7;c Nhi&#x1EC7;m (Marcus)</h4>
-                        <p class="cat-desc">S&#x1EE9;c s&#xE1;t th&#x1B0;&#x1A1;ng c&#x1EAD;n chi&#x1EBF;n &#x2B;35%, kh&#x1EA3; n&#x103;ng ch&#x1ECB;u &#x111;au v&#x1B0;&#x1EE3;t tr&#x1ED9;i khi b&#x1ECB; v&#xE2;y &#xE9;p.</p>
-
+                        <h4 class="cat-title">Vibio Cloud Gateway</h4>
+                        <p class="cat-desc">C&#x1ED5;ng &#x111;&#x1ECB;nh tuy&#x1EBF;n th&#xF4;ng minh t&#x1EF1; &#x111;&#x1ED9;ng ch&#x1ECD;n node m&#xE1;y ch&#x1EE7; g&#x1EA7;n nh&#x1EA5;t v&#x1EDB;i &#x111;&#x1ED9; tr&#x1EC5; d&#x1B0;&#x1EDB;i 18ms.</p>
                         <div class="cat-metrics-list">
                             <div class="cat-metric-row">
                                 <div class="cat-metric-head">
-                                    <span>Tỷ lệ sống sót mô phỏng</span>
-                                    <span class="cat-metric-num">82%</span>
+                                    <span>MỨC ĐỘ HOÀN THIỆN</span>
+                                    <span class="cat-metric-num">99%</span>
                                 </div>
                                 <div class="meter-track">
-                                    <div class="meter-fill fill-cyan" data-width="82%"></div>
+                                    <div class="meter-fill fill-blue-cyan" data-width="99%"></div>
                                 </div>
                             </div>
-
                             <div class="cat-metric-row">
                                 <div class="cat-metric-head">
-                                    <span>Chỉ số sức bền chiến thuật</span>
-                                    <span class="cat-metric-num">95%</span>
+                                    <span>TỐI ƯU HÓA</span>
+                                    <span class="cat-metric-num">95</span>
                                 </div>
                                 <div class="meter-track">
-                                    <div class="meter-fill fill-blue" data-width="95%"></div>
+                                    <div class="meter-fill fill-blue-indigo" data-width="95%"></div>
                                 </div>
                             </div>
-
                             <div class="cat-metric-row">
                                 <div class="cat-metric-head">
-                                    <span>Ưu thế: Ph&#xE1; v&#xE2;y &#x111;i&#xEA;u luy&#x1EC7;n</span>
-                                    <span class="cat-metric-num">86%</span>
+                                    <span>AUTO-SCALING</span>
+                                    <span class="cat-metric-num">86</span>
                                 </div>
                                 <div class="meter-track">
-                                    <div class="meter-fill fill-indigo" data-width="86%"></div>
+                                    <div class="meter-fill fill-indigo-cyan" data-width="86%"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="catalog-card glass-panel spotlight-card ">
-                        <div class="cat-card-top">
-                            <div class="cat-icon-box">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="12" cy="7" r="4"></circle>
-                                </svg>
-                            </div>
-                            <span class="cat-badge ">Ch&#x1EBF; T&#x1EA1;o &amp; Ph&#xF2;ng Th&#x1EE7;</span>
+                        <div class="cat-svg-icon">
+                            <img src="/images/figma/sys-3.svg" alt="" width="40" height="40" />
                         </div>
-
-                        <h4 class="cat-title">K&#x1EF9; S&#x1B0; C&#x1A1; Kh&#xED; (Elena)</h4>
-                        <p class="cat-desc">Ch&#x1EBF; t&#x1EA1;o v&#x169; kh&#xED; &#x111;&#x1EB7;c bi&#x1EC7;t t&#x1EEB; ph&#x1EBF; li&#x1EC7;u tr&#xEA;n &#x111;&#x1EA3;o, s&#x1EED;a ch&#x1EEF;a r&#xE0;o ch&#x1EAF;n nhanh g&#x1EA5;p &#x111;&#xF4;i.</p>
-
+                        <h4 class="cat-title">VIBIO Spatial Studio</h4>
+                        <p class="cat-desc">B&#x1ED9; c&#xF4;ng c&#x1EE5; thi&#x1EBF;t k&#x1EBF; &#xE2;m thanh kh&#xF4;ng gian 3D v&#xE0; hi&#x1EC7;u &#x1EE9;ng h&#x1EA1;t GPU tr&#x1EF1;c quan.</p>
                         <div class="cat-metrics-list">
                             <div class="cat-metric-row">
                                 <div class="cat-metric-head">
-                                    <span>Tỷ lệ sống sót mô phỏng</span>
-                                    <span class="cat-metric-num">74%</span>
+                                    <span>MỨC ĐỘ HOÀN THIỆN</span>
+                                    <span class="cat-metric-num">94%</span>
                                 </div>
                                 <div class="meter-track">
-                                    <div class="meter-fill fill-cyan" data-width="74%"></div>
+                                    <div class="meter-fill fill-blue-cyan" data-width="94%"></div>
                                 </div>
                             </div>
-
                             <div class="cat-metric-row">
                                 <div class="cat-metric-head">
-                                    <span>Chỉ số sức bền chiến thuật</span>
-                                    <span class="cat-metric-num">84%</span>
+                                    <span>TỐI ƯU HÓA</span>
+                                    <span class="cat-metric-num">84</span>
                                 </div>
                                 <div class="meter-track">
-                                    <div class="meter-fill fill-blue" data-width="84%"></div>
+                                    <div class="meter-fill fill-blue-indigo" data-width="84%"></div>
                                 </div>
                             </div>
-
                             <div class="cat-metric-row">
                                 <div class="cat-metric-head">
-                                    <span>Ưu thế: Kh&#xE9;o l&#xE9;o &amp; s&#xE1;ng t&#x1EA1;o</span>
+                                    <span>REAL-TIME PREVIEW</span>
+                                    <span class="cat-metric-num">98</span>
+                                </div>
+                                <div class="meter-track">
+                                    <div class="meter-fill fill-indigo-cyan" data-width="98%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="catalog-card glass-panel spotlight-card ">
+                        <div class="cat-svg-icon">
+                            <img src="/images/figma/sys-4.svg" alt="" width="40" height="40" />
+                        </div>
+                        <h4 class="cat-title">VIBIO Telemetry Hub</h4>
+                        <p class="cat-desc">Gi&#xE1;m s&#xE1;t hi&#x1EC7;u n&#x103;ng khung h&#xEC;nh, b&#x103;ng th&#xF4;ng v&#xE0; tr&#x1EA1;ng th&#xE1;i m&#xE1;y ch&#x1EE7; theo th&#x1EDD;i gian th&#x1EF1;c.</p>
+                        <div class="cat-metrics-list">
+                            <div class="cat-metric-row">
+                                <div class="cat-metric-head">
+                                    <span>MỨC ĐỘ HOÀN THIỆN</span>
                                     <span class="cat-metric-num">98%</span>
                                 </div>
                                 <div class="meter-track">
-                                    <div class="meter-fill fill-indigo" data-width="98%"></div>
+                                    <div class="meter-fill fill-blue-cyan" data-width="98%"></div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="catalog-card glass-panel spotlight-card ">
-                        <div class="cat-card-top">
-                            <div class="cat-icon-box">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="12" cy="7" r="4"></circle>
-                                </svg>
-                            </div>
-                            <span class="cat-badge ">H&#x1ED7; Tr&#x1EE3; &amp; Tr&#x1ECB; Li&#x1EC7;u</span>
-                        </div>
-
-                        <h4 class="cat-title">B&#xE1;c S&#x129; C&#x1EA5;p C&#x1EE9;u (Daniel)</h4>
-                        <p class="cat-desc">Ch&#x1EBF; t&#x1EA1;o huy&#x1EBF;t thanh gi&#x1EA3;i &#x111;&#x1ED9;c zombie v&#xE0; h&#x1ED3;i m&#xE1;u t&#x1EE9;c th&#xEC; cho &#x111;&#x1ED3;ng &#x111;&#x1ED9;i.</p>
-
-                        <div class="cat-metrics-list">
                             <div class="cat-metric-row">
                                 <div class="cat-metric-head">
-                                    <span>Tỷ lệ sống sót mô phỏng</span>
-                                    <span class="cat-metric-num">79%</span>
+                                    <span>TỐI ƯU HÓA</span>
+                                    <span class="cat-metric-num">88</span>
                                 </div>
                                 <div class="meter-track">
-                                    <div class="meter-fill fill-cyan" data-width="79%"></div>
+                                    <div class="meter-fill fill-blue-indigo" data-width="88%"></div>
                                 </div>
                             </div>
-
                             <div class="cat-metric-row">
                                 <div class="cat-metric-head">
-                                    <span>Chỉ số sức bền chiến thuật</span>
-                                    <span class="cat-metric-num">88%</span>
+                                    <span>ZERO-OVERHEAD</span>
+                                    <span class="cat-metric-num">96</span>
                                 </div>
                                 <div class="meter-track">
-                                    <div class="meter-fill fill-blue" data-width="88%"></div>
-                                </div>
-                            </div>
-
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>Ưu thế: Tinh th&#x1EA7;n th&#xE9;p</span>
-                                    <span class="cat-metric-num">96%</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-indigo" data-width="96%"></div>
+                                    <div class="meter-fill fill-indigo-cyan" data-width="96%"></div>
                                 </div>
                             </div>
                         </div>
@@ -1081,209 +875,127 @@
 </section>
 
 <!-- ==========================================================================
-     6. TECHNICAL CHANGELOG & SYSTEM REQUIREMENTS (SIDE-BY-SIDE 2-COLUMN)
+     6. TECHNICAL CHANGELOG & SYSTEM REQUIREMENTS (Figma 3:2145)
      ========================================================================== -->
 <section class="section-block section-logs-specs" id="devlogs">
     <div class="container">
         <div class="logs-specs-grid">
-            <!-- Left Column: Technical Update Logs -->
+            <!-- Left Column: Nhật Ký Cập Nhật Công Nghệ -->
             <div class="logs-column reveal-item">
-                <h2 class="section-heading">
-                    Nhật Ký <span class="text-gradient-blue">Cập Nhật Kỹ Thuật</span>
+                <h2 class="section-heading heading-gradient">
+                    Nhật Ký Cập Nhật Công Nghệ
                 </h2>
 
                 <div class="tech-timeline">
-                        <div class="tech-timeline-item">
+                        <div class="tech-timeline-item node-blue">
                             <span class="timeline-node"></span>
                             <div class="timeline-glass-card glass-panel spotlight-card">
                                 <div class="tl-meta-row">
                                     <div class="tl-badges">
-                                        <span class="tl-version">v1.4.2</span>
-                                        <span class="tl-tag">GRAPHICS UPDATE</span>
+                                        <span class="tl-version">v2.4.0</span>
+                                        <span class="tl-tag">N&#x1EC0;N T&#x1EA2;NG</span>
                                     </div>
-                                    <span class="tl-date">05/10/2026</span>
+                                    <span class="tl-date">12/05/2025</span>
                                 </div>
-                                <h4 class="tl-title">C&#x1EAD;p nh&#x1EAD;t &#x110;&#x1ED3; H&#x1ECD;a Ray Tracing &amp; H&#x1EC7; Th&#x1ED1;ng Th&#x1EDD;i Ti&#x1EBF;t &#x110;&#x1ED9;ng 3D</h4>
-                                <p class="tl-summary">T&#x1ED1;i &#x1B0;u h&#xF3;a &#xE1;nh s&#xE1;ng th&#x1EC3; t&#xED;ch, n&#xE2;ng c&#x1EA5;p h&#x1EC7; th&#x1ED1;ng th&#x1EDD;i ti&#x1EBF;t &#x111;&#x1ED9;ng v&#xE0; hi&#x1EC7;u &#x1EE9;ng s&#x1B0;&#x1A1;ng m&#xF9; tr&#xEA;n &#x111;&#x1EA3;o.</p>
+                                <h4 class="tl-title">N&#x1EC1;n t&#x1EA3;ng Vibio th&#x1EBF; h&#x1EC7; m&#x1EDB;i</h4>
+                                <p class="tl-summary">Ki&#x1EBF;n tr&#xFA;c m&#xF4;-&#x111;un m&#x1EDB;i gi&#xFA;p t&#x103;ng 22% hi&#x1EC7;u n&#x103;ng x&#x1EED; l&#xFD; v&#xE0; r&#xFA;t ng&#x1EAF;n th&#x1EDD;i gian tri&#x1EC3;n khai cho doanh nghi&#x1EC7;p.</p>
                             </div>
                         </div>
-                        <div class="tech-timeline-item">
+                        <div class="tech-timeline-item node-cyan">
                             <span class="timeline-node"></span>
                             <div class="timeline-glass-card glass-panel spotlight-card">
                                 <div class="tl-meta-row">
                                     <div class="tl-badges">
-                                        <span class="tl-version">v1.4.0</span>
-                                        <span class="tl-tag">NEW ZONE</span>
+                                        <span class="tl-version">v2.3.2</span>
+                                        <span class="tl-tag">AI</span>
                                     </div>
-                                    <span class="tl-date">28/09/2026</span>
+                                    <span class="tl-date">28/04/2025</span>
                                 </div>
-                                <h4 class="tl-title">Khu V&#x1EF1;c M&#x1EDB;i: T&#x1EA7;ng H&#x1EA7;m B&#x1EC7;nh Vi&#x1EC7;n T&#xE2;m Th&#x1EA7;n &#x110;&#x1EA3;o T&#x1EED; Th&#x1EA7;n</h4>
-                                <p class="tl-summary">M&#x1EDF; r&#x1ED9;ng 12 ph&#xF2;ng giam b&#xED; m&#x1EAD;t v&#x1EDB;i h&#x1EC7; th&#x1ED1;ng c&#xE2;u &#x111;&#x1ED1; &#xE1;p l&#x1EF1;c cao v&#xE0; c&#xE1;c sinh v&#x1EAD;t bi&#x1EBF;n d&#x1ECB; nguy hi&#x1EC3;m m&#x1EDB;i.</p>
+                                <h4 class="tl-title">Vibio AI: tr&#x1EE3; l&#xFD; t&#x1EF1; h&#x1ECD;c th&#xED;ch nghi</h4>
+                                <p class="tl-summary">M&#xF4; h&#xEC;nh m&#x1EDB;i h&#x1ECD;c t&#x1EEB; d&#x1EEF; li&#x1EC7;u v&#x1EAD;n h&#xE0;nh, t&#x1EF1; &#x111;&#x1ED9;ng h&#xF3;a quy tr&#xEC;nh v&#xE0; gi&#x1EA3;m &#x111;&#x1ED9; tr&#x1EC5; suy lu&#x1EAD;n xu&#x1ED1;ng 0.8ms.</p>
                             </div>
                         </div>
-                        <div class="tech-timeline-item">
+                        <div class="tech-timeline-item node-indigo">
                             <span class="timeline-node"></span>
                             <div class="timeline-glass-card glass-panel spotlight-card">
                                 <div class="tl-meta-row">
                                     <div class="tl-badges">
-                                        <span class="tl-version">v1.3.8</span>
-                                        <span class="tl-tag">AI &amp; BALANCE</span>
+                                        <span class="tl-version">v2.3.0</span>
+                                        <span class="tl-tag">CLOUD</span>
                                     </div>
-                                    <span class="tl-date">15/09/2026</span>
+                                    <span class="tl-date">09/04/2025</span>
                                 </div>
-                                <h4 class="tl-title">C&#xE2;n B&#x1EB1;ng Gameplay Co-Op &amp; C&#x1EA3;i Thi&#x1EC7;n Zombie Horde AI</h4>
-                                <p class="tl-summary">N&#xE2;ng cao &#x111;&#x1ED9; th&#xF4;ng minh c&#x1EE7;a b&#x1EA7;y &#x111;&#xE0;n zombie, ph&#x1EA3;n &#x1EE9;ng nhanh h&#x1A1;n v&#x1EDB;i ti&#x1EBF;ng b&#x1B0;&#x1EDB;c ch&#xE2;n v&#xE0; &#xE1;nh &#x111;&#xE8;n pin.</p>
+                                <h4 class="tl-title">H&#x1EA1; t&#x1EA7;ng &#x111;&#xE1;m m&#xE2;y to&#xE0;n c&#x1EA7;u</h4>
+                                <p class="tl-summary">M&#x1EDF; r&#x1ED9;ng th&#xEA;m 6 trung t&#xE2;m d&#x1EEF; li&#x1EC7;u, &#x111;&#x1ED9; tr&#x1EC5; trung b&#xEC;nh gi&#x1EA3;m c&#xF2;n d&#x1B0;&#x1EDB;i 18ms cho m&#x1ECD;i khu v&#x1EF1;c.</p>
                             </div>
                         </div>
-
-                    <!-- Additional Core Engine Milestone -->
-                    <div class="tech-timeline-item">
-                        <span class="timeline-node"></span>
-                        <div class="timeline-glass-card glass-panel spotlight-card">
-                            <div class="tl-meta-row">
-                                <div class="tl-badges">
-                                    <span class="tl-version">v1.3.0</span>
-                                    <span class="tl-tag">CLOUD INFRASTRUCTURE</span>
+                        <div class="tech-timeline-item node-slate">
+                            <span class="timeline-node"></span>
+                            <div class="timeline-glass-card glass-panel spotlight-card">
+                                <div class="tl-meta-row">
+                                    <div class="tl-badges">
+                                        <span class="tl-version">v2.2.5</span>
+                                        <span class="tl-tag">B&#x1EA2;O M&#x1EAC;T</span>
+                                    </div>
+                                    <span class="tl-date">21/03/2025</span>
                                 </div>
-                                <span class="tl-date">01/09/2026</span>
+                                <h4 class="tl-title">T&#x103;ng c&#x1B0;&#x1EDD;ng b&#x1EA3;o m&#x1EAD;t d&#x1EEF; li&#x1EC7;u</h4>
+                                <p class="tl-summary">M&#xE3; h&#xF3;a &#x111;&#x1EA7;u cu&#x1ED1;i v&#xE0; x&#xE1;c th&#x1EF1;c &#x111;a l&#x1EDB;p, gi&#x1EA3;m 15% t&#xE0;i nguy&#xEA;n cho c&#xE1;c h&#x1EC7; th&#x1ED1;ng quy m&#xF4; l&#x1EDB;n.</p>
                             </div>
-                            <h4 class="tl-title">Triển Khai Cụm Máy Chủ ASP.NET Core .NET 10 Đa Vùng</h4>
-                            <p class="tl-summary">Tối ưu hóa giao thức đồng bộ trạng thái thời gian thực, giảm độ trễ mạng xuống dưới 18ms cho chế độ Co-Op 4 người.</p>
                         </div>
-                    </div>
                 </div>
             </div>
 
-            <!-- Right Column: Hardware System Requirements Matrix -->
+            <!-- Right Column: Cấu Hình Hệ Thống (Figma 3:2218) -->
             <div class="specs-column reveal-item" style="--delay: 0.15s;" id="specs">
-                <h2 class="section-heading">
-                    Cấu Hình <span class="text-gradient-blue">Hệ Thống</span>
+                <h2 class="section-heading heading-gradient">
+                    Cấu Hình Hệ Thống
                 </h2>
 
                 <div class="specs-matrix-card glass-panel">
                     <div class="specs-table-header">
-                        <div class="spec-col-label">THÀNH PHẦN</div>
-                        <div class="spec-col-min">TIÊU CHUẨN (1080P 60FPS)</div>
-                        <div class="spec-col-rec">KHUYẾN NGHỊ (4K RAY TRACING)</div>
+                        <div class="spec-col-label">HẠNG MỤC</div>
+                        <div class="spec-col-min">TIÊU CHUẨN</div>
+                        <div class="spec-col-rec">CAO CẤP</div>
                     </div>
 
                     <div class="specs-table-body">
                         <div class="spec-matrix-row">
-                            <div class="spec-col-label">HỆ ĐIỀU HÀNH</div>
-                            <div class="spec-col-min">Windows 10 / 11 (64-bit)</div>
-                            <div class="spec-col-rec">Windows 11 64-bit (23H2+)</div>
+                            <div class="spec-col-label">CPU</div>
+                            <div class="spec-col-min">Core i5-10400</div>
+                            <div class="spec-col-rec">Core i7-13700K / Ryzen 7 7800X3D</div>
                         </div>
 
                         <div class="spec-matrix-row">
-                            <div class="spec-col-label">VI XỬ LÝ (CPU)</div>
-                            <div class="spec-col-min">Intel Core i5-8400 / Ryzen 5 2600</div>
-                            <div class="spec-col-rec">Intel Core i7-13700K / Ryzen 7 7800X3D</div>
+                            <div class="spec-col-label">GPU</div>
+                            <div class="spec-col-min">GTX 1660 Super</div>
+                            <div class="spec-col-rec">RTX 4070 Ti / RX 7800 XT</div>
                         </div>
 
                         <div class="spec-matrix-row">
-                            <div class="spec-col-label">BỘ NHỚ RAM</div>
-                            <div class="spec-col-min">8 GB Dual-Channel</div>
-                            <div class="spec-col-rec">16 GB – 32 GB DDR5</div>
-                        </div>
-
-                        <div class="spec-matrix-row">
-                            <div class="spec-col-label">ĐỒ HỌA (GPU)</div>
-                            <div class="spec-col-min">NVIDIA GTX 1060 6GB / RX 580</div>
-                            <div class="spec-col-rec">NVIDIA RTX 4070 12GB / RX 7800 XT</div>
-                        </div>
-
-                        <div class="spec-matrix-row">
-                            <div class="spec-col-label">API ĐỒ HỌA</div>
-                            <div class="spec-col-min">DirectX 12</div>
-                            <div class="spec-col-rec">DirectX 12 Ultimate</div>
+                            <div class="spec-col-label">RAM</div>
+                            <div class="spec-col-min">16 GB DDR4</div>
+                            <div class="spec-col-rec">32 GB DDR5</div>
                         </div>
 
                         <div class="spec-matrix-row">
                             <div class="spec-col-label">LƯU TRỮ</div>
-                            <div class="spec-col-min">45 GB trống (Khuyên dùng SSD)</div>
-                            <div class="spec-col-rec">45 GB SSD NVMe Gen4 M.2</div>
+                            <div class="spec-col-min">50 GB SSD</div>
+                            <div class="spec-col-rec">80 GB NVMe Gen4</div>
                         </div>
 
                         <div class="spec-matrix-row">
-                            <div class="spec-col-label">KẾT NỐI MẠNG</div>
-                            <div class="spec-col-min">Băng thông rộng ổn định</div>
-                            <div class="spec-col-rec">Cáp quang tốc độ cao (&lt;20ms)</div>
+                            <div class="spec-col-label">HĐH</div>
+                            <div class="spec-col-min">Windows 10 64-bit</div>
+                            <div class="spec-col-rec">Windows 11 64-bit</div>
+                        </div>
+
+                        <div class="spec-matrix-row">
+                            <div class="spec-col-label">MẠNG</div>
+                            <div class="spec-col-min">25 Mbps</div>
+                            <div class="spec-col-rec">100 Mbps · &lt;20ms</div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ==========================================================================
-     7. EARLY ACCESS / CLOSED BETA REGISTRATION PORTAL
-     ========================================================================== -->
-<section class="section-block section-subscribe" id="subscribe">
-    <div class="container">
-        <div class="early-access-portal glass-panel reveal-item">
-            <div class="portal-ambient-glow"></div>
-
-            <div class="portal-header">
-                <span class="section-eyebrow">CỔNG ĐĂNG KÝ TRẢI NGHIỆM SỚM // VIBIO EARLY ACCESS</span>
-                <h2 class="section-heading">
-                    Nhận Mã Bản Quyền <span class="text-gradient-blue">Closed Beta</span>
-                </h2>
-                <p class="section-subtext">
-                    Đăng ký email để nhận ngay mã kích hoạt trải nghiệm sớm sản phẩm <strong>Dead Island Survival</strong> và các bản cập nhật công nghệ mới nhất từ VIBIO Technology.
-                </p>
-            </div>
-
-            <form id="betaSubscribeForm" class="portal-form" method="post">
-                
-
-                <div class="platform-selector-group">
-                    <label class="platform-pill active">
-                        <input type="radio" name="Platform" value="PC" checked />
-                        <span>PC (Steam / Windows)</span>
-                    </label>
-                    <label class="platform-pill">
-                        <input type="radio" name="Platform" value="PS5" />
-                        <span>PlayStation 5</span>
-                    </label>
-                    <label class="platform-pill">
-                        <input type="radio" name="Platform" value="Xbox" />
-                        <span>Xbox Series X|S</span>
-                    </label>
-                    <label class="platform-pill">
-                        <input type="radio" name="Platform" value="Mobile" />
-                        <span>Cloud Mobile</span>
-                    </label>
-                </div>
-
-                <div class="portal-input-row">
-                    <div class="portal-input-wrap">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-svg-icon">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                            <polyline points="22,6 12,13 2,6"></polyline>
-                        </svg>
-                        <input type="email" id="subEmail" name="Email" class="portal-input" placeholder="Nhập địa chỉ email của bạn..." required />
-                    </div>
-                    <button type="submit" class="btn-primary-glow portal-submit-btn" id="btnSubSubmit">
-                        <span class="btn-submit-text">Nhận Mã Early Access</span>
-                    </button>
-                </div>
-
-                <div class="portal-checkbox-row">
-                    <label class="custom-checkbox">
-                        <input type="checkbox" name="JoinBeta" value="true" checked />
-                        <span class="chk-label">Tôi đồng ý nhận thông tin phát hành sản phẩm và tài liệu kỹ thuật từ VIBIO Technology.</span>
-                    </label>
-                </div>
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8G_qobBJbYdCq2f-zgWs2toxXxwwHMCGEJ_NdkkgwbMa0Str-DeW6aqRI3kzil-XWRRckVi3SDMgLEYUwwx1O8303xEHJGCcg4ipOFIoBy9PgSFvq5OUxngZcIaHclFNYXTR-dLwsRm_MY422hia138" /></form>
-
-            <!-- AJAX Beta Key Result Panel -->
-            <div class="sub-result-panel" id="subResultPanel" style="display: none;">
-                <div class="result-card">
-                    <div class="result-badge-check">✓ CẤP QUYỀN TRUY CẬP THÀNH CÔNG</div>
-                    <p class="result-msg" id="resultMsg"></p>
-                    <div class="beta-code-display" id="betaCodeDisplay"></div>
-                    <button type="button" class="btn-copy-code" id="btnCopyCode">Sao Chép Mã Bản Quyền</button>
                 </div>
             </div>
         </div>
@@ -1292,146 +1004,138 @@
 
     </main>
 
-    <!-- Corporate High-Tech Footer -->
-    <footer b-noi4yfpq3k class="site-footer">
+    <!-- VIBIO Footer matching Figma 6:1371 -->
+    <footer b-noi4yfpq3k class="site-footer" id="subscribe">
+        <div b-noi4yfpq3k class="footer-top-divider" aria-hidden="true"></div>
+        <div b-noi4yfpq3k class="footer-top-glow" aria-hidden="true"></div>
+
         <div b-noi4yfpq3k class="container">
             <div b-noi4yfpq3k class="footer-top">
-                <!-- Brand Info Column -->
+                <!-- Left Brand & Inline Subscription Column -->
                 <div b-noi4yfpq3k class="footer-brand-col">
                     <a b-noi4yfpq3k href="#hero" class="brand-logo footer-logo">
-                        <div b-noi4yfpq3k class="logo-cube-mark">
-                            <svg b-noi4yfpq3k viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="cube-svg">
-                                <path b-noi4yfpq3k d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#38BDF8" stroke-width="2" fill="rgba(59, 130, 246, 0.15)" />
-                                <path b-noi4yfpq3k d="M18 3L31 10.5L18 18L5 10.5L18 3Z" fill="#3B82F6" opacity="0.85" />
-                                <path b-noi4yfpq3k d="M18 18V33L31 25.5V10.5L18 18Z" fill="#6366F1" opacity="0.65" />
-                            </svg>
+                        <div b-noi4yfpq3k class="footer-logo-badge">
+                            <img src="/images/figma/footer-logo.svg" alt="VIBIO" width="18" height="18" />
                         </div>
                         <div b-noi4yfpq3k class="logo-text-group">
                             <span b-noi4yfpq3k class="logo-brand">VIBIO</span>
-                            <span b-noi4yfpq3k class="logo-sub">TECHNOLOGY</span>
+                            <span b-noi4yfpq3k class="logo-sub footer-logo-sub">TECHNOLOGY</span>
                         </div>
                     </a>
 
                     <p b-noi4yfpq3k class="footer-tagline">
-                        VIBIO Technology là studio công nghệ &amp; phát triển phần mềm giải trí tương tác thế hệ mới, tiên phong ứng dụng đồ họa 3D thời gian thực, AI thích ứng và hạ tầng đám mây hiệu năng cao.
+                        Kiến tạo thế hệ trải nghiệm kỹ thuật số tiếp theo bằng engine 3D, AI và hạ tầng cloud hiệu năng cao.
                     </p>
 
-                    <div b-noi4yfpq3k class="server-status-pill">
-                        <span b-noi4yfpq3k class="status-dot"></span>
-                        <span b-noi4yfpq3k>HỆ THỐNG MÁY CHỦ: <strong b-noi4yfpq3k class="text-emerald">HOẠT ĐỘNG</strong> (Ping: 18ms)</span>
-                    </div>
-
                     <div b-noi4yfpq3k class="footer-socials">
-                        <a b-noi4yfpq3k href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="facebook" aria-label="Facebook">
-                            <svg b-noi4yfpq3k width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path b-noi4yfpq3k d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        <a b-noi4yfpq3k href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="social" aria-label="X / Social">
+                            <img src="/images/figma/footer-social-1.svg" alt="" width="16" height="16" />
                         </a>
-                        <a b-noi4yfpq3k href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="youtube" aria-label="YouTube">
-                            <svg b-noi4yfpq3k width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path b-noi4yfpq3k d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        <a b-noi4yfpq3k href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="github" aria-label="GitHub">
+                            <img src="/images/figma/footer-social-2.svg" alt="" width="16" height="16" />
                         </a>
                         <a b-noi4yfpq3k href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="discord" aria-label="Discord">
-                            <svg b-noi4yfpq3k width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path b-noi4yfpq3k d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286z"/></svg>
+                            <img src="/images/figma/footer-social-3.svg" alt="" width="16" height="16" />
                         </a>
-                        <a b-noi4yfpq3k href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="steam" aria-label="Steam">
-                            <svg b-noi4yfpq3k width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path b-noi4yfpq3k d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg>
+                        <a b-noi4yfpq3k href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="youtube" aria-label="YouTube">
+                            <img src="/images/figma/footer-social-4.svg" alt="" width="16" height="16" />
                         </a>
                     </div>
                 </div>
 
-                <!-- Navigation Columns -->
+                <!-- 4 Navigation Columns matching Figma 6:1371 -->
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">SẢN PHẨM</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#core-tech">Vibio 3D Engine</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#core-tech">Neural Swarm AI</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#products">Cloud Platform .NET 10</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#features">Audio 3D SDK</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#systems">Collab Suite</a></li>
+                    </ul>
+                </div>
+
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">GIẢI PHÁP</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#systems">Hạ tầng Cloud</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#systems">Nền tảng AI</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#systems">Công cụ cho Dev</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#features">Bảo mật &amp; Đồng bộ</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#specs">Bảng giá</a></li>
+                    </ul>
+                </div>
+
                 <div b-noi4yfpq3k class="footer-links-col">
                     <h4 b-noi4yfpq3k class="footer-heading">CÔNG TY</h4>
                     <ul b-noi4yfpq3k class="footer-links-list">
-                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#hero">Trang Chủ</a></li>
-                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#about">Về VIBIO Studio</a></li>
-                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#core-tech">Năng Lực R&amp;D</a></li>
-                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#devlogs">Nhật Ký Kỹ Thuật</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#about">Về chúng tôi</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="javascript:void(0)" class="community-trigger" data-type="careers">Tuyển dụng</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#devlogs">Blog kỹ thuật</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="javascript:void(0)" class="community-trigger" data-type="partners">Đối tác</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#subscribe">Liên hệ</a></li>
                     </ul>
                 </div>
 
                 <div b-noi4yfpq3k class="footer-links-col">
-                    <h4 b-noi4yfpq3k class="footer-heading">SẢN PHẨM &amp; GIẢI PHÁP</h4>
+                    <h4 b-noi4yfpq3k class="footer-heading">HỖ TRỢ</h4>
                     <ul b-noi4yfpq3k class="footer-links-list">
-                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#products">Dead Island Survival</a></li>
-                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#core-tech">VIBIO 3D Engine™</a></li>
-                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#features">VIBIO Neural Swarm AI</a></li>
-                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#systems">Hệ Thống Chuyên Sâu</a></li>
-                    </ul>
-                </div>
-
-                <div b-noi4yfpq3k class="footer-links-col">
-                    <h4 b-noi4yfpq3k class="footer-heading">HỖ TRỢ &amp; TÀI NGUYÊN</h4>
-                    <ul b-noi4yfpq3k class="footer-links-list">
-                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#subscribe">Cổng Early Access</a></li>
-                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#specs">Cấu Hình Hệ Thống</a></li>
-                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3" target="_blank" rel="noopener noreferrer">Tải Bản Cài Đặt (.7z)</a></li>
-                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="javascript:void(0)" class="community-trigger" data-type="support">Trung Tâm Hỗ Trợ</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="javascript:void(0)" class="community-trigger" data-type="support">Trung tâm trợ giúp</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#devlogs">Tài liệu API</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="javascript:void(0)" class="community-trigger" data-type="status"><span b-noi4yfpq3k class="inline-status-dot"></span>Trạng thái hệ thống</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="javascript:void(0)" class="community-trigger" data-type="discord">Cộng đồng</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#devlogs">Nhật ký cập nhật</a></li>
                     </ul>
                 </div>
             </div>
 
-            <!-- Tech Stack Badges Pill Bar -->
-            <div b-noi4yfpq3k class="footer-tech-bar">
-                <div b-noi4yfpq3k class="tech-pill">
-                    <span b-noi4yfpq3k class="dot-blue"></span>
-                    <span b-noi4yfpq3k>VIBIO 3D ENGINE v3.2</span>
-                </div>
-                <div b-noi4yfpq3k class="tech-pill">
-                    <span b-noi4yfpq3k class="dot-cyan"></span>
-                    <span b-noi4yfpq3k>ASP.NET CORE .NET 10</span>
-                </div>
-                <div b-noi4yfpq3k class="tech-pill">
-                    <span b-noi4yfpq3k class="dot-indigo"></span>
-                    <span b-noi4yfpq3k>DIRECTX 12 ULTIMATE</span>
-                </div>
-                <div b-noi4yfpq3k class="tech-pill">
-                    <span b-noi4yfpq3k class="dot-emerald"></span>
-                    <span b-noi4yfpq3k>CLOUD CLUSTER: ONLINE</span>
-                </div>
-            </div>
+            <div b-noi4yfpq3k class="footer-divider-line"></div>
 
             <div b-noi4yfpq3k class="footer-bottom">
                 <div b-noi4yfpq3k class="copyright-text">
-                    &copy; 2026 <strong b-noi4yfpq3k>VIBIO TECHNOLOGY</strong>. Bảo lưu mọi quyền. Dead Island Survival™ là sản phẩm thuộc sở hữu trí tuệ của VIBIO Technology.
+                    &copy; 2025 VIBIO Technology. Bảo lưu mọi quyền.
                 </div>
                 <div b-noi4yfpq3k class="footer-sub-links">
-                    <a b-noi4yfpq3k href="javascript:void(0)">Chính Sách Bảo Mật</a>
-                    <span b-noi4yfpq3k>•</span>
-                    <a b-noi4yfpq3k href="javascript:void(0)">Điều Khoản Dịch Vụ</a>
-                    <span b-noi4yfpq3k>•</span>
-                    <a b-noi4yfpq3k href="javascript:void(0)">Tiêu Chuẩn Kỹ Thuật</a>
+                    <a b-noi4yfpq3k href="javascript:void(0)">Điều khoản dịch vụ</a>
+                    <a b-noi4yfpq3k href="javascript:void(0)">Chính sách bảo mật</a>
+                    <a b-noi4yfpq3k href="javascript:void(0)">Cookie</a>
+                    <span b-noi4yfpq3k class="footer-lang-pill">
+                        <img src="/images/figma/footer-globe.svg" alt="" width="12" height="12" />
+                        <span b-noi4yfpq3k>VI · Tiếng Việt</span>
+                    </span>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Product Teaser / Engine Showcase Modal -->
+    <!-- Product Demo / Engine Showcase Modal -->
     <div b-noi4yfpq3k class="modal-overlay" id="trailerModal" aria-hidden="true">
         <div b-noi4yfpq3k class="modal-content glass-panel">
             <button b-noi4yfpq3k class="modal-close" id="btnModalClose" aria-label="Đóng">&times;</button>
             <div b-noi4yfpq3k class="modal-header">
                 <div b-noi4yfpq3k class="modal-title-group">
-                    <span b-noi4yfpq3k class="modal-badge">VIBIO 3D ENGINE // REAL-TIME RENDER</span>
-                    <h3 b-noi4yfpq3k>DEAD ISLAND SURVIVAL — OFFICIAL PRODUCT TEASER</h3>
+                    <span b-noi4yfpq3k class="modal-badge">VIBIO 3D ENGINE v4.2 // REAL-TIME RENDER</span>
+                    <h3 b-noi4yfpq3k>VIBIO CLOUD PLATFORM — LIVE ARCHITECTURE DEMO</h3>
                 </div>
             </div>
             <div b-noi4yfpq3k class="modal-video-box">
-                <div b-noi4yfpq3k class="modal-video-bg" style="background-image: url('/images/background.jpg');">
+                <div b-noi4yfpq3k class="modal-video-bg" style="background-image: url('/images/figma/hero-showcase-thumb.png');">
                     <div b-noi4yfpq3k class="engine-preview-overlay">
                         <div b-noi4yfpq3k class="engine-hud-top">
                             <span b-noi4yfpq3k>RENDER PIPELINE: 4K RAY TRACING</span>
                             <span b-noi4yfpq3k>FPS: 144.0</span>
-                            <span b-noi4yfpq3k>LATENCY: 6.8ms</span>
+                            <span b-noi4yfpq3k>LATENCY: 12ms</span>
                         </div>
                         <div b-noi4yfpq3k class="engine-center-callout">
                             <div b-noi4yfpq3k class="callout-tag">VIBIO TECHNOLOGY FLAGSHIP SHOWCASE</div>
-                            <h4 b-noi4yfpq3k>TRẢI NGHIỆM ĐỒ HỌA ÁNH SÁNG THỂ TÍCH &amp; AI THỜI GIAN THỰC</h4>
-                            <p b-noi4yfpq3k>Tải xuống bản phát hành thử nghiệm (.7z) để trải nghiệm trực tiếp toàn bộ công nghệ của VIBIO.</p>
+                            <h4 b-noi4yfpq3k>TRẢI NGHIỆM NỀN TẢNG VIBIO CLOUD &amp; ENGINE 3D THỜI GIAN THỰC</h4>
+                            <p b-noi4yfpq3k>Vận hành trên VIBIO Atmospheric 4.2 &amp; cụm máy chủ .NET 10 phân tán với độ trễ dưới 18ms.</p>
                             <div b-noi4yfpq3k class="modal-cta-row">
                                 <a b-noi4yfpq3k href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3"
                                    target="_blank"
                                    rel="noopener noreferrer"
                                    class="btn-primary-glow">
-                                    <span b-noi4yfpq3k>Tải Bản Phát Hành (.7z)</span>
+                                    <span b-noi4yfpq3k>Tải Bản Trải Nghiệm (.7z)</span>
                                 </a>
                             </div>
                         </div>
@@ -1445,7 +1149,7 @@
     <div b-noi4yfpq3k class="toast-container" id="toastContainer"></div>
 
     <!-- Scripts -->
-    <script src="/js/site.js?v=19I1irshiorKwfiS4vRQErigP-nUC6DyWJ_LwCOXYik"></script>
+    <script src="/js/site.js?v=Lacpk9X9JqtISefPJ5H9PNpb8K-pHvZUceZgtl8Cogg"></script>
     
 
     <!-- Firebase SDK (Modular) -->

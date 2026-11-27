@@ -4,9 +4,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="VIBIO TECHNOLOGY - Studio tiên phong nghiên cứu, phát triển Engine đồ họa 3D thời gian thực, giải pháp AI thích ứng và hệ sinh thái sản phẩm giải trí tương tác đa nền tảng." />
-    <meta name="theme-color" content="#05070e" />
-    <title>@ViewData["Title"] - VIBIO TECHNOLOGY | Next-Gen Interactive Studio</title>
+    <meta name="description" content="VIBIO TECHNOLOGY - Công ty tiên phong trong phát triển Engine đồ họa 3D, trí tuệ nhân tạo thời gian thực và nền tảng phần mềm, cloud đa nền tảng." />
+    <meta name="theme-color" content="#06080f" />
+    <title>@ViewData["Title"] - VIBIO TECHNOLOGY | Next-Gen Software &amp; Cloud Platform</title>
 
     <!-- Google Fonts: Plus Jakarta Sans, Be Vietnam Pro, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,54 +20,38 @@
     <!-- Intro Preloader -->
     <div class="vibio-preloader" id="vibioPreloader" aria-hidden="true">
         <div class="preloader-inner">
-            <svg viewBox="0 0 36 36" fill="none" class="preloader-logo">
-                <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#38BDF8" stroke-width="1.6" fill="rgba(59, 130, 246, 0.15)" />
-                <path d="M18 3L31 10.5L18 18L5 10.5L18 3Z" fill="#3B82F6" opacity="0.9" />
-                <path d="M18 18V33L31 25.5V10.5L18 18Z" fill="#6366F1" opacity="0.75" />
-                <circle cx="18" cy="18" r="2.4" fill="#E0F2FE" />
-            </svg>
+            <img src="~/images/figma/nav-logo.svg" alt="" class="preloader-logo" width="68" height="72" />
             <div class="preloader-brand">VIBIO</div>
             <div class="preloader-sub">TECHNOLOGY</div>
             <div class="preloader-bar"><span id="preloaderBar"></span></div>
-            <div class="preloader-status" id="preloaderStatus">INITIALIZING VIBIO ENGINE...</div>
+            <div class="preloader-status" id="preloaderStatus">INITIALIZING VIBIO CORE...</div>
         </div>
     </div>
 
     <div class="scroll-progress" id="scrollProgress"></div>
     <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-    <!-- Ambient High-Tech Background & Interactive Neural Particle Canvas -->
+
+    <!-- Ambient High-Tech Background matching Figma 3:1545 -->
     <div class="ambient-bg-wrapper" aria-hidden="true">
         <div class="aurora-glow aurora-blue"></div>
         <div class="aurora-glow aurora-indigo"></div>
-        <div class="aurora-glow aurora-crimson"></div>
         <div class="aurora-glow aurora-cyan"></div>
+        <div class="figma-bg-mesh">
+            <img src="~/images/figma/bg-lines.svg" alt="" class="bg-mesh-lines" />
+            <img src="~/images/figma/bg-nodes.svg" alt="" class="bg-mesh-nodes" />
+        </div>
         <div class="tech-grid-overlay"></div>
         <canvas id="neuralCanvas" class="neural-particles-canvas"></canvas>
     </div>
 
-    <!-- Floating Pill Glass Navigation Bar -->
+    <!-- Floating Pill Glass Navigation Bar matching Figma 3:1578 -->
     <header class="site-header" id="siteHeader">
         <div class="header-shell">
             <nav class="nav-pill-container" aria-label="Điều hướng chính">
                 <!-- Brand Logo -->
                 <a href="#hero" class="brand-logo">
                     <div class="logo-cube-mark">
-                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="cube-svg">
-                            <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="url(#logoGrad1)" stroke-width="2" fill="rgba(59, 130, 246, 0.12)" />
-                            <path d="M18 3L31 10.5L18 18L5 10.5L18 3Z" fill="url(#logoGrad2)" opacity="0.85" />
-                            <path d="M18 18V33L31 25.5V10.5L18 18Z" fill="url(#logoGrad1)" opacity="0.65" />
-                            <circle cx="18" cy="18" r="2.5" fill="#38BDF8" />
-                            <defs>
-                                <linearGradient id="logoGrad1" x1="5" y1="3" x2="31" y2="33" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#38BDF8" />
-                                    <stop offset="1" stop-color="#6366F1" />
-                                </linearGradient>
-                                <linearGradient id="logoGrad2" x1="5" y1="3" x2="31" y2="18" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#60A5FA" />
-                                    <stop offset="1" stop-color="#3B82F6" />
-                                </linearGradient>
-                            </defs>
-                        </svg>
+                        <img src="~/images/figma/nav-logo.svg" alt="VIBIO Logo" width="36" height="38" />
                     </div>
                     <div class="logo-text-group">
                         <span class="logo-brand">VIBIO</span>
@@ -85,12 +69,20 @@
                     <a href="#subscribe" class="nav-item">Trải Nghiệm Sớm</a>
                 </div>
 
-                <!-- Right Status & CTA -->
+                <!-- Right Status & Contact -->
                 <div class="nav-actions">
                     <div class="cloud-status-badge" title="Hệ thống máy chủ VIBIO Cloud hoạt động ổn định">
                         <span class="status-dot"></span>
                         <span class="status-text">VIBIO CLOUD: <strong>ONLINE</strong></span>
                     </div>
+
+                    <a href="#subscribe" class="btn-nav-contact" title="Đăng ký trải nghiệm sớm &amp; liên hệ">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>Liên Hệ</span>
+                    </a>
 
                     <button class="nav-mobile-toggle" id="navToggle" aria-label="Mở menu điều hướng">
                         <span></span>
@@ -107,146 +99,138 @@
         @RenderBody()
     </main>
 
-    <!-- Corporate High-Tech Footer -->
-    <footer class="site-footer">
+    <!-- VIBIO Footer matching Figma 6:1371 -->
+    <footer class="site-footer" id="subscribe">
+        <div class="footer-top-divider" aria-hidden="true"></div>
+        <div class="footer-top-glow" aria-hidden="true"></div>
+
         <div class="container">
             <div class="footer-top">
-                <!-- Brand Info Column -->
+                <!-- Left Brand & Inline Subscription Column -->
                 <div class="footer-brand-col">
                     <a href="#hero" class="brand-logo footer-logo">
-                        <div class="logo-cube-mark">
-                            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="cube-svg">
-                                <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" stroke="#38BDF8" stroke-width="2" fill="rgba(59, 130, 246, 0.15)" />
-                                <path d="M18 3L31 10.5L18 18L5 10.5L18 3Z" fill="#3B82F6" opacity="0.85" />
-                                <path d="M18 18V33L31 25.5V10.5L18 18Z" fill="#6366F1" opacity="0.65" />
-                            </svg>
+                        <div class="footer-logo-badge">
+                            <img src="~/images/figma/footer-logo.svg" alt="VIBIO" width="18" height="18" />
                         </div>
                         <div class="logo-text-group">
                             <span class="logo-brand">VIBIO</span>
-                            <span class="logo-sub">TECHNOLOGY</span>
+                            <span class="logo-sub footer-logo-sub">TECHNOLOGY</span>
                         </div>
                     </a>
 
                     <p class="footer-tagline">
-                        VIBIO Technology là studio công nghệ &amp; phát triển phần mềm giải trí tương tác thế hệ mới, tiên phong ứng dụng đồ họa 3D thời gian thực, AI thích ứng và hạ tầng đám mây hiệu năng cao.
+                        Kiến tạo thế hệ trải nghiệm kỹ thuật số tiếp theo bằng engine 3D, AI và hạ tầng cloud hiệu năng cao.
                     </p>
 
-                    <div class="server-status-pill">
-                        <span class="status-dot"></span>
-                        <span>HỆ THỐNG MÁY CHỦ: <strong class="text-emerald">HOẠT ĐỘNG</strong> (Ping: 18ms)</span>
-                    </div>
-
                     <div class="footer-socials">
-                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="facebook" aria-label="Facebook">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="social" aria-label="X / Social">
+                            <img src="~/images/figma/footer-social-1.svg" alt="" width="16" height="16" />
                         </a>
-                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="youtube" aria-label="YouTube">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="github" aria-label="GitHub">
+                            <img src="~/images/figma/footer-social-2.svg" alt="" width="16" height="16" />
                         </a>
                         <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="discord" aria-label="Discord">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286z"/></svg>
+                            <img src="~/images/figma/footer-social-3.svg" alt="" width="16" height="16" />
                         </a>
-                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="steam" aria-label="Steam">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg>
+                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="youtube" aria-label="YouTube">
+                            <img src="~/images/figma/footer-social-4.svg" alt="" width="16" height="16" />
                         </a>
                     </div>
                 </div>
 
-                <!-- Navigation Columns -->
+                <!-- 4 Navigation Columns matching Figma 6:1371 -->
+                <div class="footer-links-col">
+                    <h4 class="footer-heading">SẢN PHẨM</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#core-tech">Vibio 3D Engine</a></li>
+                        <li><a href="#core-tech">Neural Swarm AI</a></li>
+                        <li><a href="#products">Cloud Platform .NET 10</a></li>
+                        <li><a href="#features">Audio 3D SDK</a></li>
+                        <li><a href="#systems">Collab Suite</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4 class="footer-heading">GIẢI PHÁP</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#systems">Hạ tầng Cloud</a></li>
+                        <li><a href="#systems">Nền tảng AI</a></li>
+                        <li><a href="#systems">Công cụ cho Dev</a></li>
+                        <li><a href="#features">Bảo mật &amp; Đồng bộ</a></li>
+                        <li><a href="#specs">Bảng giá</a></li>
+                    </ul>
+                </div>
+
                 <div class="footer-links-col">
                     <h4 class="footer-heading">CÔNG TY</h4>
                     <ul class="footer-links-list">
-                        <li><a href="#hero">Trang Chủ</a></li>
-                        <li><a href="#about">Về VIBIO Studio</a></li>
-                        <li><a href="#core-tech">Năng Lực R&amp;D</a></li>
-                        <li><a href="#devlogs">Nhật Ký Kỹ Thuật</a></li>
+                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="javascript:void(0)" class="community-trigger" data-type="careers">Tuyển dụng</a></li>
+                        <li><a href="#devlogs">Blog kỹ thuật</a></li>
+                        <li><a href="javascript:void(0)" class="community-trigger" data-type="partners">Đối tác</a></li>
+                        <li><a href="#subscribe">Liên hệ</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-links-col">
-                    <h4 class="footer-heading">SẢN PHẨM &amp; GIẢI PHÁP</h4>
+                    <h4 class="footer-heading">HỖ TRỢ</h4>
                     <ul class="footer-links-list">
-                        <li><a href="#products">Dead Island Survival</a></li>
-                        <li><a href="#core-tech">VIBIO 3D Engine™</a></li>
-                        <li><a href="#features">VIBIO Neural Swarm AI</a></li>
-                        <li><a href="#systems">Hệ Thống Chuyên Sâu</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-links-col">
-                    <h4 class="footer-heading">HỖ TRỢ &amp; TÀI NGUYÊN</h4>
-                    <ul class="footer-links-list">
-                        <li><a href="#subscribe">Cổng Early Access</a></li>
-                        <li><a href="#specs">Cấu Hình Hệ Thống</a></li>
-                        <li><a href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3" target="_blank" rel="noopener noreferrer">Tải Bản Cài Đặt (.7z)</a></li>
-                        <li><a href="javascript:void(0)" class="community-trigger" data-type="support">Trung Tâm Hỗ Trợ</a></li>
+                        <li><a href="javascript:void(0)" class="community-trigger" data-type="support">Trung tâm trợ giúp</a></li>
+                        <li><a href="#devlogs">Tài liệu API</a></li>
+                        <li><a href="javascript:void(0)" class="community-trigger" data-type="status"><span class="inline-status-dot"></span>Trạng thái hệ thống</a></li>
+                        <li><a href="javascript:void(0)" class="community-trigger" data-type="discord">Cộng đồng</a></li>
+                        <li><a href="#devlogs">Nhật ký cập nhật</a></li>
                     </ul>
                 </div>
             </div>
 
-            <!-- Tech Stack Badges Pill Bar -->
-            <div class="footer-tech-bar">
-                <div class="tech-pill">
-                    <span class="dot-blue"></span>
-                    <span>VIBIO 3D ENGINE v3.2</span>
-                </div>
-                <div class="tech-pill">
-                    <span class="dot-cyan"></span>
-                    <span>ASP.NET CORE .NET 10</span>
-                </div>
-                <div class="tech-pill">
-                    <span class="dot-indigo"></span>
-                    <span>DIRECTX 12 ULTIMATE</span>
-                </div>
-                <div class="tech-pill">
-                    <span class="dot-emerald"></span>
-                    <span>CLOUD CLUSTER: ONLINE</span>
-                </div>
-            </div>
+            <div class="footer-divider-line"></div>
 
             <div class="footer-bottom">
                 <div class="copyright-text">
-                    &copy; 2026 <strong>VIBIO TECHNOLOGY</strong>. Bảo lưu mọi quyền. Dead Island Survival™ là sản phẩm thuộc sở hữu trí tuệ của VIBIO Technology.
+                    &copy; 2025 VIBIO Technology. Bảo lưu mọi quyền.
                 </div>
                 <div class="footer-sub-links">
-                    <a href="javascript:void(0)">Chính Sách Bảo Mật</a>
-                    <span>•</span>
-                    <a href="javascript:void(0)">Điều Khoản Dịch Vụ</a>
-                    <span>•</span>
-                    <a href="javascript:void(0)">Tiêu Chuẩn Kỹ Thuật</a>
+                    <a href="javascript:void(0)">Điều khoản dịch vụ</a>
+                    <a href="javascript:void(0)">Chính sách bảo mật</a>
+                    <a href="javascript:void(0)">Cookie</a>
+                    <span class="footer-lang-pill">
+                        <img src="~/images/figma/footer-globe.svg" alt="" width="12" height="12" />
+                        <span>VI · Tiếng Việt</span>
+                    </span>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Product Teaser / Engine Showcase Modal -->
+    <!-- Product Demo / Engine Showcase Modal -->
     <div class="modal-overlay" id="trailerModal" aria-hidden="true">
         <div class="modal-content glass-panel">
             <button class="modal-close" id="btnModalClose" aria-label="Đóng">&times;</button>
             <div class="modal-header">
                 <div class="modal-title-group">
-                    <span class="modal-badge">VIBIO 3D ENGINE // REAL-TIME RENDER</span>
-                    <h3>DEAD ISLAND SURVIVAL — OFFICIAL PRODUCT TEASER</h3>
+                    <span class="modal-badge">VIBIO 3D ENGINE v4.2 // REAL-TIME RENDER</span>
+                    <h3>VIBIO CLOUD PLATFORM — LIVE ARCHITECTURE DEMO</h3>
                 </div>
             </div>
             <div class="modal-video-box">
-                <div class="modal-video-bg" style="background-image: url('@Url.Content("~/images/background.jpg")');">
+                <div class="modal-video-bg" style="background-image: url('@Url.Content("~/images/figma/hero-showcase-thumb.png")');">
                     <div class="engine-preview-overlay">
                         <div class="engine-hud-top">
                             <span>RENDER PIPELINE: 4K RAY TRACING</span>
                             <span>FPS: 144.0</span>
-                            <span>LATENCY: 6.8ms</span>
+                            <span>LATENCY: 12ms</span>
                         </div>
                         <div class="engine-center-callout">
                             <div class="callout-tag">VIBIO TECHNOLOGY FLAGSHIP SHOWCASE</div>
-                            <h4>TRẢI NGHIỆM ĐỒ HỌA ÁNH SÁNG THỂ TÍCH &amp; AI THỜI GIAN THỰC</h4>
-                            <p>Tải xuống bản phát hành thử nghiệm (.7z) để trải nghiệm trực tiếp toàn bộ công nghệ của VIBIO.</p>
+                            <h4>TRẢI NGHIỆM NỀN TẢNG VIBIO CLOUD &amp; ENGINE 3D THỜI GIAN THỰC</h4>
+                            <p>Vận hành trên VIBIO Atmospheric 4.2 &amp; cụm máy chủ .NET 10 phân tán với độ trễ dưới 18ms.</p>
                             <div class="modal-cta-row">
                                 <a href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3"
                                    target="_blank"
                                    rel="noopener noreferrer"
                                    class="btn-primary-glow">
-                                    <span>Tải Bản Phát Hành (.7z)</span>
+                                    <span>Tải Bản Trải Nghiệm (.7z)</span>
                                 </a>
                             </div>
                         </div>
