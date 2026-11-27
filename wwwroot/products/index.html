@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="VIBIO TECHNOLOGY - Công ty tiên phong trong phát triển Engine đồ họa 3D, trí tuệ nhân tạo thời gian thực và nền tảng phần mềm, cloud đa nền tảng." />
+    <meta name="theme-color" content="#06080f" />
+    <title>Kh&#xE1;m Ph&#xE1; S&#x1EA3;n Ph&#x1EA9;m - VIBIO TECHNOLOGY | Next-Gen Software &amp; Cloud Platform</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Be Vietnam Pro, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/site.css?v=S_BOCytNksSZOl4kjtS0V8y6gKKPMrWKl4Cch6OQqq8" />
+    
+    <link rel="stylesheet" href="/css/products.css?v=l00WcdhXrBTDZCOrP1_taqmS5Bj7u7KEWRkCszODqM0" />
+
+</head>
+<body class="vibio-body is-loading" data-page="products">
+    <!-- Intro Preloader -->
+    <div b-noi4yfpq3k class="vibio-preloader" id="vibioPreloader" aria-hidden="true">
+        <div b-noi4yfpq3k class="preloader-inner">
+            <img src="/images/figma/nav-logo.svg" alt="" class="preloader-logo" width="68" height="72" />
+            <div b-noi4yfpq3k class="preloader-brand">VIBIO</div>
+            <div b-noi4yfpq3k class="preloader-sub">TECHNOLOGY</div>
+            <div b-noi4yfpq3k class="preloader-bar"><span b-noi4yfpq3k id="preloaderBar"></span></div>
+            <div b-noi4yfpq3k class="preloader-status" id="preloaderStatus">INITIALIZING VIBIO CORE...</div>
+        </div>
+    </div>
+
+    <div b-noi4yfpq3k class="scroll-progress" id="scrollProgress"></div>
+    <div b-noi4yfpq3k class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- Ambient High-Tech Background matching Figma 3:1545 -->
+    <div b-noi4yfpq3k class="ambient-bg-wrapper" aria-hidden="true">
+        <div b-noi4yfpq3k class="aurora-glow aurora-blue"></div>
+        <div b-noi4yfpq3k class="aurora-glow aurora-indigo"></div>
+        <div b-noi4yfpq3k class="aurora-glow aurora-cyan"></div>
+        <div b-noi4yfpq3k class="figma-bg-mesh">
+            <img src="/images/figma/bg-lines.svg" alt="" class="bg-mesh-lines" />
+            <img src="/images/figma/bg-nodes.svg" alt="" class="bg-mesh-nodes" />
+        </div>
+        <div b-noi4yfpq3k class="tech-grid-overlay"></div>
+        <canvas b-noi4yfpq3k id="neuralCanvas" class="neural-particles-canvas"></canvas>
+    </div>
+
+    <!-- Floating Pill Glass Navigation Bar matching Figma 3:1578 -->
+    <header b-noi4yfpq3k class="site-header" id="siteHeader">
+        <div b-noi4yfpq3k class="header-shell">
+            <nav b-noi4yfpq3k class="nav-pill-container" aria-label="Điều hướng chính">
+                <!-- Brand Logo -->
+                <a b-noi4yfpq3k href="/" class="brand-logo">
+                    <div b-noi4yfpq3k class="logo-cube-mark">
+                        <img src="/images/figma/nav-logo.svg" alt="VIBIO Logo" width="36" height="38" />
+                    </div>
+                    <div b-noi4yfpq3k class="logo-text-group">
+                        <span b-noi4yfpq3k class="logo-brand">VIBIO</span>
+                        <span b-noi4yfpq3k class="logo-sub">TECHNOLOGY</span>
+                    </div>
+                </a>
+
+                <!-- Navigation Menu -->
+                <div b-noi4yfpq3k class="nav-menu" id="navMenu">
+                    <a b-noi4yfpq3k href="/" class="nav-item ">Trang Chủ</a>
+                    <a b-noi4yfpq3k href="/#about" class="nav-item">Về VIBIO</a>
+                    <a b-noi4yfpq3k href="/#core-tech" class="nav-item">Công Nghệ Lõi</a>
+                    <a b-noi4yfpq3k href="/products" class="nav-item active">Sản Phẩm</a>
+                    <a b-noi4yfpq3k href="/#devlogs" class="nav-item">Tin Tức R&amp;D</a>
+                    <a b-noi4yfpq3k href="#subscribe" class="nav-item">Trải Nghiệm Sớm</a>
+                </div>
+
+                <!-- Right Status & Contact -->
+                <div b-noi4yfpq3k class="nav-actions">
+                    <div b-noi4yfpq3k class="cloud-status-badge" title="Hệ thống máy chủ VIBIO Cloud hoạt động ổn định">
+                        <span b-noi4yfpq3k class="status-dot"></span>
+                        <span b-noi4yfpq3k class="status-text">VIBIO CLOUD: <strong b-noi4yfpq3k>ONLINE</strong></span>
+                    </div>
+
+                    <a b-noi4yfpq3k href="#subscribe" class="btn-nav-contact" title="Đăng ký trải nghiệm sớm &amp; liên hệ">
+                        <svg b-noi4yfpq3k width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path b-noi4yfpq3k d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline b-noi4yfpq3k points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span b-noi4yfpq3k>Liên Hệ</span>
+                    </a>
+
+                    <button b-noi4yfpq3k class="nav-mobile-toggle" id="navToggle" aria-label="Mở menu điều hướng">
+                        <span b-noi4yfpq3k></span>
+                        <span b-noi4yfpq3k></span>
+                        <span b-noi4yfpq3k></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main b-noi4yfpq3k role="main" class="main-content">
+        
+
+<!-- ==========================================================================
+     1. PRODUCTS HERO SECTION (Figma 5:58)
+     ========================================================================== -->
+<section class="products-hero-section" id="productsHero">
+    <div class="container">
+        <div class="ph-grid">
+            <!-- Left Content Column -->
+            <div class="ph-content reveal-item">
+                <!-- Breadcrumb -->
+                <nav class="ph-breadcrumb" aria-label="Breadcrumb">
+                    <a href="/" class="ph-crumb-home">
+                        <img src="/images/figma/products/hero-home.svg" alt="" width="12" height="10" />
+                        <span>Trang chủ</span>
+                    </a>
+                    <span class="ph-crumb-sep">/</span>
+                    <span class="ph-crumb-current">Khám Phá Sản Phẩm</span>
+                </nav>
+
+                <!-- Eyebrow Pill -->
+                <div class="ph-eyebrow-pill">
+                    <span class="ph-eyebrow-dot"></span>
+                    <span class="cipher-text" data-text="// 01 — PRODUCT HUB">// 01 — PRODUCT HUB</span>
+                </div>
+
+                <!-- Display Heading -->
+                <h1 class="ph-title">
+                    <span class="ph-title-line">Khám Phá</span>
+                    <span class="ph-title-line ph-grad-blue-cyan">Hệ Sinh Thái</span>
+                    <span class="ph-title-line">
+                        Sản Phẩm <span class="ph-grad-indigo-cyan">VIBIO</span>
+                    </span>
+                </h1>
+
+                <p class="ph-lead">
+                    Từ engine 3D thế hệ mới, trí tuệ nhân tạo đến hạ tầng cloud — mọi sản phẩm đều được tối ưu để mang lại trải nghiệm mượt mà, chân thực và không giới hạn.
+                </p>
+
+                <!-- Search Bar (⌘K) -->
+                <div class="ph-search-bar" id="phSearchWrap">
+                    <img src="/images/figma/products/hero-search.svg" alt="" width="16" height="16" class="ph-search-icon" />
+                    <input type="text"
+                           id="productSearchInput"
+                           class="ph-search-input"
+                           placeholder="Tìm engine, SDK, AI, dịch vụ cloud…"
+                           autocomplete="off"
+                           aria-label="Tìm kiếm sản phẩm VIBIO" />
+                    <button type="button" id="productSearchClear" class="ph-search-clear" aria-label="Xóa tìm kiếm" hidden>&times;</button>
+                    <div class="ph-search-keys" aria-hidden="true">
+                        <kbd>⌘</kbd>
+                        <kbd>K</kbd>
+                    </div>
+                </div>
+
+                <!-- 3 Hero Stat Cards -->
+                <div class="ph-stats-row">
+                    <div class="ph-stat-card glass-panel">
+                        <div class="ph-stat-value"><span class="counter-num" data-target="24">24</span></div>
+                        <div class="ph-stat-label">SẢN PHẨM</div>
+                    </div>
+                    <div class="ph-stat-card ph-stat-wide glass-panel">
+                        <div class="ph-stat-value ph-grad-blue-cyan"><span class="counter-num" data-target="168950">168,950</span>+</div>
+                        <div class="ph-stat-label">NGƯỜI DÙNG</div>
+                    </div>
+                    <div class="ph-stat-card glass-panel">
+                        <div class="ph-stat-value ph-stat-rating">
+                            <span>4.9</span>
+                            <img src="/images/figma/products/hero-star.svg" alt="" width="20" height="18" class="ph-star-svg" />
+                        </div>
+                        <div class="ph-stat-label">ĐÁNH GIÁ</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right 3D Visual Stage (Figma 5:107) -->
+            <div class="ph-stage reveal-item" style="--delay: 0.16s;">
+                <div class="ph-stage-ambient" aria-hidden="true"></div>
+
+                <!-- Concentric Orbit Rings -->
+                <div class="ph-orbit ph-orbit-lg" aria-hidden="true"></div>
+                <div class="ph-orbit ph-orbit-md" aria-hidden="true"></div>
+                <div class="ph-orbit ph-orbit-sm" aria-hidden="true"></div>
+
+                <!-- Glowing Orbital Particles -->
+                <span class="ph-dot ph-dot-1" aria-hidden="true"></span>
+                <span class="ph-dot ph-dot-2" aria-hidden="true"></span>
+                <span class="ph-dot ph-dot-3" aria-hidden="true"></span>
+                <span class="ph-dot ph-dot-4" aria-hidden="true"></span>
+                <span class="ph-dot ph-dot-5" aria-hidden="true"></span>
+                <span class="ph-dot ph-dot-6" aria-hidden="true"></span>
+                <span class="ph-dot ph-dot-7" aria-hidden="true"></span>
+                <span class="ph-dot ph-dot-8" aria-hidden="true"></span>
+
+                <!-- Horizontal Light Scan Beams -->
+                <span class="ph-beam ph-beam-1" aria-hidden="true"></span>
+                <span class="ph-beam ph-beam-2" aria-hidden="true"></span>
+                <span class="ph-beam ph-beam-3" aria-hidden="true"></span>
+
+                <!-- Central Stacked Holographic Core -->
+                <div class="ph-core-assembly" id="phCoreAssembly">
+                    <div class="ph-core-shadow" aria-hidden="true"></div>
+                    <div class="ph-plane ph-plane-top"></div>
+                    <div class="ph-plane ph-plane-left"></div>
+                    <div class="ph-plane ph-plane-right"></div>
+                    <div class="ph-core-orb">
+                        <div class="ph-core-orb-halo" aria-hidden="true"></div>
+                        <div class="ph-core-orb-inner">
+                            <img src="/images/figma/products/hero-bolt.svg" alt="" width="16" height="18" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating LIVE Pill (Top-Right) -->
+                <div class="ph-live-pill">
+                    <span class="ph-live-dot-wrap">
+                        <span class="ph-live-ping"></span>
+                        <span class="ph-live-dot"></span>
+                    </span>
+                    <span>LIVE</span>
+                </div>
+
+                <!-- Floating FPS Card (Bottom-Left) -->
+                <div class="ph-float-card ph-float-fps tilt-card">
+                    <div class="ph-float-icon ph-icon-indigo">
+                        <img src="/images/figma/products/hero-fps-icon.svg" alt="" width="14" height="14" />
+                    </div>
+                    <div class="ph-float-info">
+                        <span class="ph-float-label">FPS</span>
+                        <span class="ph-float-val"><span id="phLiveFps">144</span> ổn định</span>
+                    </div>
+                </div>
+
+                <!-- Floating LATENCY Card (Bottom-Right) -->
+                <div class="ph-float-card ph-float-latency tilt-card">
+                    <div class="ph-float-icon ph-icon-cyan">
+                        <img src="/images/figma/products/hero-latency-icon.svg" alt="" width="18" height="14" />
+                    </div>
+                    <div class="ph-float-info">
+                        <span class="ph-float-label">LATENCY</span>
+                        <span class="ph-float-val">&lt;18ms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     2. ECOSYSTEM MARQUEE STRIP (Figma 5:162)
+     ========================================================================== -->
+<section class="ph-marquee-section" aria-label="Hệ sinh thái công nghệ VIBIO">
+    <div class="ph-marquee-fade ph-fade-left" aria-hidden="true"></div>
+    <div class="ph-marquee-fade ph-fade-right" aria-hidden="true"></div>
+    <div class="ph-marquee-viewport">
+        <div class="ph-marquee-track">
+                <div class="ph-marquee-group" aria-hidden="false">
+                    <span class="mq-bold">Vibio Cloud Platform</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-mono">WEB</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-bold">VIBIO 3D Engine</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-mono">API</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-bold">Neural Swarm AI</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-mono">SDK</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-bold">Cloud Streaming</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-mono">MOBILE</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                </div>
+                <div class="ph-marquee-group" aria-hidden="true">
+                    <span class="mq-bold">Vibio Cloud Platform</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-mono">WEB</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-bold">VIBIO 3D Engine</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-mono">API</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-bold">Neural Swarm AI</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-mono">SDK</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-bold">Cloud Streaming</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                    <span class="mq-mono">MOBILE</span>
+                    <img src="/images/figma/products/marquee-dot.svg" alt="" width="8" height="8" class="mq-dot" />
+                </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     3. COLLECTION FILTER BAR (Figma 5:203)
+     ========================================================================== -->
+<section class="ph-filter-section" id="collection">
+    <div class="container">
+        <div class="ph-section-rule reveal-item">
+            <span class="ph-rule-label">// 02 — BỘ SƯU TẬP</span>
+            <span class="ph-rule-line"></span>
+        </div>
+
+        <div class="ph-filter-bar reveal-item" style="--delay: 0.08s;">
+            <div class="ph-filter-pills" role="tablist" aria-label="Lọc theo danh mục sản phẩm">
+                <button type="button" class="ph-filter-pill active" data-filter="all" role="tab" aria-selected="true">
+                    <img src="/images/figma/products/filter-all.svg" alt="" width="11" height="12" />
+                    <span>Tất cả</span>
+                    <span class="ph-pill-count">24</span>
+                </button>
+                <button type="button" class="ph-filter-pill" data-filter="platform" role="tab" aria-selected="false">
+                    <img src="/images/figma/products/filter-platform.svg" alt="" width="15" height="12" />
+                    <span>Nền tảng</span>
+                </button>
+                <button type="button" class="ph-filter-pill" data-filter="engine" role="tab" aria-selected="false">
+                    <img src="/images/figma/products/filter-engine.svg" alt="" width="15" height="12" />
+                    <span>Engine &amp; SDK</span>
+                </button>
+                <button type="button" class="ph-filter-pill" data-filter="cloud" role="tab" aria-selected="false">
+                    <img src="/images/figma/products/filter-cloud.svg" alt="" width="15" height="12" />
+                    <span>Cloud</span>
+                </button>
+                <button type="button" class="ph-filter-pill" data-filter="ai" role="tab" aria-selected="false">
+                    <img src="/images/figma/products/filter-ai.svg" alt="" width="12" height="12" />
+                    <span>AI</span>
+                </button>
+            </div>
+
+            <div class="ph-filter-controls">
+                <div class="ph-sort-dropdown" id="phSortDropdown">
+                    <button type="button" class="ph-sort-btn" id="phSortBtn" aria-expanded="false" aria-haspopup="listbox">
+                        <img src="/images/figma/products/filter-sort.svg" alt="" width="16" height="14" />
+                        <span class="ph-sort-text">Sắp xếp: <strong id="phSortLabel">Mới nhất</strong></span>
+                        <img src="/images/figma/products/filter-chevron.svg" alt="" width="10" height="10" class="ph-sort-chevron" />
+                    </button>
+                    <div class="ph-sort-menu" id="phSortMenu" role="listbox">
+                        <button type="button" class="ph-sort-option active" data-sort="newest" role="option" aria-selected="true">Mới nhất</button>
+                        <button type="button" class="ph-sort-option" data-sort="rating" role="option" aria-selected="false">Đánh giá cao</button>
+                        <button type="button" class="ph-sort-option" data-sort="name" role="option" aria-selected="false">Tên A–Z</button>
+                    </div>
+                </div>
+
+                <div class="ph-view-toggle" role="group" aria-label="Chế độ hiển thị">
+                    <button type="button" class="ph-view-btn active" data-view="grid" aria-label="Dạng lưới" title="Dạng lưới">
+                        <img src="/images/figma/products/filter-grid.svg" alt="" width="14" height="14" />
+                    </button>
+                    <button type="button" class="ph-view-btn" data-view="list" aria-label="Dạng danh sách" title="Dạng danh sách">
+                        <img src="/images/figma/products/filter-list.svg" alt="" width="14" height="14" />
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     4. FEATURED PRODUCT — VIBIO CLOUD PLATFORM (Figma 5:255)
+     ========================================================================== -->
+<section class="ph-featured-section" id="featured-product">
+    <div class="container">
+        <div class="ph-section-rule reveal-item">
+            <span class="ph-rule-label">// 03 — SẢN PHẨM NỔI BẬT</span>
+            <span class="ph-rule-line"></span>
+        </div>
+
+        <div class="pf-outer-wrap reveal-item" style="--delay: 0.1s;">
+            <div class="pf-ambient-aura" aria-hidden="true"></div>
+            <div class="pf-border-shell">
+                <div class="pf-card">
+                    <!-- Left Tech Circuit Visual Stage -->
+                    <div class="pf-visual-col">
+                        <div class="pf-tech-bg"></div>
+                        <div class="pf-grid-overlay" aria-hidden="true"></div>
+
+                        <img src="/images/figma/products/feat-glow-teal.svg" alt="" class="pf-glow pf-glow-teal" aria-hidden="true" />
+                        <img src="/images/figma/products/feat-glow-orange.svg" alt="" class="pf-glow pf-glow-orange" aria-hidden="true" />
+
+                        <img src="/images/figma/products/feat-ring-460.svg" alt="" class="pf-ring pf-ring-460" aria-hidden="true" />
+                        <img src="/images/figma/products/feat-ring-340.svg" alt="" class="pf-ring pf-ring-340" aria-hidden="true" />
+                        <img src="/images/figma/products/feat-ring-220.svg" alt="" class="pf-ring pf-ring-220" aria-hidden="true" />
+                        <img src="/images/figma/products/feat-dashed-ring.png" alt="" class="pf-ring pf-ring-dashed" width="280" height="280" aria-hidden="true" />
+
+                        <!-- 6 Circuit Traces matching Figma 5:1229–5:1252 -->
+                        <div class="pf-traces-layer" aria-hidden="true">
+                            <div class="pf-trace pf-t1">
+                                <span class="pf-line-h"></span>
+                                <span class="pf-line-v"></span>
+                                <img src="/images/figma/products/feat-dot-cyan.svg" alt="" class="pf-trace-dot" />
+                            </div>
+                            <div class="pf-trace pf-t2">
+                                <span class="pf-line-h"></span>
+                                <span class="pf-line-v"></span>
+                                <img src="/images/figma/products/feat-dot-orange.svg" alt="" class="pf-trace-dot" />
+                            </div>
+                            <div class="pf-trace pf-t3">
+                                <span class="pf-line-v"></span>
+                                <span class="pf-line-h"></span>
+                                <img src="/images/figma/products/feat-dot-cyan.svg" alt="" class="pf-trace-dot" />
+                            </div>
+                            <div class="pf-trace pf-t4">
+                                <span class="pf-line-h"></span>
+                                <span class="pf-line-v"></span>
+                                <img src="/images/figma/products/feat-dot-orange.svg" alt="" class="pf-trace-dot" />
+                            </div>
+                            <div class="pf-trace pf-t5">
+                                <span class="pf-line-v"></span>
+                                <span class="pf-line-h"></span>
+                                <img src="/images/figma/products/feat-dot-cyan.svg" alt="" class="pf-trace-dot" />
+                            </div>
+                            <div class="pf-trace pf-t6">
+                                <span class="pf-line-h"></span>
+                                <span class="pf-line-v"></span>
+                                <img src="/images/figma/products/feat-dot-orange.svg" alt="" class="pf-trace-dot" />
+                            </div>
+                        </div>
+
+                        <!-- Central V Chip -->
+                        <div class="pf-central-chip">
+                            <div class="pf-chip-inner">
+                                <span class="pf-chip-letter">V</span>
+                            </div>
+                        </div>
+
+                        <div class="pf-right-fade" aria-hidden="true"></div>
+
+                        <!-- Top-Left Badges -->
+                        <div class="pf-top-badges">
+                            <span class="pf-badge-new">
+                                <img src="/images/figma/products/feat-fire.svg" alt="" width="11" height="12" />
+                                <span>NEW RELEASE</span>
+                            </span>
+                            <span class="pf-badge-avail">
+                                <span class="pf-avail-dot"></span>
+                                <span>AVAILABLE</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Right Product Info Column -->
+                    <div class="pf-info-col">
+                        <div class="pf-info-glow" aria-hidden="true"></div>
+
+                        <div class="pf-info-top">
+                            <div class="pf-rating-row">
+                                <span class="pf-rating-pill">
+                                    <img src="/images/figma/products/feat-star.svg" alt="" width="14" height="12" />
+                                    <strong>4.9</strong>
+                                    <span class="pf-rating-denom">/ 5.0</span>
+                                </span>
+                            </div>
+
+                            <h2 class="pf-heading">
+                                <span>Vibio Cloud</span>
+                                <span class="pf-grad-orange-pink">Platform</span>
+                            </h2>
+
+                            <p class="pf-desc">
+                                Nền tảng công nghệ giúp doanh nghiệp vận hành thông minh, an toàn và hiệu quả. Triển khai chỉ với một lần bấm, tự động cập nhật và đồng bộ trên mọi thiết bị của bạn.
+                            </p>
+
+                            <!-- 4 Tech Chips -->
+                            <div class="pf-chips-row">
+                                <span class="pf-chip pf-chip-blue">
+                                    <img src="/images/figma/products/feat-tag-cloud.svg" alt="" width="12" height="11" />
+                                    <span>CLOUD</span>
+                                </span>
+                                <span class="pf-chip pf-chip-indigo">
+                                    <span class="pf-ai-grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                    <span>AI</span>
+                                </span>
+                                <span class="pf-chip pf-chip-emerald">
+                                    <img src="/images/figma/products/feat-tag-sdk.svg" alt="" width="11" height="11" />
+                                    <span>SDK</span>
+                                </span>
+                                <span class="pf-chip pf-chip-cyan">
+                                    <img src="/images/figma/products/feat-tag-api.svg" alt="" width="14" height="11" />
+                                    <span>API</span>
+                                </span>
+                            </div>
+
+                            <!-- 3 Stat Mini Tiles -->
+                            <div class="pf-mini-stats">
+                                <div class="pf-mini-tile">
+                                    <span class="pf-mini-key">KHÁCH HÀNG</span>
+                                    <span class="pf-mini-val">10.000+</span>
+                                </div>
+                                <div class="pf-mini-tile">
+                                    <span class="pf-mini-key">NỀN TẢNG</span>
+                                    <span class="pf-mini-val text-cyan">Web · iOS</span>
+                                </div>
+                                <div class="pf-mini-tile">
+                                    <span class="pf-mini-key">CẬP NHẬT</span>
+                                    <span class="pf-mini-val text-orange">Tự động</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pf-actions-row">
+                            <button type="button" class="pf-btn-trial" data-action="trial" data-product="Vibio Cloud Platform">
+                                <img src="/images/figma/products/feat-play.svg" alt="" width="12" height="16" />
+                                <span>Dùng thử</span>
+                            </button>
+                            <a href="#catalog" class="pf-btn-explore">
+                                <span>Khám phá</span>
+                            </a>
+                            <button type="button" class="pf-btn-heart" id="pfHeartBtn" aria-label="Lưu sản phẩm yêu thích" aria-pressed="false">
+                                <img src="/images/figma/products/feat-heart.svg" alt="" width="16" height="16" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     5. PRODUCT CATALOG 6-CARD GRID (Figma 5:427)
+     ========================================================================== -->
+<section class="ph-catalog-section" id="catalog">
+    <div class="container">
+        <div class="pc-header-row reveal-item">
+            <div class="pc-header-left">
+                <div class="ph-eyebrow-pill">
+                    <span class="ph-eyebrow-dot"></span>
+                    <span>// 04 — DANH MỤC SẢN PHẨM</span>
+                </div>
+                <h2 class="pc-title">
+                    Toàn Bộ <span class="ph-grad-blue-cyan">Hệ Sinh Thái</span>
+                </h2>
+                <p class="pc-subtitle">
+                    Sáu trụ cột công nghệ làm nên trải nghiệm VIBIO — từ engine, AI đến hạ tầng cloud và dịch vụ cộng tác.
+                </p>
+            </div>
+
+            <div class="pc-counter-badge">
+                <span class="pc-counter-label">HIỂN THỊ</span>
+                <strong class="pc-counter-val" id="catalogCountDisplay">06 / 24</strong>
+            </div>
+        </div>
+
+        <!-- 6 Product Cards Grid -->
+        <div class="pc-cards-grid" id="productCatalogGrid">
+
+            <!-- CARD 1: VIBIO Atmospheric Engine™ -->
+            <article class="pc-card spotlight-card reveal-item"
+                     data-category="engine"
+                     data-rating="4.9"
+                     data-order="1"
+                     data-name="VIBIO Atmospheric Engine"
+                     data-keywords="engine 3d đồ họa thời tiết ánh sáng khí quyển sdk v4.2 atmospheric">
+                <div class="pc-banner pc-banner-engine">
+                    <div class="pc-blob pc-blob-1"></div>
+                    <div class="pc-blob pc-blob-2"></div>
+                    <div class="pc-banner-grid"></div>
+                    <div class="pc-ring-circle pc-ring-outer"></div>
+                    <div class="pc-ring-circle pc-ring-dashed"></div>
+                    <div class="pc-engine-tile">
+                        <img src="/images/figma/products/cat-engine-hero.svg" alt="" width="25" height="20" />
+                    </div>
+                    <span class="pc-spark pc-spark-a"></span>
+                    <span class="pc-spark pc-spark-b"></span>
+                    <div class="pc-banner-fade"></div>
+                    <span class="pc-tag-pill pc-tag-blue">
+                        <img src="/images/figma/products/cat-engine-badge.svg" alt="" width="13" height="10" />
+                        <span>ENGINE</span>
+                    </span>
+                </div>
+                <div class="pc-body">
+                    <div class="pc-card-head">
+                        <h3 class="pc-card-title">VIBIO Atmospheric Engine™</h3>
+                        <span class="pc-rating-chip">
+                            <img src="/images/figma/products/cat-star.svg" alt="" width="11" height="10" />
+                            <span>4.9</span>
+                        </span>
+                    </div>
+                    <p class="pc-card-desc">
+                        Engine 3D thế hệ mới mô phỏng thời tiết, ánh sáng và khí quyển theo thời gian thực với độ chân thực điện ảnh.
+                    </p>
+                    <div class="pc-meters">
+                        <div class="pc-meter-row">
+                            <div class="pc-meter-meta">
+                                <span>HIỆU NĂNG</span>
+                                <strong class="val-cyan">96%</strong>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-engine-1" data-width="96%"></div>
+                            </div>
+                        </div>
+                        <div class="pc-meter-row">
+                            <div class="pc-meter-meta">
+                                <span>ĐỒ HỌA</span>
+                                <strong class="val-indigo">92%</strong>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-engine-2" data-width="92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pc-card-footer">
+                        <span class="pc-version">v4.2 · SDK sẵn sàng</span>
+                        <button type="button" class="pc-arrow-btn" data-product="VIBIO Atmospheric Engine™" aria-label="Xem VIBIO Atmospheric Engine">
+                            <img src="/images/figma/products/cat-arrow.svg" alt="" width="12" height="14" />
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 2: VIBIO Neural Swarm AI (Highlighted Featured Glow Card) -->
+            <article class="pc-card pc-card-featured spotlight-card reveal-item"
+                     style="--delay: 0.08s;"
+                     data-category="ai"
+                     data-rating="4.8"
+                     data-order="2"
+                     data-name="VIBIO Neural Swarm AI"
+                     data-keywords="ai trí tuệ nhân tạo neural swarm học máy tự động hóa beta v2.1">
+                <div class="pc-featured-aura" aria-hidden="true"></div>
+                <div class="pc-featured-inner">
+                    <div class="pc-banner pc-banner-ai">
+                        <div class="pc-blob pc-blob-ai-1"></div>
+                        <div class="pc-blob pc-blob-ai-2"></div>
+                        <div class="pc-banner-grid pc-grid-indigo"></div>
+
+                        <!-- Neural Nodes & Connectors -->
+                        <span class="pc-ai-node n1"></span>
+                        <span class="pc-ai-node n2"></span>
+                        <span class="pc-ai-node n3"></span>
+                        <span class="pc-ai-node n4"></span>
+                        <span class="pc-ai-node n5"></span>
+                        <span class="pc-ai-link l1"></span>
+                        <span class="pc-ai-link l2"></span>
+                        <span class="pc-ai-link l3"></span>
+
+                        <div class="pc-ai-ring"></div>
+                        <div class="pc-ai-orb">
+                            <img src="/images/figma/products/cat-ai-hero.svg" alt="" width="24" height="24" />
+                        </div>
+
+                        <div class="pc-banner-fade pc-fade-navy"></div>
+                        <span class="pc-tag-pill pc-tag-fuchsia">
+                            <img src="/images/figma/products/cat-ai-badge.svg" alt="" width="10" height="10" />
+                            <span>AI</span>
+                        </span>
+                    </div>
+                    <div class="pc-body">
+                        <div class="pc-card-head">
+                            <h3 class="pc-card-title">VIBIO Neural Swarm AI</h3>
+                            <span class="pc-rating-chip">
+                                <img src="/images/figma/products/cat-star.svg" alt="" width="11" height="10" />
+                                <span>4.8</span>
+                            </span>
+                        </div>
+                        <p class="pc-card-desc pc-desc-light">
+                            Hệ thống AI điều phối hàng nghìn tác vụ với hành vi thích nghi, học hỏi từ người dùng.
+                        </p>
+                        <div class="pc-meters">
+                            <div class="pc-meter-row">
+                                <div class="pc-meter-meta">
+                                    <span>THÔNG MINH</span>
+                                    <strong class="val-cyan">98%</strong>
+                                </div>
+                                <div class="pc-meter-track">
+                                    <div class="pc-meter-fill fill-ai-1" data-width="98%"></div>
+                                </div>
+                            </div>
+                            <div class="pc-meter-row">
+                                <div class="pc-meter-meta">
+                                    <span>ĐỘ TRỄ</span>
+                                    <strong class="val-fuchsia">88%</strong>
+                                </div>
+                                <div class="pc-meter-track">
+                                    <div class="pc-meter-fill fill-ai-2" data-width="88%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pc-card-footer pc-footer-cyan">
+                            <span class="pc-version text-cyan">v2.1 · Beta mở</span>
+                            <button type="button" class="pc-explore-pill-btn" data-product="VIBIO Neural Swarm AI">
+                                <span>Khám phá</span>
+                                <img src="/images/figma/products/cat-arrow-white.svg" alt="" width="11" height="12" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 3: Cloud .NET 10 -->
+            <article class="pc-card spotlight-card reveal-item"
+                     style="--delay: 0.16s;"
+                     data-category="cloud"
+                     data-rating="4.9"
+                     data-order="3"
+                     data-name="Cloud .NET 10"
+                     data-keywords="cloud .net 10 backend serverless multi-region uptime hạ tầng">
+                <div class="pc-banner pc-banner-cloud">
+                    <div class="pc-blob pc-blob-cloud"></div>
+                    <div class="pc-banner-grid"></div>
+
+                    <!-- Sculpted Glowing Cloud -->
+                    <div class="pc-cloud-shape" aria-hidden="true">
+                        <span class="pc-cloud-base"></span>
+                        <span class="pc-cloud-puff-1"></span>
+                        <span class="pc-cloud-puff-2"></span>
+                        <span class="pc-cloud-text">.NET 10</span>
+                    </div>
+                    <span class="pc-cloud-beam b1" aria-hidden="true"></span>
+                    <span class="pc-cloud-beam b2" aria-hidden="true"></span>
+                    <span class="pc-cloud-beam b3" aria-hidden="true"></span>
+                    <span class="pc-cloud-beam b4" aria-hidden="true"></span>
+
+                    <div class="pc-banner-fade"></div>
+                    <span class="pc-tag-pill pc-tag-cyan">
+                        <img src="/images/figma/products/cat-cloud-badge.svg" alt="" width="13" height="10" />
+                        <span>CLOUD</span>
+                    </span>
+                </div>
+                <div class="pc-body">
+                    <div class="pc-card-head">
+                        <h3 class="pc-card-title">Cloud .NET 10</h3>
+                        <span class="pc-rating-chip">
+                            <img src="/images/figma/products/cat-star.svg" alt="" width="11" height="10" />
+                            <span>4.9</span>
+                        </span>
+                    </div>
+                    <p class="pc-card-desc">
+                        Nền tảng backend serverless trên .NET 10, tự động mở rộng quy mô cho hàng trăm nghìn kết nối đồng thời.
+                    </p>
+                    <div class="pc-meters">
+                        <div class="pc-meter-row">
+                            <div class="pc-meter-meta">
+                                <span>UPTIME</span>
+                                <strong class="val-emerald">99.9%</strong>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-cloud-1" data-width="99%"></div>
+                            </div>
+                        </div>
+                        <div class="pc-meter-row">
+                            <div class="pc-meter-meta">
+                                <span>TỐC ĐỘ</span>
+                                <strong class="val-sky">94%</strong>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-cloud-2" data-width="94%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pc-card-footer">
+                        <span class="pc-version">GA · Multi-region</span>
+                        <button type="button" class="pc-arrow-btn" data-product="Cloud .NET 10" aria-label="Xem Cloud .NET 10">
+                            <img src="/images/figma/products/cat-arrow.svg" alt="" width="12" height="14" />
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 4: Vibio Collab Suite -->
+            <article class="pc-card spotlight-card reveal-item"
+                     data-category="platform"
+                     data-rating="4.7"
+                     data-order="4"
+                     data-name="Vibio Collab Suite"
+                     data-keywords="collab suite cộng tác làm việc nhóm nền tảng web mobile platform">
+                <div class="pc-banner pc-banner-collab">
+                    <div class="pc-blob pc-blob-collab-1"></div>
+                    <div class="pc-blob pc-blob-collab-2"></div>
+                    <div class="pc-banner-grid pc-grid-orange"></div>
+
+                    <span class="pc-collab-pill">2–4 THÀNH VIÊN</span>
+                    <div class="pc-collab-avatars">
+                        <span class="pc-avatar pc-avatar-orange">
+                            <img src="/images/figma/products/cat-collab-user.svg" alt="" width="21" height="24" />
+                        </span>
+                        <span class="pc-avatar pc-avatar-pink">
+                            <img src="/images/figma/products/cat-collab-user.svg" alt="" width="21" height="24" />
+                        </span>
+                    </div>
+                    <span class="pc-spark pc-spark-yellow"></span>
+                    <span class="pc-spark pc-spark-peach"></span>
+
+                    <div class="pc-banner-fade"></div>
+                    <span class="pc-tag-pill pc-tag-orange">
+                        <img src="/images/figma/products/cat-collab-badge.svg" alt="" width="13" height="10" />
+                        <span>COLLAB</span>
+                    </span>
+                </div>
+                <div class="pc-body">
+                    <div class="pc-card-head">
+                        <h3 class="pc-card-title">Vibio Collab Suite</h3>
+                        <span class="pc-rating-chip">
+                            <img src="/images/figma/products/cat-star.svg" alt="" width="11" height="10" />
+                            <span>4.7</span>
+                        </span>
+                    </div>
+                    <p class="pc-card-desc">
+                        Không gian làm việc nhóm thời gian thực, chia sẻ tài nguyên và cùng quản lý dự án trên một nền tảng duy nhất.
+                    </p>
+                    <div class="pc-meters">
+                        <div class="pc-meter-row">
+                            <div class="pc-meter-meta">
+                                <span>ĐỘ MƯỢT</span>
+                                <strong class="val-orange">95%</strong>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-collab-1" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div class="pc-meter-row">
+                            <div class="pc-meter-meta">
+                                <span>ĐỒNG BỘ</span>
+                                <strong class="val-rose">90%</strong>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-collab-2" data-width="90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pc-card-footer">
+                        <span class="pc-version">Đa nền tảng · Web / Mobile</span>
+                        <button type="button" class="pc-arrow-btn" data-product="Vibio Collab Suite" aria-label="Xem Vibio Collab Suite">
+                            <img src="/images/figma/products/cat-arrow.svg" alt="" width="12" height="14" />
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 5: VIBIO Audio 3D SDK -->
+            <article class="pc-card spotlight-card reveal-item"
+                     style="--delay: 0.08s;"
+                     data-category="engine"
+                     data-rating="4.8"
+                     data-order="5"
+                     data-name="VIBIO Audio 3D SDK"
+                     data-keywords="audio 3d sdk âm thanh không gian unity unreal native engine">
+                <div class="pc-banner pc-banner-audio">
+                    <div class="pc-blob pc-blob-audio-1"></div>
+                    <div class="pc-blob pc-blob-audio-2"></div>
+
+                    <div class="pc-audio-ring r1"></div>
+                    <div class="pc-audio-ring r2"></div>
+                    <div class="pc-audio-ring r3"></div>
+                    <div class="pc-eq-bars" aria-hidden="true">
+                        <span style="--h: 20px; --d: 0s;"></span>
+                        <span style="--h: 36px; --d: 0.15s;"></span>
+                        <span style="--h: 52px; --d: 0.3s;"></span>
+                        <span style="--h: 30px; --d: 0.45s;"></span>
+                        <span style="--h: 46px; --d: 0.2s;"></span>
+                        <span style="--h: 24px; --d: 0.35s;"></span>
+                        <span style="--h: 40px; --d: 0.1s;"></span>
+                    </div>
+                    <span class="pc-spark pc-spark-c"></span>
+                    <span class="pc-spark pc-spark-d"></span>
+
+                    <div class="pc-banner-fade"></div>
+                    <span class="pc-tag-pill pc-tag-violet">
+                        <img src="/images/figma/products/cat-sdk-badge.svg" alt="" width="10" height="10" />
+                        <span>SDK</span>
+                    </span>
+                </div>
+                <div class="pc-body">
+                    <div class="pc-card-head">
+                        <h3 class="pc-card-title">VIBIO Audio 3D SDK</h3>
+                        <span class="pc-rating-chip">
+                            <img src="/images/figma/products/cat-star.svg" alt="" width="11" height="10" />
+                            <span>4.8</span>
+                        </span>
+                    </div>
+                    <p class="pc-card-desc">
+                        Bộ công cụ âm thanh không gian 3D với phản xạ môi trường thời gian thực và độ trễ siêu thấp.
+                    </p>
+                    <div class="pc-meters">
+                        <div class="pc-meter-row">
+                            <div class="pc-meter-meta">
+                                <span>CHẤT LƯỢNG</span>
+                                <strong class="val-fuchsia">97%</strong>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-audio-1" data-width="97%"></div>
+                            </div>
+                        </div>
+                        <div class="pc-meter-row">
+                            <div class="pc-meter-meta">
+                                <span>NHẸ CPU</span>
+                                <strong class="val-violet">89%</strong>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-audio-2" data-width="89%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pc-card-footer">
+                        <span class="pc-version">Unity · Unreal · Native</span>
+                        <button type="button" class="pc-arrow-btn" data-product="VIBIO Audio 3D SDK" aria-label="Xem VIBIO Audio 3D SDK">
+                            <img src="/images/figma/products/cat-arrow.svg" alt="" width="12" height="14" />
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 6: VIBIO Sync Cloud Save -->
+            <article class="pc-card spotlight-card reveal-item"
+                     style="--delay: 0.16s;"
+                     data-category="cloud"
+                     data-rating="4.9"
+                     data-order="6"
+                     data-name="VIBIO Sync Cloud Save"
+                     data-keywords="sync cloud save đồng bộ bảo mật aes-256 backup lưu trữ">
+                <div class="pc-banner pc-banner-sync">
+                    <div class="pc-blob pc-blob-sync-1"></div>
+                    <div class="pc-blob pc-blob-sync-2"></div>
+                    <div class="pc-banner-grid pc-grid-emerald"></div>
+
+                    <div class="pc-sync-ring"></div>
+                    <div class="pc-sync-core">
+                        <img src="/images/figma/products/cat-sync-hero.svg" alt="" width="38" height="30" />
+                    </div>
+                    <div class="pc-sync-float pc-sync-lock">
+                        <img src="/images/figma/products/cat-sync-lock.svg" alt="" width="11" height="12" />
+                    </div>
+                    <div class="pc-sync-float pc-sync-refresh">
+                        <img src="/images/figma/products/cat-sync-refresh.svg" alt="" width="12" height="12" />
+                    </div>
+
+                    <div class="pc-banner-fade"></div>
+                    <span class="pc-tag-pill pc-tag-emerald">
+                        <img src="/images/figma/products/cat-sync-badge.svg" alt="" width="13" height="10" />
+                        <span>CLOUD</span>
+                    </span>
+                </div>
+                <div class="pc-body">
+                    <div class="pc-card-head">
+                        <h3 class="pc-card-title">VIBIO Sync Cloud Save</h3>
+                        <span class="pc-rating-chip">
+                            <img src="/images/figma/products/cat-star.svg" alt="" width="11" height="10" />
+                            <span>4.9</span>
+                        </span>
+                    </div>
+                    <p class="pc-card-desc">
+                        Đồng bộ tiến trình tức thì giữa mọi thiết bị, mã hóa đầu cuối và khôi phục chỉ với một cú chạm.
+                    </p>
+                    <div class="pc-meters">
+                        <div class="pc-meter-row">
+                            <div class="pc-meter-meta">
+                                <span>BẢO MẬT</span>
+                                <strong class="val-emerald">99%</strong>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-sync-1" data-width="99%"></div>
+                            </div>
+                        </div>
+                        <div class="pc-meter-row">
+                            <div class="pc-meter-meta">
+                                <span>ĐỒNG BỘ</span>
+                                <strong class="val-cyan">93%</strong>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-sync-2" data-width="93%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pc-card-footer">
+                        <span class="pc-version">AES-256 · Auto backup</span>
+                        <button type="button" class="pc-arrow-btn" data-product="VIBIO Sync Cloud Save" aria-label="Xem VIBIO Sync Cloud Save">
+                            <img src="/images/figma/products/cat-arrow.svg" alt="" width="12" height="14" />
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- Empty Filter State -->
+        <div class="pc-empty-state" id="catalogEmptyState" hidden>
+            <p>Không tìm thấy sản phẩm phù hợp với từ khóa hoặc bộ lọc hiện tại.</p>
+            <button type="button" class="ph-reset-btn" id="catalogResetBtn">Đặt lại bộ lọc</button>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     6. PRICING / PLAN COMPARISON SECTION (Figma 5:805)
+     ========================================================================== -->
+<section class="ph-pricing-section" id="pricing">
+    <div class="container">
+        <div class="pp-header reveal-item">
+            <div class="ph-eyebrow-pill">
+                <span class="ph-eyebrow-dot"></span>
+                <span>// 05 — SO SÁNH NHANH</span>
+            </div>
+            <h2 class="pp-title">
+                Chọn Gói <span class="ph-grad-indigo-cyan">Phù Hợp Với Bạn</span>
+            </h2>
+            <p class="pp-subtitle">
+                Linh hoạt từ nhà phát triển độc lập đến doanh nghiệp quy mô lớn — nâng cấp bất cứ lúc nào.
+            </p>
+        </div>
+
+        <div class="pp-grid">
+            <!-- Starter Plan -->
+            <div class="pp-card-wrap reveal-item">
+                <div class="pp-card spotlight-card">
+                    <div class="pp-plan-head">
+                        <div class="pp-icon-box pp-icon-blue">
+                            <img src="/images/figma/products/plan-starter.svg" alt="" width="16" height="16" />
+                        </div>
+                        <div>
+                            <h3 class="pp-plan-name">Starter</h3>
+                            <span class="pp-plan-role">DÀNH CHO CÁ NHÂN</span>
+                        </div>
+                    </div>
+
+                    <div class="pp-price-row">
+                        <span class="pp-price-main">Miễn phí</span>
+                    </div>
+                    <p class="pp-price-note">Mãi mãi · Không cần thẻ</p>
+
+                    <div class="pp-divider"></div>
+
+                    <ul class="pp-features-list">
+                        <li>
+                            <span class="pp-check pp-check-green"><img src="/images/figma/products/plan-check-green.svg" alt="" width="8" height="9" /></span>
+                            <span>1 dự án đang hoạt động</span>
+                        </li>
+                        <li>
+                            <span class="pp-check pp-check-green"><img src="/images/figma/products/plan-check-green.svg" alt="" width="8" height="9" /></span>
+                            <span>VIBIO Engine bản cộng đồng</span>
+                        </li>
+                        <li>
+                            <span class="pp-check pp-check-green"><img src="/images/figma/products/plan-check-green.svg" alt="" width="8" height="9" /></span>
+                            <span>5 GB Cloud Save</span>
+                        </li>
+                        <li>
+                            <span class="pp-check pp-check-green"><img src="/images/figma/products/plan-check-green.svg" alt="" width="8" height="9" /></span>
+                            <span>Hỗ trợ cộng đồng</span>
+                        </li>
+                        <li class="is-disabled">
+                            <span class="pp-check pp-check-muted"><img src="/images/figma/products/plan-cross.svg" alt="" width="7" height="9" /></span>
+                            <span>Neural Swarm AI</span>
+                        </li>
+                    </ul>
+
+                    <div class="pp-quotas">
+                        <div class="pp-quota-row">
+                            <div class="pp-quota-meta">
+                                <span>BĂNG THÔNG</span>
+                                <span class="val-sky">100 GB</span>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-engine-1" data-width="18%"></div>
+                            </div>
+                        </div>
+                        <div class="pp-quota-row">
+                            <div class="pp-quota-meta">
+                                <span>NGƯỜI DÙNG CCU</span>
+                                <span class="val-sky">500</span>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-engine-1" data-width="12%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="pp-btn pp-btn-glass" data-plan="Starter (Miễn phí)">Bắt đầu miễn phí</button>
+                </div>
+            </div>
+
+            <!-- Pro Plan (Highlighted Center Card) -->
+            <div class="pp-card-wrap pp-card-pro-wrap reveal-item" style="--delay: 0.1s;">
+                <div class="pp-pro-aura" aria-hidden="true"></div>
+                <div class="pp-pro-shell">
+                    <span class="pp-popular-badge">
+                        <img src="/images/figma/products/plan-crown.svg" alt="" width="9" height="10" />
+                        <span>PHỔ BIẾN NHẤT</span>
+                    </span>
+                    <div class="pp-card pp-card-pro spotlight-card">
+                        <div class="pp-pro-orb" aria-hidden="true"></div>
+
+                        <div class="pp-plan-head">
+                            <div class="pp-icon-box pp-icon-pro">
+                                <img src="/images/figma/products/plan-pro.svg" alt="" width="16" height="16" />
+                            </div>
+                            <div>
+                                <h3 class="pp-plan-name">Pro</h3>
+                                <span class="pp-plan-role text-cyan">DÀNH CHO STUDIO</span>
+                            </div>
+                        </div>
+
+                        <div class="pp-price-row">
+                            <span class="pp-price-main pp-price-pro">$49</span>
+                            <span class="pp-price-unit">/ tháng</span>
+                        </div>
+                        <p class="pp-price-note">Thanh toán hằng năm tiết kiệm <strong class="text-cyan">20%</strong></p>
+
+                        <div class="pp-divider pp-divider-cyan"></div>
+
+                        <ul class="pp-features-list pp-features-pro">
+                            <li>
+                                <span class="pp-check pp-check-cyan"><img src="/images/figma/products/plan-check-cyan.svg" alt="" width="8" height="9" /></span>
+                                <span>10 dự án đang hoạt động</span>
+                            </li>
+                            <li>
+                                <span class="pp-check pp-check-cyan"><img src="/images/figma/products/plan-check-cyan.svg" alt="" width="8" height="9" /></span>
+                                <span>Atmospheric Engine đầy đủ</span>
+                            </li>
+                            <li>
+                                <span class="pp-check pp-check-cyan"><img src="/images/figma/products/plan-check-cyan.svg" alt="" width="8" height="9" /></span>
+                                <span>Neural Swarm AI &amp; Audio 3D SDK</span>
+                            </li>
+                            <li>
+                                <span class="pp-check pp-check-cyan"><img src="/images/figma/products/plan-check-cyan.svg" alt="" width="8" height="9" /></span>
+                                <span>500 GB Cloud Save</span>
+                            </li>
+                            <li>
+                                <span class="pp-check pp-check-cyan"><img src="/images/figma/products/plan-check-cyan.svg" alt="" width="8" height="9" /></span>
+                                <span>Hỗ trợ ưu tiên 24/7</span>
+                            </li>
+                        </ul>
+
+                        <div class="pp-quotas">
+                            <div class="pp-quota-row">
+                                <div class="pp-quota-meta">
+                                    <span>BĂNG THÔNG</span>
+                                    <span class="val-cyan">5 TB</span>
+                                </div>
+                                <div class="pc-meter-track">
+                                    <div class="pc-meter-fill fill-pro-bar" data-width="62%"></div>
+                                </div>
+                            </div>
+                            <div class="pp-quota-row">
+                                <div class="pp-quota-meta">
+                                    <span>NGƯỜI DÙNG CCU</span>
+                                    <span class="val-cyan">50.000</span>
+                                </div>
+                                <div class="pc-meter-track">
+                                    <div class="pc-meter-fill fill-pro-bar" data-width="68%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="pp-btn pp-btn-pro" data-plan="Pro ($49/tháng)">
+                            <span>Nâng cấp lên Pro</span>
+                            <img src="/images/figma/products/plan-arrow.svg" alt="" width="12" height="14" />
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="pp-card-wrap reveal-item" style="--delay: 0.2s;">
+                <div class="pp-card spotlight-card">
+                    <div class="pp-plan-head">
+                        <div class="pp-icon-box pp-icon-purple">
+                            <img src="/images/figma/products/plan-enterprise.svg" alt="" width="12" height="16" />
+                        </div>
+                        <div>
+                            <h3 class="pp-plan-name">Enterprise</h3>
+                            <span class="pp-plan-role">DOANH NGHIỆP LỚN</span>
+                        </div>
+                    </div>
+
+                    <div class="pp-price-row">
+                        <span class="pp-price-main pp-price-enterprise">Liên hệ</span>
+                    </div>
+                    <p class="pp-price-note">Báo giá theo quy mô</p>
+
+                    <div class="pp-divider"></div>
+
+                    <ul class="pp-features-list">
+                        <li>
+                            <span class="pp-check pp-check-purple"><img src="/images/figma/products/plan-check-purple.svg" alt="" width="8" height="9" /></span>
+                            <span>Dự án không giới hạn</span>
+                        </li>
+                        <li>
+                            <span class="pp-check pp-check-purple"><img src="/images/figma/products/plan-check-purple.svg" alt="" width="8" height="9" /></span>
+                            <span>Toàn bộ hệ sinh thái VIBIO</span>
+                        </li>
+                        <li>
+                            <span class="pp-check pp-check-purple"><img src="/images/figma/products/plan-check-purple.svg" alt="" width="8" height="9" /></span>
+                            <span>Hạ tầng riêng &amp; SLA 99.99%</span>
+                        </li>
+                        <li>
+                            <span class="pp-check pp-check-purple"><img src="/images/figma/products/plan-check-purple.svg" alt="" width="8" height="9" /></span>
+                            <span>Kỹ sư hỗ trợ chuyên trách</span>
+                        </li>
+                        <li>
+                            <span class="pp-check pp-check-purple"><img src="/images/figma/products/plan-check-purple.svg" alt="" width="8" height="9" /></span>
+                            <span>Tùy biến mã nguồn Engine</span>
+                        </li>
+                    </ul>
+
+                    <div class="pp-quotas">
+                        <div class="pp-quota-row">
+                            <div class="pp-quota-meta">
+                                <span>BĂNG THÔNG</span>
+                                <span class="val-fuchsia">Không giới hạn</span>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-enterprise-bar" data-width="100%"></div>
+                            </div>
+                        </div>
+                        <div class="pp-quota-row">
+                            <div class="pp-quota-meta">
+                                <span>NGƯỜI DÙNG CCU</span>
+                                <span class="val-fuchsia">1.000.000+</span>
+                            </div>
+                            <div class="pc-meter-track">
+                                <div class="pc-meter-fill fill-enterprise-bar" data-width="96%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="pp-btn pp-btn-enterprise" data-plan="Enterprise">Liên hệ kinh doanh</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     7. BOTTOM CTA BANNER (Figma 5:1031)
+     ========================================================================== -->
+<section class="ph-cta-section">
+    <div class="container">
+        <div class="pcta-wrap reveal-item">
+            <div class="pcta-aura" aria-hidden="true"></div>
+            <div class="pcta-border-shell">
+                <div class="pcta-inner">
+                    <div class="pcta-blob-1" aria-hidden="true"></div>
+                    <div class="pcta-blob-2" aria-hidden="true"></div>
+                    <div class="pcta-grid-overlay" aria-hidden="true"></div>
+
+                    <!-- Right Concentric Rings & Lightning Orb -->
+                    <div class="pcta-visual" aria-hidden="true">
+                        <span class="pcta-ring pr-5"></span>
+                        <span class="pcta-ring pr-4"></span>
+                        <span class="pcta-ring pr-3"></span>
+                        <span class="pcta-ring pr-2"></span>
+                        <span class="pcta-ring pr-1"></span>
+                        <div class="pcta-orb">
+                            <div class="pcta-orb-halo"></div>
+                            <img src="/images/figma/products/cta-bolt.svg" alt="" width="32" height="36" />
+                        </div>
+                        <span class="pcta-star ps-1"></span>
+                        <span class="pcta-star ps-2"></span>
+                        <span class="pcta-star ps-3"></span>
+                        <span class="pcta-star ps-4"></span>
+                    </div>
+
+                    <!-- Left Copy & Actions -->
+                    <div class="pcta-content">
+                        <div class="pcta-eyebrow">
+                            <span class="pcta-dot"></span>
+                            <span>BẮT ĐẦU NGAY HÔM NAY</span>
+                        </div>
+                        <h2 class="pcta-title">
+                            Sẵn sàng <span class="pcta-grad-cyan">trải nghiệm?</span>
+                        </h2>
+                        <p class="pcta-desc">
+                            Dùng thử miễn phí 14 ngày toàn bộ hệ sinh thái VIBIO
+                        </p>
+                        <div class="pcta-actions">
+                            <button type="button" class="pcta-btn-white" data-action="trial" data-product="Hệ sinh thái VIBIO (14 ngày miễn phí)">
+                                <img src="/images/figma/products/cta-rocket.svg" alt="" width="16" height="16" />
+                                <span>Dùng thử miễn phí</span>
+                            </button>
+                            <button type="button" class="pcta-btn-glass" data-action="demo" data-product="VIBIO Technology">
+                                <img src="/images/figma/products/cta-calendar.svg" alt="" width="14" height="16" />
+                                <span>Đặt lịch demo</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    </main>
+
+    <!-- VIBIO Footer matching Figma 6:1371 -->
+    <footer b-noi4yfpq3k class="site-footer" id="subscribe">
+        <div b-noi4yfpq3k class="footer-top-divider" aria-hidden="true"></div>
+        <div b-noi4yfpq3k class="footer-top-glow" aria-hidden="true"></div>
+
+        <div b-noi4yfpq3k class="container">
+            <div b-noi4yfpq3k class="footer-top">
+                <!-- Left Brand & Inline Subscription Column -->
+                <div b-noi4yfpq3k class="footer-brand-col">
+                    <a b-noi4yfpq3k href="/" class="brand-logo footer-logo">
+                        <div b-noi4yfpq3k class="footer-logo-badge">
+                            <img src="/images/figma/footer-logo.svg" alt="VIBIO" width="18" height="18" />
+                        </div>
+                        <div b-noi4yfpq3k class="logo-text-group">
+                            <span b-noi4yfpq3k class="logo-brand">VIBIO</span>
+                            <span b-noi4yfpq3k class="logo-sub footer-logo-sub">TECHNOLOGY</span>
+                        </div>
+                    </a>
+
+                    <p b-noi4yfpq3k class="footer-tagline">
+                        Kiến tạo thế hệ trải nghiệm kỹ thuật số tiếp theo bằng engine 3D, AI và hạ tầng cloud hiệu năng cao.
+                    </p>
+
+                    <div b-noi4yfpq3k class="footer-socials">
+                        <a b-noi4yfpq3k href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="social" aria-label="X / Social">
+                            <img src="/images/figma/footer-social-1.svg" alt="" width="16" height="16" />
+                        </a>
+                        <a b-noi4yfpq3k href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="github" aria-label="GitHub">
+                            <img src="/images/figma/footer-social-2.svg" alt="" width="16" height="16" />
+                        </a>
+                        <a b-noi4yfpq3k href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="discord" aria-label="Discord">
+                            <img src="/images/figma/footer-social-3.svg" alt="" width="16" height="16" />
+                        </a>
+                        <a b-noi4yfpq3k href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="youtube" aria-label="YouTube">
+                            <img src="/images/figma/footer-social-4.svg" alt="" width="16" height="16" />
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4 Navigation Columns matching Figma 6:1371 -->
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">SẢN PHẨM</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#catalog">Vibio 3D Engine</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#catalog">Neural Swarm AI</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#featured-product">Cloud Platform .NET 10</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#catalog">Audio 3D SDK</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#catalog">Collab Suite</a></li>
+                    </ul>
+                </div>
+
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">GIẢI PHÁP</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/#systems">Hạ tầng Cloud</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/#systems">Nền tảng AI</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/#systems">Công cụ cho Dev</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/#features">Bảo mật &amp; Đồng bộ</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#pricing">Bảng giá</a></li>
+                    </ul>
+                </div>
+
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">CÔNG TY</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/#about">Về chúng tôi</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="javascript:void(0)" class="community-trigger" data-type="careers">Tuyển dụng</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/#devlogs">Blog kỹ thuật</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="javascript:void(0)" class="community-trigger" data-type="partners">Đối tác</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="#subscribe">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">HỖ TRỢ</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="javascript:void(0)" class="community-trigger" data-type="support">Trung tâm trợ giúp</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/#devlogs">Tài liệu API</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="javascript:void(0)" class="community-trigger" data-type="status"><span b-noi4yfpq3k class="inline-status-dot"></span>Trạng thái hệ thống</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="javascript:void(0)" class="community-trigger" data-type="discord">Cộng đồng</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/#devlogs">Nhật ký cập nhật</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div b-noi4yfpq3k class="footer-divider-line"></div>
+
+            <div b-noi4yfpq3k class="footer-bottom">
+                <div b-noi4yfpq3k class="copyright-text">
+                    &copy; 2025 VIBIO Technology. Bảo lưu mọi quyền.
+                </div>
+                <div b-noi4yfpq3k class="footer-sub-links">
+                    <a b-noi4yfpq3k href="javascript:void(0)">Điều khoản dịch vụ</a>
+                    <a b-noi4yfpq3k href="javascript:void(0)">Chính sách bảo mật</a>
+                    <a b-noi4yfpq3k href="javascript:void(0)">Cookie</a>
+                    <span b-noi4yfpq3k class="footer-lang-pill">
+                        <img src="/images/figma/footer-globe.svg" alt="" width="12" height="12" />
+                        <span b-noi4yfpq3k>VI · Tiếng Việt</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Demo / Engine Showcase Modal -->
+    <div b-noi4yfpq3k class="modal-overlay" id="trailerModal" aria-hidden="true">
+        <div b-noi4yfpq3k class="modal-content glass-panel">
+            <button b-noi4yfpq3k class="modal-close" id="btnModalClose" aria-label="Đóng">&times;</button>
+            <div b-noi4yfpq3k class="modal-header">
+                <div b-noi4yfpq3k class="modal-title-group">
+                    <span b-noi4yfpq3k class="modal-badge">VIBIO 3D ENGINE v4.2 // REAL-TIME RENDER</span>
+                    <h3 b-noi4yfpq3k>VIBIO CLOUD PLATFORM — LIVE ARCHITECTURE DEMO</h3>
+                </div>
+            </div>
+            <div b-noi4yfpq3k class="modal-video-box">
+                <div b-noi4yfpq3k class="modal-video-bg" style="background-image: url('/images/figma/hero-showcase-thumb.png');">
+                    <div b-noi4yfpq3k class="engine-preview-overlay">
+                        <div b-noi4yfpq3k class="engine-hud-top">
+                            <span b-noi4yfpq3k>RENDER PIPELINE: 4K RAY TRACING</span>
+                            <span b-noi4yfpq3k>FPS: 144.0</span>
+                            <span b-noi4yfpq3k>LATENCY: 12ms</span>
+                        </div>
+                        <div b-noi4yfpq3k class="engine-center-callout">
+                            <div b-noi4yfpq3k class="callout-tag">VIBIO TECHNOLOGY FLAGSHIP SHOWCASE</div>
+                            <h4 b-noi4yfpq3k>TRẢI NGHIỆM NỀN TẢNG VIBIO CLOUD &amp; ENGINE 3D THỜI GIAN THỰC</h4>
+                            <p b-noi4yfpq3k>Vận hành trên VIBIO Atmospheric 4.2 &amp; cụm máy chủ .NET 10 phân tán với độ trễ dưới 18ms.</p>
+                            <div b-noi4yfpq3k class="modal-cta-row">
+                                <a b-noi4yfpq3k href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn-primary-glow">
+                                    <span b-noi4yfpq3k>Tải Bản Trải Nghiệm (.7z)</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div b-noi4yfpq3k class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="/js/site.js?v=5WALHdme9zHYCw7Tqh-gdkhGzCnBBPNMMsdnhc1XgNU"></script>
+    
+    <script src="/js/products.js?v=u7ctoX02xCm9Q-ysRgUp56LKrWivsIpePuoeb3nzyZQ"></script>
+
+
+    <!-- Firebase SDK (Modular) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCe7tgZN54Kq9rtA1Mj3cCZa2xA1jk5yXs",
+            authDomain: "vibiotechnology-dis.firebaseapp.com",
+            projectId: "vibiotechnology-dis",
+            storageBucket: "vibiotechnology-dis.firebasestorage.app",
+            messagingSenderId: "1014078285924",
+            appId: "1:1014078285924:web:63592222a7145473e05771",
+            measurementId: "G-CT24CRJKEF"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        console.log("%c[VIBIO CLOUD]%c Firebase Telemetry Initialized", "color: #38bdf8; font-weight: bold;", "color: #10b981;");
+    </script>
+</body>
+</html>

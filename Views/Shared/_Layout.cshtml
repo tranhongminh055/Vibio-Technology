@@ -1,4 +1,8 @@
 @inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
+@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "Index";
+    var isProductsPage = string.Equals(currentAction, "Products", StringComparison.OrdinalIgnoreCase);
+}
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -15,8 +19,9 @@
 
     <!-- Stylesheets -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
-<body class="vibio-body is-loading">
+<body class="vibio-body is-loading" data-page="@(isProductsPage ? "products" : "home")">
     <!-- Intro Preloader -->
     <div class="vibio-preloader" id="vibioPreloader" aria-hidden="true">
         <div class="preloader-inner">
@@ -49,7 +54,7 @@
         <div class="header-shell">
             <nav class="nav-pill-container" aria-label="Điều hướng chính">
                 <!-- Brand Logo -->
-                <a href="#hero" class="brand-logo">
+                <a href="@(isProductsPage ? "/" : "#hero")" class="brand-logo">
                     <div class="logo-cube-mark">
                         <img src="~/images/figma/nav-logo.svg" alt="VIBIO Logo" width="36" height="38" />
                     </div>
@@ -61,11 +66,11 @@
 
                 <!-- Navigation Menu -->
                 <div class="nav-menu" id="navMenu">
-                    <a href="#hero" class="nav-item active">Trang Chủ</a>
-                    <a href="#about" class="nav-item">Về VIBIO</a>
-                    <a href="#core-tech" class="nav-item">Công Nghệ Lõi</a>
-                    <a href="#products" class="nav-item">Sản Phẩm</a>
-                    <a href="#devlogs" class="nav-item">Tin Tức R&amp;D</a>
+                    <a href="@(isProductsPage ? "/" : "#hero")" class="nav-item @(isProductsPage ? "" : "active")">Trang Chủ</a>
+                    <a href="@(isProductsPage ? "/#about" : "#about")" class="nav-item">Về VIBIO</a>
+                    <a href="@(isProductsPage ? "/#core-tech" : "#core-tech")" class="nav-item">Công Nghệ Lõi</a>
+                    <a href="/products" class="nav-item @(isProductsPage ? "active" : "")">Sản Phẩm</a>
+                    <a href="@(isProductsPage ? "/#devlogs" : "#devlogs")" class="nav-item">Tin Tức R&amp;D</a>
                     <a href="#subscribe" class="nav-item">Trải Nghiệm Sớm</a>
                 </div>
 
@@ -108,7 +113,7 @@
             <div class="footer-top">
                 <!-- Left Brand & Inline Subscription Column -->
                 <div class="footer-brand-col">
-                    <a href="#hero" class="brand-logo footer-logo">
+                    <a href="@(isProductsPage ? "/" : "#hero")" class="brand-logo footer-logo">
                         <div class="footer-logo-badge">
                             <img src="~/images/figma/footer-logo.svg" alt="VIBIO" width="18" height="18" />
                         </div>
@@ -142,31 +147,31 @@
                 <div class="footer-links-col">
                     <h4 class="footer-heading">SẢN PHẨM</h4>
                     <ul class="footer-links-list">
-                        <li><a href="#core-tech">Vibio 3D Engine</a></li>
-                        <li><a href="#core-tech">Neural Swarm AI</a></li>
-                        <li><a href="#products">Cloud Platform .NET 10</a></li>
-                        <li><a href="#features">Audio 3D SDK</a></li>
-                        <li><a href="#systems">Collab Suite</a></li>
+                        <li><a href="@(isProductsPage ? "#catalog" : "/products")">Vibio 3D Engine</a></li>
+                        <li><a href="@(isProductsPage ? "#catalog" : "/products")">Neural Swarm AI</a></li>
+                        <li><a href="@(isProductsPage ? "#featured-product" : "/products")">Cloud Platform .NET 10</a></li>
+                        <li><a href="@(isProductsPage ? "#catalog" : "/products")">Audio 3D SDK</a></li>
+                        <li><a href="@(isProductsPage ? "#catalog" : "/products")">Collab Suite</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-links-col">
                     <h4 class="footer-heading">GIẢI PHÁP</h4>
                     <ul class="footer-links-list">
-                        <li><a href="#systems">Hạ tầng Cloud</a></li>
-                        <li><a href="#systems">Nền tảng AI</a></li>
-                        <li><a href="#systems">Công cụ cho Dev</a></li>
-                        <li><a href="#features">Bảo mật &amp; Đồng bộ</a></li>
-                        <li><a href="#specs">Bảng giá</a></li>
+                        <li><a href="@(isProductsPage ? "/#systems" : "#systems")">Hạ tầng Cloud</a></li>
+                        <li><a href="@(isProductsPage ? "/#systems" : "#systems")">Nền tảng AI</a></li>
+                        <li><a href="@(isProductsPage ? "/#systems" : "#systems")">Công cụ cho Dev</a></li>
+                        <li><a href="@(isProductsPage ? "/#features" : "#features")">Bảo mật &amp; Đồng bộ</a></li>
+                        <li><a href="@(isProductsPage ? "#pricing" : "/products#pricing")">Bảng giá</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-links-col">
                     <h4 class="footer-heading">CÔNG TY</h4>
                     <ul class="footer-links-list">
-                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="@(isProductsPage ? "/#about" : "#about")">Về chúng tôi</a></li>
                         <li><a href="javascript:void(0)" class="community-trigger" data-type="careers">Tuyển dụng</a></li>
-                        <li><a href="#devlogs">Blog kỹ thuật</a></li>
+                        <li><a href="@(isProductsPage ? "/#devlogs" : "#devlogs")">Blog kỹ thuật</a></li>
                         <li><a href="javascript:void(0)" class="community-trigger" data-type="partners">Đối tác</a></li>
                         <li><a href="#subscribe">Liên hệ</a></li>
                     </ul>
@@ -176,10 +181,10 @@
                     <h4 class="footer-heading">HỖ TRỢ</h4>
                     <ul class="footer-links-list">
                         <li><a href="javascript:void(0)" class="community-trigger" data-type="support">Trung tâm trợ giúp</a></li>
-                        <li><a href="#devlogs">Tài liệu API</a></li>
+                        <li><a href="@(isProductsPage ? "/#devlogs" : "#devlogs")">Tài liệu API</a></li>
                         <li><a href="javascript:void(0)" class="community-trigger" data-type="status"><span class="inline-status-dot"></span>Trạng thái hệ thống</a></li>
                         <li><a href="javascript:void(0)" class="community-trigger" data-type="discord">Cộng đồng</a></li>
-                        <li><a href="#devlogs">Nhật ký cập nhật</a></li>
+                        <li><a href="@(isProductsPage ? "/#devlogs" : "#devlogs")">Nhật ký cập nhật</a></li>
                     </ul>
                 </div>
             </div>

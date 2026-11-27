@@ -190,6 +190,13 @@ public class HomeController : Controller
         return View(model);
     }
 
+    [HttpGet]
+    [Route("products")]
+    public IActionResult Products()
+    {
+        return View();
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Subscribe([FromForm] SubscribeRequest request)

@@ -53,8 +53,8 @@
     }
 
     function revealHeroImmediately() {
-        $$('#hero .reveal-item').forEach(el => el.classList.add('is-visible'));
-        $$('#hero .cipher-text').forEach(runCipher);
+        $$('#hero .reveal-item, #productsHero .reveal-item').forEach(el => el.classList.add('is-visible'));
+        $$('#hero .cipher-text, #productsHero .cipher-text').forEach(runCipher);
     }
 
     /* ======================================================================
@@ -97,10 +97,12 @@
             const max = document.documentElement.scrollHeight - window.innerHeight;
             if (progressBar) progressBar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
 
-            const probe = y + window.innerHeight * 0.35;
-            let current = sections[0];
-            sections.forEach(s => { if (s.el.offsetTop <= probe) current = s; });
-            if (current && !current.link.classList.contains('active')) setActive(current.link);
+            if (body.dataset.page !== 'products') {
+                const probe = y + window.innerHeight * 0.35;
+                let current = sections[0];
+                sections.forEach(s => { if (s.el.offsetTop <= probe) current = s; });
+                if (current && !current.link.classList.contains('active')) setActive(current.link);
+            }
             ticking = false;
         }
 
@@ -148,7 +150,7 @@
         }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
 
         $$('.reveal-item').forEach(el => {
-            if (!el.closest('#hero')) revealObs.observe(el);
+            if (!el.closest('#hero') && !el.closest('#productsHero')) revealObs.observe(el);
         });
 
         // Meters (incl. hidden tab panels: re-triggered on tab switch)
@@ -412,6 +414,8 @@
         if (!modal) return;
         const open = () => { modal.classList.add('modal-active'); modal.setAttribute('aria-hidden', 'false'); body.style.overflow = 'hidden'; };
         const close = () => { modal.classList.remove('modal-active'); modal.setAttribute('aria-hidden', 'true'); body.style.overflow = ''; };
+        window.vibioOpenDemoModal = open;
+        window.vibioShowToast = showToast;
         $('#btnHeroTrailer')?.addEventListener('click', open);
         $('#btnModalClose')?.addEventListener('click', close);
         modal.addEventListener('click', e => { if (e.target === modal) close(); });
