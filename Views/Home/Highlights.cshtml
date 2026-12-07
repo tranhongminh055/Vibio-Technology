@@ -1,0 +1,113 @@
+@model List<VibioTechnology.Models.GameProductItem>
+@{
+    ViewData["Title"] = "Điểm Nổi Bật";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true" />
+}
+
+<section class="vp-hero" id="pageHero">
+    <div class="container">
+        <div class="vp-hero-center reveal-item">
+            <nav class="vp-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">
+                    <img src="~/images/figma/products/hero-home.svg" alt="" width="12" height="10" />
+                    <span>Trang chủ</span>
+                </a>
+                <span class="vp-crumb-sep">/</span>
+                <span class="vp-crumb-cur">Điểm Nổi Bật</span>
+            </nav>
+
+            <h1 class="vp-title">
+                Điều Làm Nên Sự Khác Biệt Của <span class="vp-grad">Sản Phẩm VIBIO</span>
+            </h1>
+
+            <p class="vp-lead">
+                Sự giao thoa giữa đồ họa 3D thời gian thực, trí tuệ nhân tạo nhận diện sinh trắc học và thuật toán tối ưu toán học — tạo ra những sản phẩm thực sự hữu ích, mượt mà và ấn tượng.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="vp-section">
+    <div class="container">
+        <div class="vp-grid-3">
+            <div class="vp-card spotlight-card reveal-item">
+                <div class="vp-card-icon">3D</div>
+                <h3 class="vp-card-title">Thế Giới Sinh Tồn Thời Tiết Động</h3>
+                <p class="vp-card-desc">Trong Night Survival, mưa bão, sấm chớp, sương mù dày và bóng đêm tạo nên bầu không khí sinh tồn chân thực đến từng bước chân.</p>
+                <div class="vp-chip-row">
+                    <span class="vp-chip">NIGHT SURVIVAL</span>
+                    <span class="vp-chip">DIRECTX 11+</span>
+                </div>
+            </div>
+
+            <div class="vp-card spotlight-card reveal-item" style="--delay: 0.08s;">
+                <div class="vp-card-icon is-indigo">AI</div>
+                <h3 class="vp-card-title">Nhận Diện Khuôn Mặt &amp; Liveness</h3>
+                <p class="vp-card-desc">White Queen AI quét sinh trắc học 5 góc, kiểm tra người thật chống giả mạo ảnh chụp và thông báo điểm danh bằng giọng nói tiếng Việt.</p>
+                <div class="vp-chip-row">
+                    <span class="vp-chip">WHITE QUEEN AI</span>
+                    <span class="vp-chip">REAL-TIME CAMERA</span>
+                </div>
+            </div>
+
+            <div class="vp-card spotlight-card reveal-item" style="--delay: 0.16s;">
+                <div class="vp-card-icon is-emerald">OR</div>
+                <h3 class="vp-card-title">Động Cơ Saaty AHP &amp; Knapsack</h3>
+                <p class="vp-card-desc">DSS Retail Studio 2026 tự động tính ma trận nhất quán (CR ≤ 0.10) và quy hoạch động tối ưu danh mục nhập hàng theo ngân sách &amp; sức chứa kho.</p>
+                <div class="vp-chip-row">
+                    <span class="vp-chip">DSS RETAIL 2026</span>
+                    <span class="vp-chip">.NET 10 NATIVE</span>
+                </div>
+            </div>
+
+            <div class="vp-card spotlight-card reveal-item">
+                <div class="vp-card-icon is-orange">UI</div>
+                <h3 class="vp-card-title">Giao Diện Dark Mode Cao Cấp</h3>
+                <p class="vp-card-desc">Ngôn ngữ thiết kế Obsidian Dark tối ưu thị giác khi làm việc hoặc chơi game trong nhiều giờ liên tục, rõ ràng và giàu tương phản.</p>
+                <div class="vp-chip-row">
+                    <span class="vp-chip">OBSIDIAN UI</span>
+                    <span class="vp-chip">RESPONSIVE</span>
+                </div>
+            </div>
+
+            <div class="vp-card spotlight-card reveal-item" style="--delay: 0.08s;">
+                <div class="vp-card-icon">MS</div>
+                <h3 class="vp-card-title">Chứng Thực &amp; Cài Đặt 1 Chạm</h3>
+                <p class="vp-card-desc">Phát hành trực tiếp qua Microsoft Store với đóng gói sạch, không cần cài thêm runtime rườm rà và tự động nhận bản cập nhật mới.</p>
+                <div class="vp-chip-row">
+                    <span class="vp-chip">MICROSOFT STORE</span>
+                    <span class="vp-chip">AUTO UPDATE</span>
+                </div>
+            </div>
+
+            <div class="vp-card spotlight-card reveal-item" style="--delay: 0.16s;">
+                <div class="vp-card-icon is-emerald">PC</div>
+                <h3 class="vp-card-title">Tối Ưu Phần Cứng Tầm Trung</h3>
+                <p class="vp-card-desc">Dung lượng cài đặt gọn nhẹ (chỉ từ 48 MB – 683 MB), chạy mượt từ 4 GB RAM, hỗ trợ đầy đủ Windows 10 và Windows 11 64-bit.</p>
+                <div class="vp-chip-row">
+                    <span class="vp-chip">NHẸ &amp; NHANH</span>
+                    <span class="vp-chip">WIN 10 / 11</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="vp-section">
+    <div class="container">
+        <div class="home-games-footer-bar glass-panel reveal-item">
+            <div class="hgf-left">
+                <span class="pipeline-title">TRẢI NGHIỆM THỰC TẾ</span>
+                <span class="hgf-sub">Xem chi tiết ảnh thực tế từng sản phẩm và tải ngay trên Microsoft Store.</span>
+            </div>
+            <a href="/products" class="hgf-all-btn">
+                <span>Mở Kho Sản Phẩm</span>
+                <img src="~/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+            </a>
+        </div>
+    </div>
+</section>
+

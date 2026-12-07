@@ -39,6 +39,38 @@ public class DevLogEntry
     public string Tag { get; set; } = string.Empty;
 }
 
+public class GameProductItem
+{
+    public string Slug { get; set; } = string.Empty;
+    public string Code { get; set; } = string.Empty;
+    public string Title { get; set; } = string.Empty;
+    public string Subtitle { get; set; } = string.Empty;
+    public string Genre { get; set; } = string.Empty;
+    public string Status { get; set; } = string.Empty;
+    public string Price { get; set; } = string.Empty;
+    public string Publisher { get; set; } = "Vibio Technology";
+    public string StoreId { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public string LongDescription { get; set; } = string.Empty;
+    public string ImageUrl { get; set; } = string.Empty;
+    public string PosterUrl { get; set; } = string.Empty;
+    public string Platform { get; set; } = string.Empty;
+    public string DownloadSize { get; set; } = string.Empty;
+    public string MinRam { get; set; } = "4 GB RAM";
+    public string RecRam { get; set; } = "8 GB RAM";
+    public string InputDevices { get; set; } = "Bàn phím & Chuột";
+    public string PortalUrl { get; set; } = string.Empty;
+    public string PortalLabel { get; set; } = string.Empty;
+    public string DetailUrl { get; set; } = string.Empty;
+    public string ProductUrl { get; set; } = string.Empty;
+    public string CtaLabel { get; set; } = "Mua Trên MS Store";
+    public bool IsFeatured { get; set; }
+    public bool IsExternal { get; set; }
+    public List<string> Tags { get; set; } = new();
+    public List<string> KeyFeatures { get; set; } = new();
+    public List<string> Screenshots { get; set; } = new();
+}
+
 public class HomeViewModel
 {
     public string GameTitle { get; set; } = "DEAD ISLAND SURVIVAL";
@@ -50,6 +82,7 @@ public class HomeViewModel
     public int TotalMissions { get; set; } = 84;
     public int CoOpMaxPlayers { get; set; } = 4;
 
+    public List<GameProductItem> GameProducts { get; set; } = new();
     public List<GameFeature> Features { get; set; } = new();
     public List<SurvivalWeapon> Weapons { get; set; } = new();
     public List<SurvivorClass> SurvivorClasses { get; set; } = new();

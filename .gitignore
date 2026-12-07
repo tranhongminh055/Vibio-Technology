@@ -23,3 +23,6 @@ Desktop.ini
 # Temporary files & Logs
 *.log
 *.tmp
+
+# Local secrets & DB connection strings
+appsettings.Development.json

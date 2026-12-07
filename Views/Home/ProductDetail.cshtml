@@ -1,0 +1,333 @@
+@model VibioTechnology.Models.GameProductItem
+@{
+    ViewData["Title"] = $"{Model.Title} — Chi Tiết Sản Phẩm Game";
+    var otherGames = ViewData["OtherGames"] as List<VibioTechnology.Models.GameProductItem> ?? new List<VibioTechnology.Models.GameProductItem>();
+    var gallery = Model.Screenshots.Count > 0 ? Model.Screenshots : new List<string> { Model.ImageUrl };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/product-detail.css" asp-append-version="true" />
+}
+
+<!-- ==========================================================================
+     1. PRODUCT DETAIL HERO — GALLERY + PURCHASE CARD
+     ========================================================================== -->
+<section class="pd-hero-section" id="productsHero">
+    <div class="container">
+        <!-- Breadcrumb -->
+        <nav class="pd-breadcrumb reveal-item" aria-label="Breadcrumb">
+            <a href="/" class="pd-crumb-link">
+                <img src="~/images/figma/products/hero-home.svg" alt="" width="12" height="10" />
+                <span>Trang chủ</span>
+            </a>
+            <span class="pd-crumb-sep">/</span>
+            <a href="/products" class="pd-crumb-link">Sản Phẩm Game</a>
+            <span class="pd-crumb-sep">/</span>
+            <span class="pd-crumb-current">@Model.Title</span>
+        </nav>
+
+        <div class="pd-top-grid">
+            <!-- Left: Interactive In-Game Screenshot Gallery (No Trailer) -->
+            <div class="pd-gallery-col reveal-item">
+                <div class="pd-main-stage glass-panel">
+                    <img src="@gallery[0]" alt="@Model.Title — Ảnh trong game" id="pdMainImage" class="pd-main-img" />
+                    <div class="pd-stage-scrim" aria-hidden="true"></div>
+
+                    <div class="pd-stage-top-bar">
+                        <span class="pd-badge-code">@Model.Code · @Model.Genre</span>
+                        <button type="button" class="pd-zoom-btn" id="pdZoomBtn" aria-label="Phóng to ảnh">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <polyline points="9 21 3 21 3 15"></polyline>
+                                <line x1="21" y1="3" x2="14" y2="10"></line>
+                                <line x1="3" y1="21" x2="10" y2="14"></line>
+                            </svg>
+                            <span>Phóng to</span>
+                        </button>
+                    </div>
+
+                    @if (gallery.Count > 1)
+                    {
+                        <button type="button" class="pd-nav-btn pd-prev-btn" id="pdPrevBtn" aria-label="Ảnh trước">‹</button>
+                        <button type="button" class="pd-nav-btn pd-next-btn" id="pdNextBtn" aria-label="Ảnh tiếp theo">›</button>
+                    }
+
+                    <div class="pd-stage-bottom-bar">
+                        <span class="pd-shot-caption" id="pdShotCaption">Ảnh thực tế trong game · 1920×1080 Full HD</span>
+                        <span class="pd-shot-counter" id="pdShotCounter">01 / @gallery.Count.ToString("D2")</span>
+                    </div>
+                </div>
+
+                @if (gallery.Count > 1)
+                {
+                    <div class="pd-thumbs-strip" id="pdThumbsStrip" role="list" aria-label="Thư viện ảnh chụp màn hình">
+                        @for (int i = 0; i < gallery.Count; i++)
+                        {
+                            <button type="button"
+                                    class="pd-thumb-item @(i == 0 ? "active" : "")"
+                                    data-index="@i"
+                                    data-src="@gallery[i]"
+                                    aria-label="Xem ảnh @(i + 1)">
+                                <img src="@gallery[i]" alt="@Model.Title ảnh @(i + 1)" loading="lazy" />
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+
+            <!-- Right: Sticky Purchase & Info Panel -->
+            <aside class="pd-buy-col reveal-item" style="--delay: 0.12s;">
+                <div class="pd-buy-shell">
+                    <div class="pd-buy-card">
+                        <div class="pd-buy-head">
+                            @if (!string.IsNullOrWhiteSpace(Model.PosterUrl))
+                            {
+                                <img src="@Model.PosterUrl" alt="@Model.Title Poster" class="pd-poster-thumb" width="76" height="106" />
+                            }
+                            <div class="pd-buy-titles">
+                                <span class="pd-store-verified">
+                                    <span class="pd-live-dot"></span>
+                                    <span>CHÍNH HÃNG MICROSOFT STORE</span>
+                                </span>
+                                <h1 class="pd-game-title">@Model.Title</h1>
+                                @if (!string.IsNullOrWhiteSpace(Model.Subtitle))
+                                {
+                                    <div class="pd-game-sub">@Model.Subtitle</div>
+                                }
+                            </div>
+                        </div>
+
+                        <p class="pd-short-desc">@Model.Description</p>
+
+                        <!-- Genre Tags -->
+                        <div class="pd-tags-row">
+                            @foreach (var tag in Model.Tags)
+                            {
+                                <span class="pd-tag">@tag</span>
+                            }
+                        </div>
+
+                        <!-- Price Box -->
+                        <div class="pd-price-box">
+                            <div class="pd-price-left">
+                                <span class="pd-price-label">GIÁ BÁN CHÍNH THỨC</span>
+                                <strong class="pd-price-value">@Model.Price</strong>
+                            </div>
+                            <span class="pd-price-badge">BẢN QUYỀN PC</span>
+                        </div>
+
+                        <!-- Primary Store Buy CTA -->
+                        <div class="pd-cta-stack">
+                            <a href="@Model.ProductUrl"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="pd-btn-msstore">
+                                <svg width="18" height="18" viewBox="0 0 21 21" fill="none" aria-hidden="true">
+                                    <rect x="1" y="1" width="9" height="9" fill="#F25022" />
+                                    <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
+                                    <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
+                                    <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
+                                </svg>
+                                <span>@(Model.Price == "Miễn phí" ? "Tải Miễn Phí Trên Microsoft Store" : "Mua Ngay Trên Microsoft Store")</span>
+                                <img src="~/images/figma/hero-arrow.svg" alt="" width="15" height="15" />
+                            </a>
+
+                            @if (!string.IsNullOrWhiteSpace(Model.PortalUrl))
+                            {
+                                <a href="@Model.PortalUrl"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="pd-btn-back">
+                                    <span>@(string.IsNullOrWhiteSpace(Model.PortalLabel) ? "Mở Cổng Thông Tin" : Model.PortalLabel) ↗</span>
+                                </a>
+                            }
+
+                            <a href="/products" class="pd-btn-back">
+                                <span>← Quay Lại Kho Sản Phẩm VIBIO</span>
+                            </a>
+                        </div>
+
+                        <!-- Quick Metadata Grid -->
+                        <div class="pd-meta-grid">
+                            <div class="pd-meta-item">
+                                <span class="pd-meta-k">NHÀ PHÁT HÀNH</span>
+                                <strong class="pd-meta-v">@Model.Publisher</strong>
+                            </div>
+                            <div class="pd-meta-item">
+                                <span class="pd-meta-k">NỀN TẢNG</span>
+                                <strong class="pd-meta-v text-cyan">@Model.Platform</strong>
+                            </div>
+                            <div class="pd-meta-item">
+                                <span class="pd-meta-k">DUNG LƯỢNG</span>
+                                <strong class="pd-meta-v">@Model.DownloadSize</strong>
+                            </div>
+                            <div class="pd-meta-item">
+                                <span class="pd-meta-k">MÃ MS STORE</span>
+                                <strong class="pd-meta-v">@Model.StoreId</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     2. DETAILED STORY, KEY FEATURES & SYSTEM REQUIREMENTS
+     ========================================================================== -->
+<section class="pd-details-section">
+    <div class="container">
+        <div class="pd-details-grid">
+            <!-- Left: Overview & Official Features -->
+            <div class="pd-story-card glass-panel reveal-item">
+                <h2 class="pd-section-heading">Bối Cảnh &amp; Điểm Nổi Bật</h2>
+                <p class="pd-long-desc">@Model.LongDescription</p>
+
+                <div class="pd-features-list">
+                    @{ int kfIdx = 1; }
+                    @foreach (var feat in Model.KeyFeatures)
+                    {
+                        <div class="pd-feature-row">
+                            <span class="pd-feature-num">@kfIdx.ToString("D2")</span>
+                            <p class="pd-feature-text">@feat</p>
+                        </div>
+                        kfIdx++;
+                    }
+                </div>
+            </div>
+
+            <!-- Right: Official Windows PC Requirements -->
+            <div class="pd-specs-card glass-panel reveal-item" style="--delay: 0.1s;">
+                <h2 class="pd-section-heading">Yêu Cầu Hệ Thống</h2>
+
+                <div class="pd-specs-list">
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">HỆ ĐIỀU HÀNH</span>
+                        <span class="pd-spec-v">Windows 10 / 11 (64-bit)</span>
+                    </div>
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">KIẾN TRÚC</span>
+                        <span class="pd-spec-v">x64 Desktop</span>
+                    </div>
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">RAM TỐI THIỂU</span>
+                        <span class="pd-spec-v">@Model.MinRam</span>
+                    </div>
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">RAM KHUYẾN NGHỊ</span>
+                        <span class="pd-spec-v text-cyan">@Model.RecRam</span>
+                    </div>
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">ĐỒ HỌA</span>
+                        <span class="pd-spec-v">DirectX 11 trở lên</span>
+                    </div>
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">THIẾT BỊ HỖ TRỢ</span>
+                        <span class="pd-spec-v">@Model.InputDevices</span>
+                    </div>
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">DUNG LƯỢNG TẢI</span>
+                        <span class="pd-spec-v text-emerald">@Model.DownloadSize</span>
+                    </div>
+                </div>
+
+                <div class="pd-store-note">
+                    <span>Thanh toán &amp; cài đặt an toàn trực tiếp qua ứng dụng <strong>Microsoft Store</strong> trên Windows.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     3. OTHER VIBIO GAMES STRIP
+     ========================================================================== -->
+@if (otherGames.Count > 0)
+{
+    <section class="pd-more-section">
+        <div class="container">
+            <div class="pd-more-head reveal-item">
+                <div>
+                    <h2 class="pd-section-heading">Khám Phá Thêm Từ VIBIO</h2>
+                </div>
+                <a href="/products" class="hgf-all-btn">
+                    <span>Xem Toàn Bộ Kho Game</span>
+                    <img src="~/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                </a>
+            </div>
+
+            <div class="pd-more-grid">
+                @foreach (var g in otherGames)
+                {
+                    <article class="home-game-card glass-panel spotlight-card reveal-item">
+                        <a href="@g.DetailUrl" class="hgc-card-stretch" aria-label="Xem chi tiết @g.Title"></a>
+                        <div class="hgc-media">
+                            @if (!string.IsNullOrWhiteSpace(g.ImageUrl))
+                            {
+                                <img src="@g.ImageUrl" alt="@g.Title" class="hgc-cover-img" />
+                            }
+                            else
+                            {
+                                <div class="hgc-placeholder-art" aria-hidden="true">
+                                    <div class="hgc-ph-grid"></div>
+                                    <div class="hgc-ph-orb"></div>
+                                    <span class="hgc-ph-mark">@g.Code</span>
+                                </div>
+                            }
+                            <div class="hgc-media-scrim" aria-hidden="true"></div>
+                            <div class="hgc-media-badges">
+                                <span class="hgc-code-pill">@g.Code</span>
+                                <span class="hgc-status-pill">
+                                    <span class="hgc-status-dot"></span>
+                                    <span>@g.Status</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="hgc-body">
+                            <div class="hgc-meta-top">
+                                <span class="hgc-genre">@g.Genre</span>
+                                @if (!string.IsNullOrWhiteSpace(g.Price))
+                                {
+                                    <span class="hgc-price-pill @(g.IsFeatured ? "is-priced" : "")">@g.Price</span>
+                                }
+                            </div>
+                            <h3 class="hgc-title">@g.Title</h3>
+                            <p class="hgc-desc">@g.Description</p>
+                            <div class="hgc-footer">
+                                <span class="hgc-platform">@g.Platform</span>
+                                @if (g.IsExternal)
+                                {
+                                    <a href="@g.ProductUrl" target="_blank" rel="noopener noreferrer" class="hgc-action-btn @(g.IsFeatured ? "is-primary" : "")">
+                                        <span>@g.CtaLabel</span>
+                                        <img src="~/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="@g.ProductUrl" class="hgc-action-btn">
+                                        <span>@g.CtaLabel</span>
+                                        <img src="~/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Fullscreen Screenshot Lightbox -->
+<div class="pd-lightbox" id="pdLightbox" aria-hidden="true">
+    <button type="button" class="pd-lb-close" id="pdLbClose" aria-label="Đóng ảnh">&times;</button>
+    <button type="button" class="pd-lb-nav pd-lb-prev" id="pdLbPrev" aria-label="Ảnh trước">‹</button>
+    <img src="" alt="@Model.Title" id="pdLbImg" class="pd-lb-img" />
+    <button type="button" class="pd-lb-nav pd-lb-next" id="pdLbNext" aria-label="Ảnh tiếp theo">›</button>
+</div>
+
+@section Scripts {
+    <script src="~/js/product-detail.js" asp-append-version="true"></script>
+}
+

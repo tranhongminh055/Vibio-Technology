@@ -1,16 +1,24 @@
 @inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
 @{
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "Index";
-    var isProductsPage = string.Equals(currentAction, "Products", StringComparison.OrdinalIgnoreCase);
+    bool isHome = string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase);
+    bool isAbout = string.Equals(currentAction, "About", StringComparison.OrdinalIgnoreCase);
+    bool isHighlights = string.Equals(currentAction, "Highlights", StringComparison.OrdinalIgnoreCase);
+    bool isProducts = string.Equals(currentAction, "Products", StringComparison.OrdinalIgnoreCase)
+                   || string.Equals(currentAction, "ProductDetail", StringComparison.OrdinalIgnoreCase);
+    bool isDevlogs = string.Equals(currentAction, "Devlogs", StringComparison.OrdinalIgnoreCase);
+    bool isCommunity = string.Equals(currentAction, "Community", StringComparison.OrdinalIgnoreCase);
+    bool isContact = string.Equals(currentAction, "Contact", StringComparison.OrdinalIgnoreCase);
+    bool isAccount = string.Equals(currentAction, "Account", StringComparison.OrdinalIgnoreCase);
 }
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="VIBIO TECHNOLOGY - Công ty tiên phong trong phát triển Engine đồ họa 3D, trí tuệ nhân tạo thời gian thực và nền tảng phần mềm, cloud đa nền tảng." />
+    <meta name="description" content="VIBIO TECHNOLOGY - Studio phát triển game & phần mềm thế hệ mới trên Microsoft Store: Night Survival, White Queen AI, DSS Retail Studio 2026." />
     <meta name="theme-color" content="#06080f" />
-    <title>@ViewData["Title"] - VIBIO TECHNOLOGY | Next-Gen Software &amp; Cloud Platform</title>
+    <title>@ViewData["Title"] - VIBIO TECHNOLOGY</title>
 
     <!-- Google Fonts: Plus Jakarta Sans, Be Vietnam Pro, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,22 +29,22 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
-<body class="vibio-body is-loading" data-page="@(isProductsPage ? "products" : "home")">
+<body class="vibio-body is-loading" data-page="@currentAction.ToLowerInvariant()">
     <!-- Intro Preloader -->
     <div class="vibio-preloader" id="vibioPreloader" aria-hidden="true">
         <div class="preloader-inner">
             <img src="~/images/figma/nav-logo.svg" alt="" class="preloader-logo" width="68" height="72" />
             <div class="preloader-brand">VIBIO</div>
-            <div class="preloader-sub">TECHNOLOGY</div>
+            <div class="preloader-sub">GAME STUDIO</div>
             <div class="preloader-bar"><span id="preloaderBar"></span></div>
-            <div class="preloader-status" id="preloaderStatus">INITIALIZING VIBIO CORE...</div>
+            <div class="preloader-status" id="preloaderStatus">LOADING VIBIO GAMES...</div>
         </div>
     </div>
 
     <div class="scroll-progress" id="scrollProgress"></div>
     <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-    <!-- Ambient High-Tech Background matching Figma 3:1545 -->
+    <!-- Ambient High-Tech Background -->
     <div class="ambient-bg-wrapper" aria-hidden="true">
         <div class="aurora-glow aurora-blue"></div>
         <div class="aurora-glow aurora-indigo"></div>
@@ -49,12 +57,12 @@
         <canvas id="neuralCanvas" class="neural-particles-canvas"></canvas>
     </div>
 
-    <!-- Floating Pill Glass Navigation Bar matching Figma 3:1578 -->
+    <!-- Floating Pill Glass Navigation Bar -->
     <header class="site-header" id="siteHeader">
         <div class="header-shell">
             <nav class="nav-pill-container" aria-label="Điều hướng chính">
                 <!-- Brand Logo -->
-                <a href="@(isProductsPage ? "/" : "#hero")" class="brand-logo">
+                <a href="/" class="brand-logo">
                     <div class="logo-cube-mark">
                         <img src="~/images/figma/nav-logo.svg" alt="VIBIO Logo" width="36" height="38" />
                     </div>
@@ -64,24 +72,33 @@
                     </div>
                 </a>
 
-                <!-- Navigation Menu -->
+                <!-- Navigation Menu (1 Tab = 1 Dedicated Page) -->
                 <div class="nav-menu" id="navMenu">
-                    <a href="@(isProductsPage ? "/" : "#hero")" class="nav-item @(isProductsPage ? "" : "active")">Trang Chủ</a>
-                    <a href="@(isProductsPage ? "/#about" : "#about")" class="nav-item">Về VIBIO</a>
-                    <a href="@(isProductsPage ? "/#core-tech" : "#core-tech")" class="nav-item">Công Nghệ Lõi</a>
-                    <a href="/products" class="nav-item @(isProductsPage ? "active" : "")">Sản Phẩm</a>
-                    <a href="@(isProductsPage ? "/#devlogs" : "#devlogs")" class="nav-item">Tin Tức R&amp;D</a>
-                    <a href="#subscribe" class="nav-item">Trải Nghiệm Sớm</a>
+                    <a href="/" class="nav-item @(isHome ? "active" : "")">Trang Chủ</a>
+                    <a href="/about" class="nav-item @(isAbout ? "active" : "")">Giới Thiệu</a>
+                    <a href="/highlights" class="nav-item @(isHighlights ? "active" : "")">Điểm Nổi Bật</a>
+                    <a href="/products" class="nav-item @(isProducts ? "active" : "")">Sản Phẩm</a>
+                    <a href="/devlogs" class="nav-item @(isDevlogs ? "active" : "")">Nhật Ký Dev</a>
+                    <a href="/community" class="nav-item @(isCommunity ? "active" : "")">Cộng Đồng</a>
                 </div>
 
                 <!-- Right Status & Contact -->
                 <div class="nav-actions">
-                    <div class="cloud-status-badge" title="Hệ thống máy chủ VIBIO Cloud hoạt động ổn định">
+                    <div class="cloud-status-badge" title="Hệ thống sản phẩm VIBIO trên Microsoft Store đang hoạt động ổn định">
                         <span class="status-dot"></span>
-                        <span class="status-text">VIBIO CLOUD: <strong>ONLINE</strong></span>
+                        <span class="status-text">MS STORE: <strong>ONLINE</strong></span>
                     </div>
 
-                    <a href="#subscribe" class="btn-nav-contact" title="Đăng ký trải nghiệm sớm &amp; liên hệ">
+                    <a href="/account" id="navAccountBtn" class="btn-nav-account @(isAccount ? "is-active" : "")" title="Đăng nhập / Đăng ký tài khoản VIBIO">
+                        <span class="nav-account-dot" hidden></span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span class="nav-account-label">Đăng Nhập</span>
+                    </a>
+
+                    <a href="/contact" class="btn-nav-contact @(isContact ? "is-active" : "")" title="Liên hệ VIBIO Technology">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                             <polyline points="22,6 12,13 2,6"></polyline>
@@ -104,16 +121,16 @@
         @RenderBody()
     </main>
 
-    <!-- VIBIO Footer matching Figma 6:1371 -->
+    <!-- VIBIO Game Studio Footer -->
     <footer class="site-footer" id="subscribe">
         <div class="footer-top-divider" aria-hidden="true"></div>
         <div class="footer-top-glow" aria-hidden="true"></div>
 
         <div class="container">
             <div class="footer-top">
-                <!-- Left Brand & Inline Subscription Column -->
+                <!-- Left Brand Column -->
                 <div class="footer-brand-col">
-                    <a href="@(isProductsPage ? "/" : "#hero")" class="brand-logo footer-logo">
+                    <a href="/" class="brand-logo footer-logo">
                         <div class="footer-logo-badge">
                             <img src="~/images/figma/footer-logo.svg" alt="VIBIO" width="18" height="18" />
                         </div>
@@ -124,67 +141,63 @@
                     </a>
 
                     <p class="footer-tagline">
-                        Kiến tạo thế hệ trải nghiệm kỹ thuật số tiếp theo bằng engine 3D, AI và hạ tầng cloud hiệu năng cao.
+                        VIBIO Technology — Studio phát triển game sinh tồn 3D và ứng dụng AI/Windows chính hãng phát hành trên Microsoft Store.
                     </p>
 
                     <div class="footer-socials">
-                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="social" aria-label="X / Social">
+                        <a href="/community" class="social-icon-btn" aria-label="Fanpage">
                             <img src="~/images/figma/footer-social-1.svg" alt="" width="16" height="16" />
                         </a>
-                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="github" aria-label="GitHub">
+                        <a href="/products" class="social-icon-btn" aria-label="Microsoft Store">
                             <img src="~/images/figma/footer-social-2.svg" alt="" width="16" height="16" />
                         </a>
-                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="discord" aria-label="Discord">
+                        <a href="/community" class="social-icon-btn" aria-label="Discord">
                             <img src="~/images/figma/footer-social-3.svg" alt="" width="16" height="16" />
                         </a>
-                        <a href="javascript:void(0)" class="social-icon-btn community-trigger" data-type="youtube" aria-label="YouTube">
+                        <a href="/community" class="social-icon-btn" aria-label="YouTube">
                             <img src="~/images/figma/footer-social-4.svg" alt="" width="16" height="16" />
                         </a>
                     </div>
                 </div>
 
-                <!-- 4 Navigation Columns matching Figma 6:1371 -->
+                <!-- 4 Navigation Columns pointing to real pages -->
                 <div class="footer-links-col">
                     <h4 class="footer-heading">SẢN PHẨM</h4>
                     <ul class="footer-links-list">
-                        <li><a href="@(isProductsPage ? "#catalog" : "/products")">Vibio 3D Engine</a></li>
-                        <li><a href="@(isProductsPage ? "#catalog" : "/products")">Neural Swarm AI</a></li>
-                        <li><a href="@(isProductsPage ? "#featured-product" : "/products")">Cloud Platform .NET 10</a></li>
-                        <li><a href="@(isProductsPage ? "#catalog" : "/products")">Audio 3D SDK</a></li>
-                        <li><a href="@(isProductsPage ? "#catalog" : "/products")">Collab Suite</a></li>
+                        <li><a href="/products/night-survival">Night Survival</a></li>
+                        <li><a href="/products/white-queen-attendance">White Queen - Attendance AI</a></li>
+                        <li><a href="/products/dss-retail-studio">DSS Retail Studio 2026</a></li>
+                        <li><a href="/products">Tất cả sản phẩm</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-links-col">
-                    <h4 class="footer-heading">GIẢI PHÁP</h4>
+                    <h4 class="footer-heading">KHÁM PHÁ</h4>
                     <ul class="footer-links-list">
-                        <li><a href="@(isProductsPage ? "/#systems" : "#systems")">Hạ tầng Cloud</a></li>
-                        <li><a href="@(isProductsPage ? "/#systems" : "#systems")">Nền tảng AI</a></li>
-                        <li><a href="@(isProductsPage ? "/#systems" : "#systems")">Công cụ cho Dev</a></li>
-                        <li><a href="@(isProductsPage ? "/#features" : "#features")">Bảo mật &amp; Đồng bộ</a></li>
-                        <li><a href="@(isProductsPage ? "#pricing" : "/products#pricing")">Bảng giá</a></li>
+                        <li><a href="/highlights">Điểm nổi bật</a></li>
+                        <li><a href="/#systems">Kho vũ khí &amp; Lớp nhân vật</a></li>
+                        <li><a href="/#specs">Cấu hình máy PC</a></li>
+                        <li><a href="/products#pricing">Phiên bản &amp; Gói</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-links-col">
-                    <h4 class="footer-heading">CÔNG TY</h4>
+                    <h4 class="footer-heading">VIBIO STUDIO</h4>
                     <ul class="footer-links-list">
-                        <li><a href="@(isProductsPage ? "/#about" : "#about")">Về chúng tôi</a></li>
-                        <li><a href="javascript:void(0)" class="community-trigger" data-type="careers">Tuyển dụng</a></li>
-                        <li><a href="@(isProductsPage ? "/#devlogs" : "#devlogs")">Blog kỹ thuật</a></li>
-                        <li><a href="javascript:void(0)" class="community-trigger" data-type="partners">Đối tác</a></li>
-                        <li><a href="#subscribe">Liên hệ</a></li>
+                        <li><a href="/about">Giới thiệu studio</a></li>
+                        <li><a href="/devlogs">Nhật ký phát triển</a></li>
+                        <li><a href="/community">Cộng đồng VIBIO</a></li>
+                        <li><a href="/contact">Liên hệ hợp tác</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-links-col">
                     <h4 class="footer-heading">HỖ TRỢ</h4>
                     <ul class="footer-links-list">
-                        <li><a href="javascript:void(0)" class="community-trigger" data-type="support">Trung tâm trợ giúp</a></li>
-                        <li><a href="@(isProductsPage ? "/#devlogs" : "#devlogs")">Tài liệu API</a></li>
-                        <li><a href="javascript:void(0)" class="community-trigger" data-type="status"><span class="inline-status-dot"></span>Trạng thái hệ thống</a></li>
-                        <li><a href="javascript:void(0)" class="community-trigger" data-type="discord">Cộng đồng</a></li>
-                        <li><a href="@(isProductsPage ? "/#devlogs" : "#devlogs")">Nhật ký cập nhật</a></li>
+                        <li><a href="/contact">Gửi yêu cầu hỗ trợ</a></li>
+                        <li><a href="/community#faq">Câu hỏi thường gặp</a></li>
+                        <li><a href="/devlogs"><span class="inline-status-dot"></span>Lịch sử bản cập nhật</a></li>
+                        <li><a href="/community">Báo lỗi &amp; Góp ý</a></li>
                     </ul>
                 </div>
             </div>
@@ -193,10 +206,10 @@
 
             <div class="footer-bottom">
                 <div class="copyright-text">
-                    &copy; 2025 VIBIO Technology. Bảo lưu mọi quyền.
+                    &copy; 2025 VIBIO Technology Game Studio. Bảo lưu mọi quyền.
                 </div>
                 <div class="footer-sub-links">
-                    <a href="javascript:void(0)">Điều khoản dịch vụ</a>
+                    <a href="javascript:void(0)">Điều khoản người chơi</a>
                     <a href="javascript:void(0)">Chính sách bảo mật</a>
                     <a href="javascript:void(0)">Cookie</a>
                     <span class="footer-lang-pill">
@@ -208,34 +221,34 @@
         </div>
     </footer>
 
-    <!-- Product Demo / Engine Showcase Modal -->
-    <div class="modal-overlay" id="trailerModal" aria-hidden="true">
+    <!-- Game Download & Details Modal (No Trailer) -->
+    <div class="modal-overlay" id="gameDownloadModal" aria-hidden="true">
         <div class="modal-content glass-panel">
             <button class="modal-close" id="btnModalClose" aria-label="Đóng">&times;</button>
             <div class="modal-header">
                 <div class="modal-title-group">
-                    <span class="modal-badge">VIBIO 3D ENGINE v4.2 // REAL-TIME RENDER</span>
-                    <h3>VIBIO CLOUD PLATFORM — LIVE ARCHITECTURE DEMO</h3>
+                    <span class="modal-badge" id="gameModalBadge">VIBIO ORIGINAL GAME · WINDOWS PC</span>
+                    <h3 id="gameModalTitle">DEAD ISLAND SURVIVAL — TẢI BẢN TRẢI NGHIỆM</h3>
                 </div>
             </div>
             <div class="modal-video-box">
-                <div class="modal-video-bg" style="background-image: url('@Url.Content("~/images/figma/hero-showcase-thumb.png")');">
+                <div class="modal-video-bg" style="background-image: url('@Url.Content("~/images/background.jpg")');">
                     <div class="engine-preview-overlay">
                         <div class="engine-hud-top">
-                            <span>RENDER PIPELINE: 4K RAY TRACING</span>
-                            <span>FPS: 144.0</span>
-                            <span>LATENCY: 12ms</span>
+                            <span>THỂ LOẠI: SINH TỒN · KINH DỊ</span>
+                            <span>NỀN TẢNG: WINDOWS 10/11 PC</span>
+                            <span>GIÁ BÁN: 31.900 ₫</span>
                         </div>
                         <div class="engine-center-callout">
-                            <div class="callout-tag">VIBIO TECHNOLOGY FLAGSHIP SHOWCASE</div>
-                            <h4>TRẢI NGHIỆM NỀN TẢNG VIBIO CLOUD &amp; ENGINE 3D THỜI GIAN THỰC</h4>
-                            <p>Vận hành trên VIBIO Atmospheric 4.2 &amp; cụm máy chủ .NET 10 phân tán với độ trễ dưới 18ms.</p>
+                            <div class="callout-tag">PHÁT HÀNH CHÍNH THỨC TRÊN MICROSOFT STORE</div>
+                            <h4 id="gameModalHeading">NIGHT SURVIVAL — DEAD ISLAND SURVIVAL</h4>
+                            <p id="gameModalDesc">Sống sót sau vụ tai nạn máy bay trên hòn đảo bị nguyền rủa. Thu thập tài nguyên, chế tạo vũ khí, xây nơi trú ẩn và vượt qua những đêm tối đầy xác sống.</p>
                             <div class="modal-cta-row">
-                                <a href="https://drive.google.com/uc?export=download&id=1UetDvIoRzo8Uf58KWLILCmKVbT1BMhq3"
+                                <a href="https://apps.microsoft.com/detail/9p8jwlp7g65x?hl=vi-VN&gl=VN"
                                    target="_blank"
                                    rel="noopener noreferrer"
                                    class="btn-primary-glow">
-                                    <span>Tải Bản Trải Nghiệm (.7z)</span>
+                                    <span>Mua Ngay Trên Microsoft Store</span>
                                 </a>
                             </div>
                         </div>
@@ -249,6 +262,7 @@
     <div class="toast-container" id="toastContainer"></div>
 
     <!-- Scripts -->
+    <script src="~/js/vibio-auth.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 
@@ -269,7 +283,7 @@
 
         const app = initializeApp(firebaseConfig);
         const analytics = getAnalytics(app);
-        console.log("%c[VIBIO CLOUD]%c Firebase Telemetry Initialized", "color: #38bdf8; font-weight: bold;", "color: #10b981;");
+        console.log("%c[VIBIO GAME STUDIO]%c Telemetry Initialized", "color: #38bdf8; font-weight: bold;", "color: #10b981;");
     </script>
 </body>
 </html>

@@ -1,0 +1,332 @@
+@{
+    ViewData["Title"] = "Quản Trị Đơn Premium 20K";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true" />
+    <style>
+        .adm-section { padding: 132px 0 96px; min-height: 82vh; }
+        .adm-login-card {
+            max-width: 440px;
+            margin: 40px auto;
+            padding: 36px 32px;
+            border-radius: 24px;
+            background: rgba(10, 17, 36, 0.88);
+            border: 1px solid rgba(103, 232, 249, 0.3);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+        }
+        .adm-eyebrow {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 1.8px;
+            color: #67e8f9;
+            margin-bottom: 10px;
+        }
+        .adm-title {
+            font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+            font-weight: 800;
+            font-size: clamp(26px, 3vw, 36px);
+            color: #ffffff;
+            margin: 0 0 10px;
+        }
+        .adm-sub { font-size: 14px; color: #94a3b8; margin: 0 0 22px; line-height: 1.55; }
+        .adm-form { display: flex; flex-direction: column; gap: 14px; }
+        .adm-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            letter-spacing: 2px;
+            outline: none;
+        }
+        .adm-input:focus { border-color: #22d3ee; }
+        .adm-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .adm-btn:hover:not(:disabled) { transform: translateY(-1px); }
+        .adm-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .adm-btn-primary { background: linear-gradient(90deg, #3b82f6, #06b6d4); color: #ffffff; }
+        .adm-btn-approve { background: linear-gradient(90deg, #10b981, #06b6d4); color: #ffffff; }
+        .adm-btn-glass {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #e2e8f0;
+        }
+        .adm-btn-danger {
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            color: #fca5a5;
+        }
+        .adm-error { color: #fca5a5; font-size: 13px; margin: 4px 0 0; min-height: 18px; }
+
+        .adm-topbar {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .adm-top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .adm-live-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 9999px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #6ee7b7;
+        }
+        .adm-live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: #34d399;
+            box-shadow: 0 0 8px #34d399;
+        }
+
+        .adm-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .adm-kpi-card {
+            padding: 20px 22px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .adm-kpi-label {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            margin-bottom: 8px;
+        }
+        .adm-kpi-val {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            color: #ffffff;
+        }
+        .adm-kpi-val.is-cyan { color: #67e8f9; }
+        .adm-kpi-val.is-amber { color: #fcd34d; }
+        .adm-kpi-val.is-emerald { color: #6ee7b7; }
+
+        .adm-panel {
+            padding: 24px;
+            border-radius: 22px;
+            background: rgba(10, 17, 36, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 24px;
+        }
+        .adm-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .adm-panel-head h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 19px;
+            color: #ffffff;
+            margin: 0;
+        }
+        .adm-order-list { display: flex; flex-direction: column; gap: 12px; }
+        .adm-order-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 18px 20px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .adm-order-card.is-pending {
+            background: rgba(245, 158, 11, 0.08);
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+        .adm-order-main { display: flex; flex-direction: column; gap: 5px; min-width: 240px; flex: 1; }
+        .adm-order-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .adm-order-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 15px;
+            color: #67e8f9;
+        }
+        .adm-badge {
+            padding: 3px 9px;
+            border-radius: 9999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .adm-badge-pending { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+        .adm-badge-approved { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+        .adm-badge-cancelled { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+        .adm-order-meta { font-size: 13px; color: #cbd5e1; }
+        .adm-order-time { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #94a3b8; }
+        .adm-order-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .adm-codes-box {
+            width: 100%;
+            margin-top: 8px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            font-size: 12px;
+        }
+        .adm-code-chip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: rgba(34, 211, 238, 0.07);
+            border: 1px solid rgba(34, 211, 238, 0.22);
+        }
+        .adm-code-chip code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #a5f3fc;
+            word-break: break-all;
+        }
+        .adm-empty {
+            padding: 28px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.12);
+        }
+        @@media (max-width: 900px) {
+            .adm-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .adm-codes-box { grid-template-columns: 1fr; }
+        }
+    </style>
+}
+
+<section class="adm-section">
+    <div class="container">
+        <!-- PIN Login -->
+        <div class="adm-login-card" id="admLoginSection">
+            <h1 class="adm-title">Duyệt Đơn Premium 20K</h1>
+            <p class="adm-sub">Nhập mã PIN quản trị để xem tồn kho 200 mã Microsoft Store và duyệt cấp mã tự động 1 chạm cho khách đã chuyển khoản MB Bank / MoMo.</p>
+            <form id="admLoginForm" class="adm-form">
+                <input id="admPinInput" type="password" class="adm-input" placeholder="Nhập mã PIN quản trị" autocomplete="current-password" required />
+                <button type="submit" class="adm-btn adm-btn-primary" id="admLoginBtn">Đăng Nhập Quản Trị</button>
+                <p class="adm-error" id="admLoginError" role="alert"></p>
+            </form>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="admDashboardSection" hidden>
+            <div class="adm-topbar">
+                <div>
+                    <h1 class="adm-title">Quản Trị Đơn Hàng &amp; Kho Mã MS Store</h1>
+                </div>
+                <div class="adm-top-actions">
+                    <span class="adm-live-chip">
+                        <span class="adm-live-dot"></span>
+                        <span id="admLastSync">Tự cập nhật mỗi 10s</span>
+                    </span>
+                    <button type="button" class="adm-btn adm-btn-glass" id="admRefreshBtn">Làm mới ngay</button>
+                    <button type="button" class="adm-btn adm-btn-danger" id="admLogoutBtn">Đăng xuất</button>
+                </div>
+            </div>
+
+            <!-- 4 KPI Cards -->
+            <div class="adm-kpi-grid">
+                <div class="adm-kpi-card">
+                    <span class="adm-kpi-label">COMBO SẴN BÁN</span>
+                    <span class="adm-kpi-val is-cyan" id="admStatCombos">--</span>
+                </div>
+                <div class="adm-kpi-card">
+                    <span class="adm-kpi-label">MÃ NIGHT SURVIVAL CÒN</span>
+                    <span class="adm-kpi-val is-emerald" id="admStatNs">--</span>
+                </div>
+                <div class="adm-kpi-card">
+                    <span class="adm-kpi-label">MÃ WHITE QUEEN CÒN</span>
+                    <span class="adm-kpi-val is-emerald" id="admStatWq">--</span>
+                </div>
+                <div class="adm-kpi-card">
+                    <span class="adm-kpi-label">ĐƠN CHỜ DUYỆT 20K</span>
+                    <span class="adm-kpi-val is-amber" id="admStatPending">--</span>
+                </div>
+            </div>
+
+            <!-- Pending Orders -->
+            <div class="adm-panel">
+                <div class="adm-panel-head">
+                    <h2>Đơn Đang Chờ Xác Nhận Chuyển Khoản 20.000 ₫</h2>
+                </div>
+                <div class="adm-order-list" id="admPendingList">
+                    <div class="adm-empty">Đang tải danh sách đơn hàng...</div>
+                </div>
+            </div>
+
+            <!-- Approved / Cancelled History -->
+            <div class="adm-panel">
+                <div class="adm-panel-head">
+                    <h2>Lịch Sử Đơn Đã Cấp Mã &amp; Đã Xử Lý</h2>
+                </div>
+                <div class="adm-order-list" id="admHistoryList">
+                    <div class="adm-empty">Chưa có đơn hàng nào được xử lý.</div>
+                </div>
+            </div>
+
+            <!-- Authenticated Customer Support Tickets -->
+            <div class="adm-panel">
+                <div class="adm-panel-head">
+                    <h2>Yêu Cầu Hỗ Trợ Từ Khách Hàng (MySQL)</h2>
+                </div>
+                <div class="adm-order-list" id="admTicketsList">
+                    <div class="adm-empty">Chưa có yêu cầu hỗ trợ nào.</div>
+                </div>
+            </div>
+
+            <!-- Registered MySQL Users -->
+            <div class="adm-panel">
+                <div class="adm-panel-head">
+                    <h2>Tài Khoản Đã Đăng Ký Trên MySQL (<span id="admStatUsers">0</span>)</h2>
+                </div>
+                <div class="adm-order-list" id="admUsersList">
+                    <div class="adm-empty">Chưa có tài khoản nào.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/admin-premium.js" asp-append-version="true"></script>
+}

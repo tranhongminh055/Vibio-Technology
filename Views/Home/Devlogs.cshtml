@@ -1,0 +1,97 @@
+@model List<VibioTechnology.Models.GameProductItem>
+@{
+    ViewData["Title"] = "Nhật Ký Dev";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true" />
+}
+
+<section class="vp-hero" id="pageHero">
+    <div class="container">
+        <div class="vp-hero-center reveal-item">
+            <nav class="vp-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">
+                    <img src="~/images/figma/products/hero-home.svg" alt="" width="12" height="10" />
+                    <span>Trang chủ</span>
+                </a>
+                <span class="vp-crumb-sep">/</span>
+                <span class="vp-crumb-cur">Nhật Ký Dev</span>
+            </nav>
+
+            <h1 class="vp-title">
+                Lịch Sử Phát Hành &amp; <span class="vp-grad">Bản Cập Nhật</span>
+            </h1>
+
+            <p class="vp-lead">
+                Theo dõi tiến độ phát triển, các bản vá tối ưu hiệu năng và tính năng mới nhất của toàn bộ sản phẩm VIBIO trên Microsoft Store.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="vp-section">
+    <div class="container">
+        <!-- Product Filter Pills -->
+        <div class="vp-filter-row reveal-item" role="tablist" aria-label="Lọc nhật ký theo sản phẩm">
+            <button type="button" class="vp-filter-btn active" data-filter="all">Tất cả cập nhật</button>
+            <button type="button" class="vp-filter-btn" data-filter="night-survival">Night Survival</button>
+            <button type="button" class="vp-filter-btn" data-filter="white-queen">White Queen AI</button>
+            <button type="button" class="vp-filter-btn" data-filter="dss-retail">DSS Retail Studio 2026</button>
+        </div>
+
+        <div class="vp-devlog-list">
+            <article class="vp-devlog-item reveal-item" data-product="night-survival">
+                <div class="vp-devlog-meta">
+                    <span class="vp-ver-badge">RELEASE · v1.0</span>
+                    <span class="vp-devlog-date">27/11/2026</span>
+                    <span class="vp-devlog-product">NIGHT SURVIVAL</span>
+                </div>
+                <div class="vp-devlog-body">
+                    <h3>Phát hành chính thức Night Survival trên Microsoft Store</h3>
+                    <p>Đưa trải nghiệm sinh tồn kinh dị 3D góc nhìn thứ nhất lên kệ Microsoft Store với giá 31.900 ₫, đầy đủ cốt truyện từ hiện trường máy bay rơi tới bến tàu thoát hiểm.</p>
+                    <ul class="vp-devlog-bullets">
+                        <li>Hệ thống thời tiết động với mưa lớn, sấm chớp và chu kỳ ngày đêm chân thực.</li>
+                        <li>Cơ chế thu thập tài nguyên, chặt cây, săn thú hoang, nấu ăn và dựng nơi trú ẩn.</li>
+                        <li>Chế tạo vũ khí chiến đấu chống xác sống và bộ tộc ăn thịt người trong đêm tối.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="vp-devlog-item reveal-item" data-product="white-queen">
+                <div class="vp-devlog-meta">
+                    <span class="vp-ver-badge">RELEASE · AI</span>
+                    <span class="vp-devlog-date">11/2026</span>
+                    <span class="vp-devlog-product">WHITE QUEEN AI</span>
+                </div>
+                <div class="vp-devlog-body">
+                    <h3>Ra mắt White Queen - Attendance For AI &amp; Cổng Sinh Trắc Học 5 Góc</h3>
+                    <p>Phát hành ứng dụng điểm danh sinh viên tự động bằng AI trên Microsoft Store (21.900 ₫), tích hợp đồng bộ trực tuyến với cổng đăng ký khuôn mặt.</p>
+                    <ul class="vp-devlog-bullets">
+                        <li>Đăng ký sinh trắc học 5 góc trên web để mở khóa đăng nhập nhanh bằng khuôn mặt.</li>
+                        <li>Điểm danh thời gian thực qua camera kèm kiểm tra người thật và thông báo giọng nói tiếng Việt.</li>
+                        <li>Nhập danh sách sinh viên từ bảng tính có AI kiểm tra đối chiếu và xuất báo cáo chuyên cần.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="vp-devlog-item reveal-item" data-product="dss-retail">
+                <div class="vp-devlog-meta">
+                    <span class="vp-ver-badge">RELEASE · .NET 10</span>
+                    <span class="vp-devlog-date">2026</span>
+                    <span class="vp-devlog-product">DSS RETAIL STUDIO 2026</span>
+                </div>
+                <div class="vp-devlog-body">
+                    <h3>Phát hành miễn phí DSS Retail Studio 2026 chuẩn doanh nghiệp</h3>
+                    <p>Hoàn thiện 5 không gian làm việc Executive Decision Hub chạy trên .NET 10 Native x64, hỗ trợ Saaty AHP và thuật toán tối ưu Knapsack cho chuỗi bán lẻ &amp; FMCG.</p>
+                    <ul class="vp-devlog-bullets">
+                        <li>Tự động tính trọng số ưu tiên AHP và kiểm định độ nhất quán (CI / CR ≤ 0.10).</li>
+                        <li>Bộ giải Knapsack quy hoạch động tối ưu đơn nhập theo ngân sách, sức chứa kho và MOQ.</li>
+                        <li>Ký duyệt PO điện tử, đối chiếu kịch bản chuẩn A4/Word và phân quyền RBAC trên SQL Server / LocalDB.</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+

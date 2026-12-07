@@ -1,7 +1,10 @@
+using VibioTechnology.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddSingleton<VibioMySqlService>();
 
 var app = builder.Build();
 

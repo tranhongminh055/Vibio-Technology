@@ -1,0 +1,144 @@
+@model List<VibioTechnology.Models.GameProductItem>
+@{
+    ViewData["Title"] = "Liên Hệ";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true" />
+}
+
+<section class="vp-hero" id="pageHero">
+    <div class="container">
+        <div class="vp-hero-center reveal-item">
+            <nav class="vp-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">
+                    <img src="~/images/figma/products/hero-home.svg" alt="" width="12" height="10" />
+                    <span>Trang chủ</span>
+                </a>
+                <span class="vp-crumb-sep">/</span>
+                <span class="vp-crumb-cur">Liên Hệ</span>
+            </nav>
+
+            <h1 class="vp-title">
+                Kết Nối Trực Tiếp Với <span class="vp-grad">Đội Ngũ VIBIO</span>
+            </h1>
+
+            <p class="vp-lead">
+                Cần hỗ trợ cài đặt sản phẩm từ Microsoft Store, báo lỗi kỹ thuật, hay trao đổi hợp tác phát triển? Gửi lời nhắn cho chúng tôi ngay bên dưới.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="vp-section">
+    <div class="container">
+        <div class="vp-grid-2">
+            <!-- Left: Contact / Support Form (Login Required) -->
+            <div class="vp-form-card reveal-item">
+                <h2 class="vp-section-title" style="margin-bottom: 18px;">Gửi Yêu Cầu Hỗ Trợ</h2>
+
+                <!-- Shown when visitor is NOT signed in -->
+                <div class="vp-auth-gate" id="supportAuthGate">
+                    <div class="vp-auth-gate-icon" aria-hidden="true">🔒</div>
+                    <h3>Đăng nhập để gửi yêu cầu hỗ trợ</h3>
+                    <p>
+                        Bạn có thể tự do xem toàn bộ sản phẩm và thông tin trên website mà không cần tài khoản. Riêng khi <strong>mua Combo Premium 20K</strong> hoặc <strong>gửi yêu cầu hỗ trợ</strong>, vui lòng đăng nhập để VIBIO xác minh đúng chủ tài khoản và bảo vệ mã bản quyền của bạn.
+                    </p>
+                    <div class="vp-auth-gate-actions">
+                        <a href="/account?next=%2Fcontact" class="vp-submit-btn" style="text-decoration: none;">
+                            <span>Đăng Nhập Để Gửi Hỗ Trợ</span>
+                            <img src="~/images/figma/hero-arrow.svg" alt="" width="15" height="15" />
+                        </a>
+                        <a href="/account?tab=register&next=%2Fcontact" class="vp-auth-secondary-btn">
+                            Chưa có tài khoản? Đăng Ký Mới (10 giây) →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Shown ONLY when user is logged in -->
+                <form id="supportTicketForm" class="vp-form" hidden>
+                    <div class="vp-auth-banner" id="supportUserBanner">
+                        <span>🔒 Đang gửi bằng tài khoản: <strong id="supportSignedInEmail">--</strong></span>
+                        <a href="/account">Kho mã của tôi →</a>
+                    </div>
+
+                    <div class="vp-form-row">
+                        <div class="vp-field">
+                            <label for="contactName">Họ và tên</label>
+                            <input id="contactName" type="text" class="vp-input" placeholder="Nguyễn Văn A" required />
+                        </div>
+                        <div class="vp-field">
+                            <label for="contactEmail">Email tài khoản (đã xác thực)</label>
+                            <input id="contactEmail" type="email" class="vp-input" placeholder="ban@email.com" required readonly />
+                        </div>
+                    </div>
+
+                    <div class="vp-form-row">
+                        <div class="vp-field">
+                            <label for="contactProduct">Sản phẩm / Chủ đề cần hỗ trợ</label>
+                            <select id="contactProduct" class="vp-select">
+                                <option value="premium-combo">Gói Premium Combo 3 Sản Phẩm (20K)</option>
+                                <option value="night-survival">Night Survival (Dead Island Survival)</option>
+                                <option value="white-queen">White Queen - Attendance For AI</option>
+                                <option value="dss-retail">DSS Retail Studio 2026</option>
+                                <option value="partnership">Hợp tác phát hành / Khác</option>
+                            </select>
+                        </div>
+                        <div class="vp-field">
+                            <label for="contactOrderCode">Mã đơn hàng (nếu có)</label>
+                            <input id="contactOrderCode" type="text" class="vp-input" placeholder="VD: VIBIO20K-123456" />
+                        </div>
+                    </div>
+
+                    <div class="vp-field">
+                        <label for="contactMessage">Nội dung cần hỗ trợ</label>
+                        <textarea id="contactMessage" class="vp-textarea" placeholder="Mô tả vấn đề thanh toán, đổi mã Microsoft Store, cài đặt hoặc lỗi kỹ thuật..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="vp-submit-btn" id="supportSubmitBtn">
+                        <span>Gửi Yêu Cầu Hỗ Trợ Ngay</span>
+                        <img src="~/images/figma/hero-arrow.svg" alt="" width="15" height="15" />
+                    </button>
+                </form>
+
+                <div class="vp-form-success" id="supportSuccessBox" hidden></div>
+
+                <div class="vp-my-tickets" id="supportMyTicketsBox" hidden>
+                    <h3 class="vp-my-tickets-title">Lịch sử yêu cầu hỗ trợ của bạn</h3>
+                    <div class="vp-my-tickets-list" id="supportMyTicketsList"></div>
+                </div>
+            </div>
+
+            <!-- Right: Info & Direct Store Links -->
+            <div style="display: flex; flex-direction: column; gap: 22px;">
+                <div class="vp-card spotlight-card reveal-item" style="--delay: 0.08s;">
+                    <div class="vp-card-icon">MS</div>
+                    <h3 class="vp-card-title">Kênh Phân Phối Chính Thức</h3>
+                    <p class="vp-card-desc">Tất cả sản phẩm của VIBIO Technology hiện được phân phối chính hãng và xác thực bảo mật trên Microsoft Store (Việt Nam &amp; Quốc tế).</p>
+                    <div class="vp-chip-row">
+                        <a href="/products/night-survival" class="vp-chip" style="text-decoration: none;">Night Survival</a>
+                        <a href="/products/white-queen-attendance" class="vp-chip" style="text-decoration: none;">White Queen AI</a>
+                        <a href="/products/dss-retail-studio" class="vp-chip" style="text-decoration: none;">DSS Retail 2026</a>
+                    </div>
+                </div>
+
+                <div class="vp-card spotlight-card reveal-item" style="--delay: 0.14s;">
+                    <div class="vp-card-icon is-indigo">24/7</div>
+                    <h3 class="vp-card-title">Hỗ Trợ Kỹ Thuật &amp; Bản Quyền</h3>
+                    <p class="vp-card-desc">Nếu gặp vấn đề khi cài đặt qua Microsoft Store, kích hoạt sinh trắc học White Queen hoặc thiết lập cơ sở dữ liệu DSS Retail Studio, hãy gửi rõ tên sản phẩm và phiên bản Windows để được hỗ trợ nhanh nhất.</p>
+                </div>
+
+                <div class="vp-card spotlight-card reveal-item" style="--delay: 0.2s;">
+                    <div class="vp-card-icon is-emerald">VN</div>
+                    <h3 class="vp-card-title">Nhà Phát Hành</h3>
+                    <p class="vp-card-desc"><strong>VIBIO Technology</strong> · Việt Nam · Hỗ trợ Tiếng Việt &amp; Tiếng Anh.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/contact-support.js" asp-append-version="true"></script>
+}
+

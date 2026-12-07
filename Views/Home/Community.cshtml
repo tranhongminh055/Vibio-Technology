@@ -1,0 +1,125 @@
+@model List<VibioTechnology.Models.GameProductItem>
+@{
+    ViewData["Title"] = "Cộng Đồng";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true" />
+}
+
+<section class="vp-hero" id="pageHero">
+    <div class="container">
+        <div class="vp-hero-center reveal-item">
+            <nav class="vp-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">
+                    <img src="~/images/figma/products/hero-home.svg" alt="" width="12" height="10" />
+                    <span>Trang chủ</span>
+                </a>
+                <span class="vp-crumb-sep">/</span>
+                <span class="vp-crumb-cur">Cộng Đồng</span>
+            </nav>
+
+            <h1 class="vp-title">
+                Kết Nối Cùng <span class="vp-grad">Game Thủ &amp; Người Dùng VIBIO</span>
+            </h1>
+
+            <p class="vp-lead">
+                Chia sẻ trải nghiệm sinh tồn, đóng góp ý tưởng tính năng mới, báo lỗi kỹ thuật và cập nhật thông tin phát hành sớm nhất từ đội ngũ VIBIO.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="vp-section">
+    <div class="container">
+        <div class="vp-grid-3">
+            <div class="vp-card spotlight-card reveal-item">
+                <div class="vp-card-icon">MS</div>
+                <h3 class="vp-card-title">Microsoft Store Chính Hãng</h3>
+                <p class="vp-card-desc">Đánh giá sản phẩm, nhận bản cập nhật tự động và tải các phiên bản chính thức của VIBIO trực tiếp trên Windows.</p>
+                <div class="vp-chip-row">
+                    <a href="/products" class="hgc-action-btn is-primary">
+                        <span>Xem 3 Sản Phẩm</span>
+                        <img src="~/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                    </a>
+                </div>
+            </div>
+
+            <div class="vp-card spotlight-card reveal-item" style="--delay: 0.08s;">
+                <div class="vp-card-icon is-indigo">WQ</div>
+                <h3 class="vp-card-title">Cổng Sinh Trắc Học White Queen</h3>
+                <p class="vp-card-desc">Đăng ký khuôn mặt 5 góc cho Giảng viên và Sinh viên để kích hoạt đăng nhập nhanh và điểm danh tự động bằng AI.</p>
+                <div class="vp-chip-row">
+                    <a href="https://white-queen-attendance.netlify.app/" target="_blank" rel="noopener noreferrer" class="hgc-action-btn">
+                        <span>Mở Cổng Web ↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="vp-card spotlight-card reveal-item" style="--delay: 0.16s;">
+                <div class="vp-card-icon is-emerald">QA</div>
+                <h3 class="vp-card-title">Báo Lỗi &amp; Đề Xuất Tính Năng</h3>
+                <p class="vp-card-desc">Mọi phản hồi về Night Survival, White Queen AI hay DSS Retail Studio 2026 đều được đội dev đọc và ưu tiên xử lý.</p>
+                <div class="vp-chip-row">
+                    <a href="/contact" class="hgc-action-btn">
+                        <span>Gửi Phản Hồi</span>
+                        <img src="~/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="vp-section" id="faq">
+    <div class="container">
+        <div class="vp-section-head reveal-item">
+            <div>
+                <h2 class="vp-section-title">Giải Đáp Nhanh Cho Người Dùng</h2>
+            </div>
+        </div>
+
+        <div class="vp-faq-list reveal-item">
+            <div class="vp-faq-item is-open">
+                <button type="button" class="vp-faq-q" aria-expanded="true">
+                    <span>Làm thế nào để mua và cài đặt sản phẩm của VIBIO?</span>
+                    <span class="vp-faq-icon">+</span>
+                </button>
+                <div class="vp-faq-a">
+                    Bạn chỉ cần nhấn vào nút <strong>Mua Trên MS Store</strong> (hoặc <strong>Tải Trên MS Store</strong>) tại trang Sản Phẩm để mở trực tiếp Microsoft Store trên Windows 10/11 và cài đặt chỉ với một cú nhấp chuột.
+                </div>
+            </div>
+
+            <div class="vp-faq-item">
+                <button type="button" class="vp-faq-q" aria-expanded="false">
+                    <span>Night Survival yêu cầu cấu hình máy tính như thế nào?</span>
+                    <span class="vp-faq-icon">+</span>
+                </button>
+                <div class="vp-faq-a">
+                    Game hỗ trợ Windows 10/11 64-bit, dung lượng tải gọn nhẹ khoảng ~683 MB, RAM tối thiểu 4 GB (khuyến nghị 8 GB), hỗ trợ DirectX 11 cùng bàn phím &amp; chuột.
+                </div>
+            </div>
+
+            <div class="vp-faq-item">
+                <button type="button" class="vp-faq-q" aria-expanded="false">
+                    <span>Cách kích hoạt nhận diện khuôn mặt trên White Queen - Attendance For AI?</span>
+                    <span class="vp-faq-icon">+</span>
+                </button>
+                <div class="vp-faq-a">
+                    Trước khi dùng tính năng nhận diện khuôn mặt trên ứng dụng PC, Giảng viên và Sinh viên truy cập cổng <strong>https://white-queen-attendance.netlify.app/</strong> để đăng ký tài khoản và quét khuôn mặt 5 góc.
+                </div>
+            </div>
+
+            <div class="vp-faq-item">
+                <button type="button" class="vp-faq-q" aria-expanded="false">
+                    <span>DSS Retail Studio 2026 có miễn phí không?</span>
+                    <span class="vp-faq-icon">+</span>
+                </button>
+                <div class="vp-faq-a">
+                    Có! DSS Retail Studio 2026 hiện đang được phát hành <strong>miễn phí</strong> trên Microsoft Store, chạy độc lập trên .NET 10 Native x64 không cần cài thêm bộ thư viện ngoài.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

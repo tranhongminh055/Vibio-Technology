@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="VIBIO TECHNOLOGY - Studio phát triển game & phần mềm thế hệ mới trên Microsoft Store: Night Survival, White Queen AI, DSS Retail Studio 2026." />
+    <meta name="theme-color" content="#06080f" />
+    <title>DSS Retail Studio 2026 &#x2014; Chi Ti&#x1EBF;t S&#x1EA3;n Ph&#x1EA9;m Game - VIBIO TECHNOLOGY</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Be Vietnam Pro, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/site.css?v=AuTS5zG_TtgT_01yJyWBS2CkktQnDb6uo07NFx9soyc" />
+    
+    <link rel="stylesheet" href="/css/product-detail.css?v=5mRB2bYDJbmkZa78GgzFGBXCyvtvxlhN3U5TDJajzu8" />
+
+</head>
+<body class="vibio-body is-loading" data-page="productdetail">
+    <!-- Intro Preloader -->
+    <div b-noi4yfpq3k class="vibio-preloader" id="vibioPreloader" aria-hidden="true">
+        <div b-noi4yfpq3k class="preloader-inner">
+            <img src="/images/figma/nav-logo.svg" alt="" class="preloader-logo" width="68" height="72" />
+            <div b-noi4yfpq3k class="preloader-brand">VIBIO</div>
+            <div b-noi4yfpq3k class="preloader-sub">GAME STUDIO</div>
+            <div b-noi4yfpq3k class="preloader-bar"><span b-noi4yfpq3k id="preloaderBar"></span></div>
+            <div b-noi4yfpq3k class="preloader-status" id="preloaderStatus">LOADING VIBIO GAMES...</div>
+        </div>
+    </div>
+
+    <div b-noi4yfpq3k class="scroll-progress" id="scrollProgress"></div>
+    <div b-noi4yfpq3k class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- Ambient High-Tech Background -->
+    <div b-noi4yfpq3k class="ambient-bg-wrapper" aria-hidden="true">
+        <div b-noi4yfpq3k class="aurora-glow aurora-blue"></div>
+        <div b-noi4yfpq3k class="aurora-glow aurora-indigo"></div>
+        <div b-noi4yfpq3k class="aurora-glow aurora-cyan"></div>
+        <div b-noi4yfpq3k class="figma-bg-mesh">
+            <img src="/images/figma/bg-lines.svg" alt="" class="bg-mesh-lines" />
+            <img src="/images/figma/bg-nodes.svg" alt="" class="bg-mesh-nodes" />
+        </div>
+        <div b-noi4yfpq3k class="tech-grid-overlay"></div>
+        <canvas b-noi4yfpq3k id="neuralCanvas" class="neural-particles-canvas"></canvas>
+    </div>
+
+    <!-- Floating Pill Glass Navigation Bar -->
+    <header b-noi4yfpq3k class="site-header" id="siteHeader">
+        <div b-noi4yfpq3k class="header-shell">
+            <nav b-noi4yfpq3k class="nav-pill-container" aria-label="Điều hướng chính">
+                <!-- Brand Logo -->
+                <a b-noi4yfpq3k href="/" class="brand-logo">
+                    <div b-noi4yfpq3k class="logo-cube-mark">
+                        <img src="/images/figma/nav-logo.svg" alt="VIBIO Logo" width="36" height="38" />
+                    </div>
+                    <div b-noi4yfpq3k class="logo-text-group">
+                        <span b-noi4yfpq3k class="logo-brand">VIBIO</span>
+                        <span b-noi4yfpq3k class="logo-sub">TECHNOLOGY</span>
+                    </div>
+                </a>
+
+                <!-- Navigation Menu (1 Tab = 1 Dedicated Page) -->
+                <div b-noi4yfpq3k class="nav-menu" id="navMenu">
+                    <a b-noi4yfpq3k href="/" class="nav-item ">Trang Chủ</a>
+                    <a b-noi4yfpq3k href="/about" class="nav-item ">Giới Thiệu</a>
+                    <a b-noi4yfpq3k href="/highlights" class="nav-item ">Điểm Nổi Bật</a>
+                    <a b-noi4yfpq3k href="/products" class="nav-item active">Sản Phẩm</a>
+                    <a b-noi4yfpq3k href="/devlogs" class="nav-item ">Nhật Ký Dev</a>
+                    <a b-noi4yfpq3k href="/community" class="nav-item ">Cộng Đồng</a>
+                </div>
+
+                <!-- Right Status & Contact -->
+                <div b-noi4yfpq3k class="nav-actions">
+                    <div b-noi4yfpq3k class="cloud-status-badge" title="Hệ thống sản phẩm VIBIO trên Microsoft Store đang hoạt động ổn định">
+                        <span b-noi4yfpq3k class="status-dot"></span>
+                        <span b-noi4yfpq3k class="status-text">MS STORE: <strong b-noi4yfpq3k>ONLINE</strong></span>
+                    </div>
+
+                    <a b-noi4yfpq3k href="/account" id="navAccountBtn" class="btn-nav-account " title="Đăng nhập / Đăng ký tài khoản VIBIO">
+                        <span b-noi4yfpq3k class="nav-account-dot" hidden></span>
+                        <svg b-noi4yfpq3k width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path b-noi4yfpq3k d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle b-noi4yfpq3k cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span b-noi4yfpq3k class="nav-account-label">Đăng Nhập</span>
+                    </a>
+
+                    <a b-noi4yfpq3k href="/contact" class="btn-nav-contact " title="Liên hệ VIBIO Technology">
+                        <svg b-noi4yfpq3k width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path b-noi4yfpq3k d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline b-noi4yfpq3k points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span b-noi4yfpq3k>Liên Hệ</span>
+                    </a>
+
+                    <button b-noi4yfpq3k class="nav-mobile-toggle" id="navToggle" aria-label="Mở menu điều hướng">
+                        <span b-noi4yfpq3k></span>
+                        <span b-noi4yfpq3k></span>
+                        <span b-noi4yfpq3k></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main b-noi4yfpq3k role="main" class="main-content">
+        
+
+<!-- ==========================================================================
+     1. PRODUCT DETAIL HERO — GALLERY + PURCHASE CARD
+     ========================================================================== -->
+<section class="pd-hero-section" id="productsHero">
+    <div class="container">
+        <!-- Breadcrumb -->
+        <nav class="pd-breadcrumb reveal-item" aria-label="Breadcrumb">
+            <a href="/" class="pd-crumb-link">
+                <img src="/images/figma/products/hero-home.svg" alt="" width="12" height="10" />
+                <span>Trang chủ</span>
+            </a>
+            <span class="pd-crumb-sep">/</span>
+            <a href="/products" class="pd-crumb-link">Sản Phẩm Game</a>
+            <span class="pd-crumb-sep">/</span>
+            <span class="pd-crumb-current">DSS Retail Studio 2026</span>
+        </nav>
+
+        <div class="pd-top-grid">
+            <!-- Left: Interactive In-Game Screenshot Gallery (No Trailer) -->
+            <div class="pd-gallery-col reveal-item">
+                <div class="pd-main-stage glass-panel">
+                    <img src="/images/games/dss-retail-studio/hero.jpg" alt="DSS Retail Studio 2026 — Ảnh trong game" id="pdMainImage" class="pd-main-img" />
+                    <div class="pd-stage-scrim" aria-hidden="true"></div>
+
+                    <div class="pd-stage-top-bar">
+                        <span class="pd-badge-code">PRODUCT #03 · PH&#xC2;N T&#xCD;CH &#xB7; T&#x1ED0;I &#x1AF;U &#xB7; DSS</span>
+                        <button type="button" class="pd-zoom-btn" id="pdZoomBtn" aria-label="Phóng to ảnh">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <polyline points="9 21 3 21 3 15"></polyline>
+                                <line x1="21" y1="3" x2="14" y2="10"></line>
+                                <line x1="3" y1="21" x2="10" y2="14"></line>
+                            </svg>
+                            <span>Phóng to</span>
+                        </button>
+                    </div>
+
+                        <button type="button" class="pd-nav-btn pd-prev-btn" id="pdPrevBtn" aria-label="Ảnh trước">‹</button>
+                        <button type="button" class="pd-nav-btn pd-next-btn" id="pdNextBtn" aria-label="Ảnh tiếp theo">›</button>
+
+                    <div class="pd-stage-bottom-bar">
+                        <span class="pd-shot-caption" id="pdShotCaption">Ảnh thực tế trong game · 1920×1080 Full HD</span>
+                        <span class="pd-shot-counter" id="pdShotCounter">01 / 07</span>
+                    </div>
+                </div>
+
+                    <div class="pd-thumbs-strip" id="pdThumbsStrip" role="list" aria-label="Thư viện ảnh chụp màn hình">
+                            <button type="button"
+                                    class="pd-thumb-item active"
+                                    data-index="0"
+                                    data-src="/images/games/dss-retail-studio/hero.jpg"
+                                    aria-label="Xem ảnh 1">
+                                <img src="/images/games/dss-retail-studio/hero.jpg" alt="DSS Retail Studio 2026 ảnh 1" loading="lazy" />
+                            </button>
+                            <button type="button"
+                                    class="pd-thumb-item "
+                                    data-index="1"
+                                    data-src="/images/games/dss-retail-studio/shot-1.jpg"
+                                    aria-label="Xem ảnh 2">
+                                <img src="/images/games/dss-retail-studio/shot-1.jpg" alt="DSS Retail Studio 2026 ảnh 2" loading="lazy" />
+                            </button>
+                            <button type="button"
+                                    class="pd-thumb-item "
+                                    data-index="2"
+                                    data-src="/images/games/dss-retail-studio/shot-2.jpg"
+                                    aria-label="Xem ảnh 3">
+                                <img src="/images/games/dss-retail-studio/shot-2.jpg" alt="DSS Retail Studio 2026 ảnh 3" loading="lazy" />
+                            </button>
+                            <button type="button"
+                                    class="pd-thumb-item "
+                                    data-index="3"
+                                    data-src="/images/games/dss-retail-studio/shot-3.jpg"
+                                    aria-label="Xem ảnh 4">
+                                <img src="/images/games/dss-retail-studio/shot-3.jpg" alt="DSS Retail Studio 2026 ảnh 4" loading="lazy" />
+                            </button>
+                            <button type="button"
+                                    class="pd-thumb-item "
+                                    data-index="4"
+                                    data-src="/images/games/dss-retail-studio/shot-4.jpg"
+                                    aria-label="Xem ảnh 5">
+                                <img src="/images/games/dss-retail-studio/shot-4.jpg" alt="DSS Retail Studio 2026 ảnh 5" loading="lazy" />
+                            </button>
+                            <button type="button"
+                                    class="pd-thumb-item "
+                                    data-index="5"
+                                    data-src="/images/games/dss-retail-studio/shot-5.jpg"
+                                    aria-label="Xem ảnh 6">
+                                <img src="/images/games/dss-retail-studio/shot-5.jpg" alt="DSS Retail Studio 2026 ảnh 6" loading="lazy" />
+                            </button>
+                            <button type="button"
+                                    class="pd-thumb-item "
+                                    data-index="6"
+                                    data-src="/images/games/dss-retail-studio/shot-6.jpg"
+                                    aria-label="Xem ảnh 7">
+                                <img src="/images/games/dss-retail-studio/shot-6.jpg" alt="DSS Retail Studio 2026 ảnh 7" loading="lazy" />
+                            </button>
+                    </div>
+            </div>
+
+            <!-- Right: Sticky Purchase & Info Panel -->
+            <aside class="pd-buy-col reveal-item" style="--delay: 0.12s;">
+                <div class="pd-buy-shell">
+                    <div class="pd-buy-card">
+                        <div class="pd-buy-head">
+                                <img src="/images/games/dss-retail-studio/poster.jpg" alt="DSS Retail Studio 2026 Poster" class="pd-poster-thumb" width="76" height="106" />
+                            <div class="pd-buy-titles">
+                                <span class="pd-store-verified">
+                                    <span class="pd-live-dot"></span>
+                                    <span>CHÍNH HÃNG MICROSOFT STORE</span>
+                                </span>
+                                <h1 class="pd-game-title">DSS Retail Studio 2026</h1>
+                                    <div class="pd-game-sub">H&#x1EC7; Th&#x1ED1;ng H&#x1ED7; Tr&#x1EE3; Quy&#x1EBF;t &#x110;&#x1ECB;nh B&#xE1;n L&#x1EBB;</div>
+                            </div>
+                        </div>
+
+                        <p class="pd-short-desc">H&#x1EC7; th&#x1ED1;ng h&#x1ED7; tr&#x1EE3; quy&#x1EBF;t &#x111;&#x1ECB;nh (DSS) chu&#x1EA9;n doanh nghi&#x1EC7;p cho chu&#x1ED7;i b&#xE1;n l&#x1EBB; &amp; FMCG &#x2014; t&#xED;ch h&#x1EE3;p Saaty AHP, gi&#x1EA3;i thu&#x1EAD;t t&#x1ED1;i &#x1B0;u Knapsack, c&#x1EA3;nh b&#xE1;o r&#x1EE7;i ro t&#x1ED3;n kho v&#xE0; ph&#xEA; duy&#x1EC7;t &#x111;&#x1A1;n h&#xE0;ng PO.</p>
+
+                        <!-- Genre Tags -->
+                        <div class="pd-tags-row">
+                                <span class="pd-tag">Saaty AHP</span>
+                                <span class="pd-tag">Knapsack Solver</span>
+                                <span class="pd-tag">.NET 10 Native</span>
+                        </div>
+
+                        <!-- Price Box -->
+                        <div class="pd-price-box">
+                            <div class="pd-price-left">
+                                <span class="pd-price-label">GIÁ BÁN CHÍNH THỨC</span>
+                                <strong class="pd-price-value">Mi&#x1EC5;n ph&#xED;</strong>
+                            </div>
+                            <span class="pd-price-badge">BẢN QUYỀN PC</span>
+                        </div>
+
+                        <!-- Primary Store Buy CTA -->
+                        <div class="pd-cta-stack">
+                            <a href="https://apps.microsoft.com/detail/9njm7t713pm4?hl=en-US&amp;gl=VN"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="pd-btn-msstore">
+                                <svg width="18" height="18" viewBox="0 0 21 21" fill="none" aria-hidden="true">
+                                    <rect x="1" y="1" width="9" height="9" fill="#F25022" />
+                                    <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
+                                    <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
+                                    <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
+                                </svg>
+                                <span>T&#x1EA3;i Mi&#x1EC5;n Ph&#xED; Tr&#xEA;n Microsoft Store</span>
+                                <img src="/images/figma/hero-arrow.svg" alt="" width="15" height="15" />
+                            </a>
+
+
+                            <a href="/products" class="pd-btn-back">
+                                <span>← Quay Lại Kho Sản Phẩm VIBIO</span>
+                            </a>
+                        </div>
+
+                        <!-- Quick Metadata Grid -->
+                        <div class="pd-meta-grid">
+                            <div class="pd-meta-item">
+                                <span class="pd-meta-k">NHÀ PHÁT HÀNH</span>
+                                <strong class="pd-meta-v">Vibio Technology</strong>
+                            </div>
+                            <div class="pd-meta-item">
+                                <span class="pd-meta-k">NỀN TẢNG</span>
+                                <strong class="pd-meta-v text-cyan">Windows 10/11 (x64)</strong>
+                            </div>
+                            <div class="pd-meta-item">
+                                <span class="pd-meta-k">DUNG LƯỢNG</span>
+                                <strong class="pd-meta-v">~48 MB</strong>
+                            </div>
+                            <div class="pd-meta-item">
+                                <span class="pd-meta-k">MÃ MS STORE</span>
+                                <strong class="pd-meta-v">9NJM7T713PM4</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     2. DETAILED STORY, KEY FEATURES & SYSTEM REQUIREMENTS
+     ========================================================================== -->
+<section class="pd-details-section">
+    <div class="container">
+        <div class="pd-details-grid">
+            <!-- Left: Overview & Official Features -->
+            <div class="pd-story-card glass-panel reveal-item">
+                <h2 class="pd-section-heading">Bối Cảnh &amp; Điểm Nổi Bật</h2>
+                <p class="pd-long-desc">DSS Retail Studio 2026 l&#xE0; h&#x1EC7; th&#x1ED1;ng h&#x1ED7; tr&#x1EE3; quy&#x1EBF;t &#x111;&#x1ECB;nh (Decision Support System) &#x111;&#x1B0;&#x1EE3;c thi&#x1EBF;t k&#x1EBF; &#x111;&#x1EC3; t&#x1ED1;i &#x1B0;u l&#x1EAD;p k&#x1EBF; ho&#x1EA1;ch thu mua, qu&#x1EA3;n tr&#x1ECB; r&#x1EE7;i ro t&#x1ED3;n kho v&#xE0; danh m&#x1EE5;c s&#x1EA3;n ph&#x1EA9;m &#x111;a ti&#xEA;u ch&#xED; cho chu&#x1ED7;i b&#xE1;n l&#x1EBB; v&#xE0; doanh nghi&#x1EC7;p FMCG. K&#x1EBF;t h&#x1EE3;p m&#xF4; h&#xEC;nh To&#xE1;n h&#x1ECD;c V&#x1EAD;n tr&#xF9; h&#x1ECD;c (Saaty AHP &amp; Knapsack) v&#x1EDB;i tr&#x1EF1;c quan h&#xF3;a d&#x1EEF; li&#x1EC7;u th&#x1EDD;i gian th&#x1EF1;c tr&#xEA;n n&#x1EC1;n .NET 10 Native.</p>
+
+                <div class="pd-features-list">
+                        <div class="pd-feature-row">
+                            <span class="pd-feature-num">01</span>
+                            <p class="pd-feature-text">&#x110;&#x1ED9;ng c&#x1A1; to&#xE1;n h&#x1ECD;c Saaty AHP t&#x1EF1; &#x111;&#x1ED9;ng t&#xED;nh ma tr&#x1EAD;n so s&#xE1;nh c&#x1EB7;p, tr&#x1ECD;ng s&#x1ED1; &#x1B0;u ti&#xEA;n v&#xE0; ki&#x1EC3;m &#x111;&#x1ECB;nh &#x111;&#x1ED9; nh&#x1EA5;t qu&#xE1;n (CI / CR &#x2264; 0.10).</p>
+                        </div>
+                        <div class="pd-feature-row">
+                            <span class="pd-feature-num">02</span>
+                            <p class="pd-feature-text">B&#x1ED9; gi&#x1EA3;i t&#x1ED1;i &#x1B0;u Knapsack (0/1 &amp; Bounded) quy ho&#x1EA1;ch &#x111;&#x1ED9;ng gi&#xFA;p ch&#x1ECD;n danh m&#x1EE5;c nh&#x1EAD;p h&#xE0;ng t&#x1ED1;i &#x1B0;u theo ng&#xE2;n s&#xE1;ch, s&#x1EE9;c ch&#x1EE9;a kho v&#xE0; MOQ.</p>
+                        </div>
+                        <div class="pd-feature-row">
+                            <span class="pd-feature-num">03</span>
+                            <p class="pd-feature-text">5 kh&#xF4;ng gian l&#xE0;m vi&#x1EC7;c Executive Decision Hub: Dashboard KPI, Risk Copilot c&#x1EA3;nh b&#xE1;o s&#x1EDB;m, so s&#xE1;nh k&#x1ECB;ch b&#x1EA3;n A4, quy tr&#xEC;nh k&#xFD; duy&#x1EC7;t PO &#x111;i&#x1EC7;n t&#x1EED; v&#xE0; nh&#x1EAD;t k&#xFD; ki&#x1EC3;m to&#xE1;n.</p>
+                        </div>
+                        <div class="pd-feature-row">
+                            <span class="pd-feature-num">04</span>
+                            <p class="pd-feature-text">Ph&#xE2;n quy&#x1EC1;n RBAC ch&#x1EB7;t ch&#x1EBD; (Admin, Decision Maker, Procurement, Warehouse) c&#xF9;ng k&#x1EBF;t n&#x1ED1;i SQL Server / LocalDB t&#x1EF1; &#x111;&#x1ED9;ng ph&#x1EE5;c h&#x1ED3;i.</p>
+                        </div>
+                </div>
+            </div>
+
+            <!-- Right: Official Windows PC Requirements -->
+            <div class="pd-specs-card glass-panel reveal-item" style="--delay: 0.1s;">
+                <h2 class="pd-section-heading">Yêu Cầu Hệ Thống</h2>
+
+                <div class="pd-specs-list">
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">HỆ ĐIỀU HÀNH</span>
+                        <span class="pd-spec-v">Windows 10 / 11 (64-bit)</span>
+                    </div>
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">KIẾN TRÚC</span>
+                        <span class="pd-spec-v">x64 Desktop</span>
+                    </div>
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">RAM TỐI THIỂU</span>
+                        <span class="pd-spec-v">2 GB RAM</span>
+                    </div>
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">RAM KHUYẾN NGHỊ</span>
+                        <span class="pd-spec-v text-cyan">4 GB RAM</span>
+                    </div>
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">ĐỒ HỌA</span>
+                        <span class="pd-spec-v">DirectX 11 trở lên</span>
+                    </div>
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">THIẾT BỊ HỖ TRỢ</span>
+                        <span class="pd-spec-v">B&#xE0;n ph&#xED;m &amp; Chu&#x1ED9;t</span>
+                    </div>
+                    <div class="pd-spec-row">
+                        <span class="pd-spec-k">DUNG LƯỢNG TẢI</span>
+                        <span class="pd-spec-v text-emerald">~48 MB</span>
+                    </div>
+                </div>
+
+                <div class="pd-store-note">
+                    <span>Thanh toán &amp; cài đặt an toàn trực tiếp qua ứng dụng <strong>Microsoft Store</strong> trên Windows.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     3. OTHER VIBIO GAMES STRIP
+     ========================================================================== -->
+    <section class="pd-more-section">
+        <div class="container">
+            <div class="pd-more-head reveal-item">
+                <div>
+                    <h2 class="pd-section-heading">Khám Phá Thêm Từ VIBIO</h2>
+                </div>
+                <a href="/products" class="hgf-all-btn">
+                    <span>Xem Toàn Bộ Kho Game</span>
+                    <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                </a>
+            </div>
+
+            <div class="pd-more-grid">
+                    <article class="home-game-card glass-panel spotlight-card reveal-item">
+                        <a href="/products/night-survival" class="hgc-card-stretch" aria-label="Xem chi tiết Night Survival"></a>
+                        <div class="hgc-media">
+                                <img src="/images/games/night-survival/hero.jpg" alt="Night Survival" class="hgc-cover-img" />
+                            <div class="hgc-media-scrim" aria-hidden="true"></div>
+                            <div class="hgc-media-badges">
+                                <span class="hgc-code-pill">GAME #01</span>
+                                <span class="hgc-status-pill">
+                                    <span class="hgc-status-dot"></span>
+                                    <span>&#x110;ANG B&#xC1;N TR&#xCA;N MS STORE</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="hgc-body">
+                            <div class="hgc-meta-top">
+                                <span class="hgc-genre">SINH T&#x1ED2;N &#xB7; KINH D&#x1ECA; &#xB7; H&#xC0;NH &#x110;&#x1ED8;NG</span>
+                                    <span class="hgc-price-pill is-priced">31.900 &#x20AB;</span>
+                            </div>
+                            <h3 class="hgc-title">Night Survival</h3>
+                            <p class="hgc-desc">S&#x1ED1;ng s&#xF3;t sau v&#x1EE5; tai n&#x1EA1;n m&#xE1;y bay tr&#xEA;n h&#xF2;n &#x111;&#x1EA3;o b&#x1ECB; nguy&#x1EC1;n r&#x1EE7;a. Thu th&#x1EAD;p t&#xE0;i nguy&#xEA;n, ch&#x1EBF; t&#x1EA1;o v&#x169; kh&#xED;, x&#xE2;y n&#x1A1;i tr&#xFA; &#x1EA9;n v&#xE0; v&#x1B0;&#x1EE3;t qua nh&#x1EEF;ng &#x111;&#xEA;m t&#x1ED1;i &#x111;&#x1EA7;y x&#xE1;c s&#x1ED1;ng &#x111;&#x1EC3; tho&#xE1;t th&#xE2;n.</p>
+                            <div class="hgc-footer">
+                                <span class="hgc-platform">Windows 10/11 (PC)</span>
+                                    <a href="https://apps.microsoft.com/detail/9p8jwlp7g65x?hl=vi-VN&amp;gl=VN" target="_blank" rel="noopener noreferrer" class="hgc-action-btn is-primary">
+                                        <span>Mua Tr&#xEA;n MS Store</span>
+                                        <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                                    </a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="home-game-card glass-panel spotlight-card reveal-item">
+                        <a href="/products/white-queen-attendance" class="hgc-card-stretch" aria-label="Xem chi tiết White Queen - Attendance For AI"></a>
+                        <div class="hgc-media">
+                                <img src="/images/games/white-queen/shot-1.jpg" alt="White Queen - Attendance For AI" class="hgc-cover-img" />
+                            <div class="hgc-media-scrim" aria-hidden="true"></div>
+                            <div class="hgc-media-badges">
+                                <span class="hgc-code-pill">PRODUCT #02</span>
+                                <span class="hgc-status-pill">
+                                    <span class="hgc-status-dot"></span>
+                                    <span>&#x110;ANG B&#xC1;N TR&#xCA;N MS STORE</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="hgc-body">
+                            <div class="hgc-meta-top">
+                                <span class="hgc-genre">GI&#xC1;O D&#x1EE4;C &#xB7; AI &#xB7; SINH TR&#x1EAE;C H&#x1ECC;C</span>
+                                    <span class="hgc-price-pill is-priced">21.900 &#x20AB;</span>
+                            </div>
+                            <h3 class="hgc-title">White Queen - Attendance For AI</h3>
+                            <p class="hgc-desc">Ph&#x1EA7;n m&#x1EC1;m &#x111;i&#x1EC3;m danh sinh vi&#xEA;n t&#x1EF1; &#x111;&#x1ED9;ng b&#x1EB1;ng tr&#xED; tu&#x1EC7; nh&#xE2;n t&#x1EA1;o d&#xE0;nh cho Gi&#x1EA3;ng vi&#xEA;n v&#xE0; Sinh vi&#xEA;n &#x2014; nh&#x1EAD;n di&#x1EC7;n khu&#xF4;n m&#x1EB7;t th&#x1EDD;i gian th&#x1EF1;c, ki&#x1EC3;m tra ng&#x1B0;&#x1EDD;i th&#x1EAD;t v&#xE0; th&#xF4;ng b&#xE1;o gi&#x1ECD;ng n&#xF3;i ti&#x1EBF;ng Vi&#x1EC7;t.</p>
+                            <div class="hgc-footer">
+                                <span class="hgc-platform">Windows 10/11 (PC)</span>
+                                    <a href="https://apps.microsoft.com/detail/9ntsk7kdq71x?hl=en-US&amp;gl=VN" target="_blank" rel="noopener noreferrer" class="hgc-action-btn is-primary">
+                                        <span>Mua Tr&#xEA;n MS Store</span>
+                                        <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                                    </a>
+                            </div>
+                        </div>
+                    </article>
+            </div>
+        </div>
+    </section>
+
+<!-- Fullscreen Screenshot Lightbox -->
+<div class="pd-lightbox" id="pdLightbox" aria-hidden="true">
+    <button type="button" class="pd-lb-close" id="pdLbClose" aria-label="Đóng ảnh">&times;</button>
+    <button type="button" class="pd-lb-nav pd-lb-prev" id="pdLbPrev" aria-label="Ảnh trước">‹</button>
+    <img src="" alt="DSS Retail Studio 2026" id="pdLbImg" class="pd-lb-img" />
+    <button type="button" class="pd-lb-nav pd-lb-next" id="pdLbNext" aria-label="Ảnh tiếp theo">›</button>
+</div>
+
+
+
+    </main>
+
+    <!-- VIBIO Game Studio Footer -->
+    <footer b-noi4yfpq3k class="site-footer" id="subscribe">
+        <div b-noi4yfpq3k class="footer-top-divider" aria-hidden="true"></div>
+        <div b-noi4yfpq3k class="footer-top-glow" aria-hidden="true"></div>
+
+        <div b-noi4yfpq3k class="container">
+            <div b-noi4yfpq3k class="footer-top">
+                <!-- Left Brand Column -->
+                <div b-noi4yfpq3k class="footer-brand-col">
+                    <a b-noi4yfpq3k href="/" class="brand-logo footer-logo">
+                        <div b-noi4yfpq3k class="footer-logo-badge">
+                            <img src="/images/figma/footer-logo.svg" alt="VIBIO" width="18" height="18" />
+                        </div>
+                        <div b-noi4yfpq3k class="logo-text-group">
+                            <span b-noi4yfpq3k class="logo-brand">VIBIO</span>
+                            <span b-noi4yfpq3k class="logo-sub footer-logo-sub">TECHNOLOGY</span>
+                        </div>
+                    </a>
+
+                    <p b-noi4yfpq3k class="footer-tagline">
+                        VIBIO Technology — Studio phát triển game sinh tồn 3D và ứng dụng AI/Windows chính hãng phát hành trên Microsoft Store.
+                    </p>
+
+                    <div b-noi4yfpq3k class="footer-socials">
+                        <a b-noi4yfpq3k href="/community" class="social-icon-btn" aria-label="Fanpage">
+                            <img src="/images/figma/footer-social-1.svg" alt="" width="16" height="16" />
+                        </a>
+                        <a b-noi4yfpq3k href="/products" class="social-icon-btn" aria-label="Microsoft Store">
+                            <img src="/images/figma/footer-social-2.svg" alt="" width="16" height="16" />
+                        </a>
+                        <a b-noi4yfpq3k href="/community" class="social-icon-btn" aria-label="Discord">
+                            <img src="/images/figma/footer-social-3.svg" alt="" width="16" height="16" />
+                        </a>
+                        <a b-noi4yfpq3k href="/community" class="social-icon-btn" aria-label="YouTube">
+                            <img src="/images/figma/footer-social-4.svg" alt="" width="16" height="16" />
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4 Navigation Columns pointing to real pages -->
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">SẢN PHẨM</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/products/night-survival">Night Survival</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/products/white-queen-attendance">White Queen - Attendance AI</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/products/dss-retail-studio">DSS Retail Studio 2026</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/products">Tất cả sản phẩm</a></li>
+                    </ul>
+                </div>
+
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">KHÁM PHÁ</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/highlights">Điểm nổi bật</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/#systems">Kho vũ khí &amp; Lớp nhân vật</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/#specs">Cấu hình máy PC</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/products#pricing">Phiên bản &amp; Gói</a></li>
+                    </ul>
+                </div>
+
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">VIBIO STUDIO</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/about">Giới thiệu studio</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/devlogs">Nhật ký phát triển</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/community">Cộng đồng VIBIO</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/contact">Liên hệ hợp tác</a></li>
+                    </ul>
+                </div>
+
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">HỖ TRỢ</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/contact">Gửi yêu cầu hỗ trợ</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/community#faq">Câu hỏi thường gặp</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/devlogs"><span b-noi4yfpq3k class="inline-status-dot"></span>Lịch sử bản cập nhật</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/community">Báo lỗi &amp; Góp ý</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div b-noi4yfpq3k class="footer-divider-line"></div>
+
+            <div b-noi4yfpq3k class="footer-bottom">
+                <div b-noi4yfpq3k class="copyright-text">
+                    &copy; 2025 VIBIO Technology Game Studio. Bảo lưu mọi quyền.
+                </div>
+                <div b-noi4yfpq3k class="footer-sub-links">
+                    <a b-noi4yfpq3k href="javascript:void(0)">Điều khoản người chơi</a>
+                    <a b-noi4yfpq3k href="javascript:void(0)">Chính sách bảo mật</a>
+                    <a b-noi4yfpq3k href="javascript:void(0)">Cookie</a>
+                    <span b-noi4yfpq3k class="footer-lang-pill">
+                        <img src="/images/figma/footer-globe.svg" alt="" width="12" height="12" />
+                        <span b-noi4yfpq3k>VI · Tiếng Việt</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Game Download & Details Modal (No Trailer) -->
+    <div b-noi4yfpq3k class="modal-overlay" id="gameDownloadModal" aria-hidden="true">
+        <div b-noi4yfpq3k class="modal-content glass-panel">
+            <button b-noi4yfpq3k class="modal-close" id="btnModalClose" aria-label="Đóng">&times;</button>
+            <div b-noi4yfpq3k class="modal-header">
+                <div b-noi4yfpq3k class="modal-title-group">
+                    <span b-noi4yfpq3k class="modal-badge" id="gameModalBadge">VIBIO ORIGINAL GAME · WINDOWS PC</span>
+                    <h3 b-noi4yfpq3k id="gameModalTitle">DEAD ISLAND SURVIVAL — TẢI BẢN TRẢI NGHIỆM</h3>
+                </div>
+            </div>
+            <div b-noi4yfpq3k class="modal-video-box">
+                <div b-noi4yfpq3k class="modal-video-bg" style="background-image: url('/images/background.jpg');">
+                    <div b-noi4yfpq3k class="engine-preview-overlay">
+                        <div b-noi4yfpq3k class="engine-hud-top">
+                            <span b-noi4yfpq3k>THỂ LOẠI: SINH TỒN · KINH DỊ</span>
+                            <span b-noi4yfpq3k>NỀN TẢNG: WINDOWS 10/11 PC</span>
+                            <span b-noi4yfpq3k>GIÁ BÁN: 31.900 ₫</span>
+                        </div>
+                        <div b-noi4yfpq3k class="engine-center-callout">
+                            <div b-noi4yfpq3k class="callout-tag">PHÁT HÀNH CHÍNH THỨC TRÊN MICROSOFT STORE</div>
+                            <h4 b-noi4yfpq3k id="gameModalHeading">NIGHT SURVIVAL — DEAD ISLAND SURVIVAL</h4>
+                            <p b-noi4yfpq3k id="gameModalDesc">Sống sót sau vụ tai nạn máy bay trên hòn đảo bị nguyền rủa. Thu thập tài nguyên, chế tạo vũ khí, xây nơi trú ẩn và vượt qua những đêm tối đầy xác sống.</p>
+                            <div b-noi4yfpq3k class="modal-cta-row">
+                                <a b-noi4yfpq3k href="https://apps.microsoft.com/detail/9p8jwlp7g65x?hl=vi-VN&gl=VN"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn-primary-glow">
+                                    <span b-noi4yfpq3k>Mua Ngay Trên Microsoft Store</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div b-noi4yfpq3k class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="/js/vibio-auth.js?v=Z1hfgWn5t6twkTgsiHZF4_VsJ8qlrJ23ml0xlJxRvNo"></script>
+    <script src="/js/site.js?v=CTeJSfg1IncRYtydwkvCrAXPTDotcRervHGmkbK2tEk"></script>
+    
+    <script src="/js/product-detail.js?v=EsyEaqTre0YcjVmeRjdiK1RD-HGXFTV-jve3FEHST20"></script>
+
+
+    <!-- Firebase SDK (Modular) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCe7tgZN54Kq9rtA1Mj3cCZa2xA1jk5yXs",
+            authDomain: "vibiotechnology-dis.firebaseapp.com",
+            projectId: "vibiotechnology-dis",
+            storageBucket: "vibiotechnology-dis.firebasestorage.app",
+            messagingSenderId: "1014078285924",
+            appId: "1:1014078285924:web:63592222a7145473e05771",
+            measurementId: "G-CT24CRJKEF"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        console.log("%c[VIBIO GAME STUDIO]%c Telemetry Initialized", "color: #38bdf8; font-weight: bold;", "color: #10b981;");
+    </script>
+</body>
+</html>

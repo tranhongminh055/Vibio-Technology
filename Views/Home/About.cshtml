@@ -1,0 +1,140 @@
+@model List<VibioTechnology.Models.GameProductItem>
+@{
+    ViewData["Title"] = "Giới Thiệu";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true" />
+}
+
+<section class="vp-hero" id="pageHero">
+    <div class="container">
+        <div class="vp-hero-center reveal-item">
+            <nav class="vp-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">
+                    <img src="~/images/figma/products/hero-home.svg" alt="" width="12" height="10" />
+                    <span>Trang chủ</span>
+                </a>
+                <span class="vp-crumb-sep">/</span>
+                <span class="vp-crumb-cur">Giới Thiệu</span>
+            </nav>
+
+            <h1 class="vp-title">
+                Kiến Tạo Sản Phẩm <span class="vp-grad">Game &amp; Ứng Dụng Thực Chiến</span>
+            </h1>
+
+            <p class="vp-lead">
+                VIBIO Technology là studio công nghệ độc lập chuyên nghiên cứu và phát hành trực tiếp các tựa game 3D sinh tồn và giải pháp ứng dụng thông minh trên Microsoft Store — đặt chất lượng trải nghiệm và hiệu năng thực tế lên hàng đầu.
+            </p>
+
+            <div class="vp-stats-grid">
+                <div class="vp-stat-box">
+                    <span class="vp-stat-val vp-grad">03+</span>
+                    <span class="vp-stat-lbl">SẢN PHẨM CHÍNH HÃNG MS STORE</span>
+                </div>
+                <div class="vp-stat-box">
+                    <span class="vp-stat-val">168K+</span>
+                    <span class="vp-stat-lbl">NGƯỜI DÙNG &amp; GAME THỦ</span>
+                </div>
+                <div class="vp-stat-box">
+                    <span class="vp-stat-val">4.9 ★</span>
+                    <span class="vp-stat-lbl">ĐÁNH GIÁ TRUNG BÌNH</span>
+                </div>
+                <div class="vp-stat-box">
+                    <span class="vp-stat-val vp-grad">100%</span>
+                    <span class="vp-stat-lbl">TỐI ƯU NATIVE WINDOWS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="vp-section">
+    <div class="container">
+        <div class="vp-section-head reveal-item">
+            <div>
+                <h2 class="vp-section-title">Triết Lý Phát Triển Tại VIBIO</h2>
+            </div>
+            <p class="vp-section-sub">Từ dòng code đầu tiên cho tới khi sản phẩm lên kệ Microsoft Store, mọi chi tiết đều được kiểm thử kỹ lưỡng.</p>
+        </div>
+
+        <div class="vp-grid-3">
+            <div class="vp-card spotlight-card reveal-item">
+                <div class="vp-card-icon">01</div>
+                <h3 class="vp-card-title">Trải Nghiệm Làm Trọng Tâm</h3>
+                <p class="vp-card-desc">Dù là bầu không khí sinh tồn nghẹt thở trong Night Survival hay thao tác điểm danh AI chỉ mất 1 giây, người dùng luôn là điểm khởi đầu của thiết kế.</p>
+                <div class="vp-chip-row">
+                    <span class="vp-chip">UX/UI HIỆN ĐẠI</span>
+                    <span class="vp-chip">TRỰC QUAN</span>
+                </div>
+            </div>
+
+            <div class="vp-card spotlight-card reveal-item" style="--delay: 0.08s;">
+                <div class="vp-card-icon is-indigo">02</div>
+                <h3 class="vp-card-title">Hiệu Năng Thuần Windows</h3>
+                <p class="vp-card-desc">Tận dụng sức mạnh đồ họa 3D, .NET 10 Native và đóng gói MSIX chuẩn Microsoft Store để cài đặt gọn nhẹ, an toàn và chạy mượt trên máy tầm trung.</p>
+                <div class="vp-chip-row">
+                    <span class="vp-chip">WINDOWS x64</span>
+                    <span class="vp-chip">MSIX VERIFIED</span>
+                </div>
+            </div>
+
+            <div class="vp-card spotlight-card reveal-item" style="--delay: 0.16s;">
+                <div class="vp-card-icon is-emerald">03</div>
+                <h3 class="vp-card-title">Cập Nhật Liên Tục</h3>
+                <p class="vp-card-desc">Lắng nghe trực tiếp phản hồi từ cộng đồng để nâng cấp tính năng, cân bằng gameplay và phát hành các bản vá ổn định lâu dài.</p>
+                <div class="vp-chip-row">
+                    <span class="vp-chip">LONG-TERM SUPPORT</span>
+                    <span class="vp-chip">COMMUNITY DRIVEN</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="vp-section">
+    <div class="container">
+        <div class="vp-section-head reveal-item">
+            <div>
+                <h2 class="vp-section-title">Các Sản Phẩm Chính Thức Trên MS Store</h2>
+            </div>
+            <a href="/products" class="hgf-all-btn">
+                <span>Xem Kho Sản Phẩm</span>
+                <img src="~/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+            </a>
+        </div>
+
+        <div class="home-games-grid">
+            @foreach (var gp in Model)
+            {
+                <article class="home-game-card glass-panel spotlight-card reveal-item is-flagship">
+                    <a href="@gp.DetailUrl" class="hgc-card-stretch" aria-label="Xem chi tiết @gp.Title"></a>
+                    <div class="hgc-media">
+                        <img src="@gp.ImageUrl" alt="@gp.Title" class="hgc-cover-img" />
+                        <div class="hgc-media-scrim" aria-hidden="true"></div>
+                        <div class="hgc-media-badges">
+                            <span class="hgc-code-pill">@gp.Code</span>
+                            <span class="hgc-status-pill is-live">
+                                <span class="hgc-status-dot"></span>
+                                <span>@gp.Price</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="hgc-body">
+                        <div class="hgc-genre">@gp.Genre</div>
+                        <h3 class="hgc-title">@gp.Title</h3>
+                        <p class="hgc-desc">@gp.Description</p>
+                        <div class="hgc-footer">
+                            <span class="hgc-platform">@gp.Platform</span>
+                            <a href="@gp.ProductUrl" target="_blank" rel="noopener noreferrer" class="hgc-action-btn is-primary">
+                                <span>@gp.CtaLabel</span>
+                                <img src="~/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+

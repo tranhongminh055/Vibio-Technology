@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="VIBIO TECHNOLOGY - Studio phát triển game & phần mềm thế hệ mới trên Microsoft Store: Night Survival, White Queen AI, DSS Retail Studio 2026." />
+    <meta name="theme-color" content="#06080f" />
+    <title>Gi&#x1EDB;i Thi&#x1EC7;u - VIBIO TECHNOLOGY</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Be Vietnam Pro, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/site.css?v=AuTS5zG_TtgT_01yJyWBS2CkktQnDb6uo07NFx9soyc" />
+    
+    <link rel="stylesheet" href="/css/pages.css?v=KWY5KmyALmJa12utMxWIThqagEjyVlTv_TqwBgq939o" />
+
+</head>
+<body class="vibio-body is-loading" data-page="about">
+    <!-- Intro Preloader -->
+    <div b-noi4yfpq3k class="vibio-preloader" id="vibioPreloader" aria-hidden="true">
+        <div b-noi4yfpq3k class="preloader-inner">
+            <img src="/images/figma/nav-logo.svg" alt="" class="preloader-logo" width="68" height="72" />
+            <div b-noi4yfpq3k class="preloader-brand">VIBIO</div>
+            <div b-noi4yfpq3k class="preloader-sub">GAME STUDIO</div>
+            <div b-noi4yfpq3k class="preloader-bar"><span b-noi4yfpq3k id="preloaderBar"></span></div>
+            <div b-noi4yfpq3k class="preloader-status" id="preloaderStatus">LOADING VIBIO GAMES...</div>
+        </div>
+    </div>
+
+    <div b-noi4yfpq3k class="scroll-progress" id="scrollProgress"></div>
+    <div b-noi4yfpq3k class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- Ambient High-Tech Background -->
+    <div b-noi4yfpq3k class="ambient-bg-wrapper" aria-hidden="true">
+        <div b-noi4yfpq3k class="aurora-glow aurora-blue"></div>
+        <div b-noi4yfpq3k class="aurora-glow aurora-indigo"></div>
+        <div b-noi4yfpq3k class="aurora-glow aurora-cyan"></div>
+        <div b-noi4yfpq3k class="figma-bg-mesh">
+            <img src="/images/figma/bg-lines.svg" alt="" class="bg-mesh-lines" />
+            <img src="/images/figma/bg-nodes.svg" alt="" class="bg-mesh-nodes" />
+        </div>
+        <div b-noi4yfpq3k class="tech-grid-overlay"></div>
+        <canvas b-noi4yfpq3k id="neuralCanvas" class="neural-particles-canvas"></canvas>
+    </div>
+
+    <!-- Floating Pill Glass Navigation Bar -->
+    <header b-noi4yfpq3k class="site-header" id="siteHeader">
+        <div b-noi4yfpq3k class="header-shell">
+            <nav b-noi4yfpq3k class="nav-pill-container" aria-label="Điều hướng chính">
+                <!-- Brand Logo -->
+                <a b-noi4yfpq3k href="/" class="brand-logo">
+                    <div b-noi4yfpq3k class="logo-cube-mark">
+                        <img src="/images/figma/nav-logo.svg" alt="VIBIO Logo" width="36" height="38" />
+                    </div>
+                    <div b-noi4yfpq3k class="logo-text-group">
+                        <span b-noi4yfpq3k class="logo-brand">VIBIO</span>
+                        <span b-noi4yfpq3k class="logo-sub">TECHNOLOGY</span>
+                    </div>
+                </a>
+
+                <!-- Navigation Menu (1 Tab = 1 Dedicated Page) -->
+                <div b-noi4yfpq3k class="nav-menu" id="navMenu">
+                    <a b-noi4yfpq3k href="/" class="nav-item ">Trang Chủ</a>
+                    <a b-noi4yfpq3k href="/about" class="nav-item active">Giới Thiệu</a>
+                    <a b-noi4yfpq3k href="/highlights" class="nav-item ">Điểm Nổi Bật</a>
+                    <a b-noi4yfpq3k href="/products" class="nav-item ">Sản Phẩm</a>
+                    <a b-noi4yfpq3k href="/devlogs" class="nav-item ">Nhật Ký Dev</a>
+                    <a b-noi4yfpq3k href="/community" class="nav-item ">Cộng Đồng</a>
+                </div>
+
+                <!-- Right Status & Contact -->
+                <div b-noi4yfpq3k class="nav-actions">
+                    <div b-noi4yfpq3k class="cloud-status-badge" title="Hệ thống sản phẩm VIBIO trên Microsoft Store đang hoạt động ổn định">
+                        <span b-noi4yfpq3k class="status-dot"></span>
+                        <span b-noi4yfpq3k class="status-text">MS STORE: <strong b-noi4yfpq3k>ONLINE</strong></span>
+                    </div>
+
+                    <a b-noi4yfpq3k href="/account" id="navAccountBtn" class="btn-nav-account " title="Đăng nhập / Đăng ký tài khoản VIBIO">
+                        <span b-noi4yfpq3k class="nav-account-dot" hidden></span>
+                        <svg b-noi4yfpq3k width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path b-noi4yfpq3k d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle b-noi4yfpq3k cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span b-noi4yfpq3k class="nav-account-label">Đăng Nhập</span>
+                    </a>
+
+                    <a b-noi4yfpq3k href="/contact" class="btn-nav-contact " title="Liên hệ VIBIO Technology">
+                        <svg b-noi4yfpq3k width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path b-noi4yfpq3k d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline b-noi4yfpq3k points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span b-noi4yfpq3k>Liên Hệ</span>
+                    </a>
+
+                    <button b-noi4yfpq3k class="nav-mobile-toggle" id="navToggle" aria-label="Mở menu điều hướng">
+                        <span b-noi4yfpq3k></span>
+                        <span b-noi4yfpq3k></span>
+                        <span b-noi4yfpq3k></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main b-noi4yfpq3k role="main" class="main-content">
+        
+
+<section class="vp-hero" id="pageHero">
+    <div class="container">
+        <div class="vp-hero-center reveal-item">
+            <nav class="vp-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">
+                    <img src="/images/figma/products/hero-home.svg" alt="" width="12" height="10" />
+                    <span>Trang chủ</span>
+                </a>
+                <span class="vp-crumb-sep">/</span>
+                <span class="vp-crumb-cur">Giới Thiệu</span>
+            </nav>
+
+            <h1 class="vp-title">
+                Kiến Tạo Sản Phẩm <span class="vp-grad">Game &amp; Ứng Dụng Thực Chiến</span>
+            </h1>
+
+            <p class="vp-lead">
+                VIBIO Technology là studio công nghệ độc lập chuyên nghiên cứu và phát hành trực tiếp các tựa game 3D sinh tồn và giải pháp ứng dụng thông minh trên Microsoft Store — đặt chất lượng trải nghiệm và hiệu năng thực tế lên hàng đầu.
+            </p>
+
+            <div class="vp-stats-grid">
+                <div class="vp-stat-box">
+                    <span class="vp-stat-val vp-grad">03+</span>
+                    <span class="vp-stat-lbl">SẢN PHẨM CHÍNH HÃNG MS STORE</span>
+                </div>
+                <div class="vp-stat-box">
+                    <span class="vp-stat-val">168K+</span>
+                    <span class="vp-stat-lbl">NGƯỜI DÙNG &amp; GAME THỦ</span>
+                </div>
+                <div class="vp-stat-box">
+                    <span class="vp-stat-val">4.9 ★</span>
+                    <span class="vp-stat-lbl">ĐÁNH GIÁ TRUNG BÌNH</span>
+                </div>
+                <div class="vp-stat-box">
+                    <span class="vp-stat-val vp-grad">100%</span>
+                    <span class="vp-stat-lbl">TỐI ƯU NATIVE WINDOWS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="vp-section">
+    <div class="container">
+        <div class="vp-section-head reveal-item">
+            <div>
+                <h2 class="vp-section-title">Triết Lý Phát Triển Tại VIBIO</h2>
+            </div>
+            <p class="vp-section-sub">Từ dòng code đầu tiên cho tới khi sản phẩm lên kệ Microsoft Store, mọi chi tiết đều được kiểm thử kỹ lưỡng.</p>
+        </div>
+
+        <div class="vp-grid-3">
+            <div class="vp-card spotlight-card reveal-item">
+                <div class="vp-card-icon">01</div>
+                <h3 class="vp-card-title">Trải Nghiệm Làm Trọng Tâm</h3>
+                <p class="vp-card-desc">Dù là bầu không khí sinh tồn nghẹt thở trong Night Survival hay thao tác điểm danh AI chỉ mất 1 giây, người dùng luôn là điểm khởi đầu của thiết kế.</p>
+                <div class="vp-chip-row">
+                    <span class="vp-chip">UX/UI HIỆN ĐẠI</span>
+                    <span class="vp-chip">TRỰC QUAN</span>
+                </div>
+            </div>
+
+            <div class="vp-card spotlight-card reveal-item" style="--delay: 0.08s;">
+                <div class="vp-card-icon is-indigo">02</div>
+                <h3 class="vp-card-title">Hiệu Năng Thuần Windows</h3>
+                <p class="vp-card-desc">Tận dụng sức mạnh đồ họa 3D, .NET 10 Native và đóng gói MSIX chuẩn Microsoft Store để cài đặt gọn nhẹ, an toàn và chạy mượt trên máy tầm trung.</p>
+                <div class="vp-chip-row">
+                    <span class="vp-chip">WINDOWS x64</span>
+                    <span class="vp-chip">MSIX VERIFIED</span>
+                </div>
+            </div>
+
+            <div class="vp-card spotlight-card reveal-item" style="--delay: 0.16s;">
+                <div class="vp-card-icon is-emerald">03</div>
+                <h3 class="vp-card-title">Cập Nhật Liên Tục</h3>
+                <p class="vp-card-desc">Lắng nghe trực tiếp phản hồi từ cộng đồng để nâng cấp tính năng, cân bằng gameplay và phát hành các bản vá ổn định lâu dài.</p>
+                <div class="vp-chip-row">
+                    <span class="vp-chip">LONG-TERM SUPPORT</span>
+                    <span class="vp-chip">COMMUNITY DRIVEN</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="vp-section">
+    <div class="container">
+        <div class="vp-section-head reveal-item">
+            <div>
+                <h2 class="vp-section-title">Các Sản Phẩm Chính Thức Trên MS Store</h2>
+            </div>
+            <a href="/products" class="hgf-all-btn">
+                <span>Xem Kho Sản Phẩm</span>
+                <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+            </a>
+        </div>
+
+        <div class="home-games-grid">
+                <article class="home-game-card glass-panel spotlight-card reveal-item is-flagship">
+                    <a href="/products/night-survival" class="hgc-card-stretch" aria-label="Xem chi tiết Night Survival"></a>
+                    <div class="hgc-media">
+                        <img src="/images/games/night-survival/hero.jpg" alt="Night Survival" class="hgc-cover-img" />
+                        <div class="hgc-media-scrim" aria-hidden="true"></div>
+                        <div class="hgc-media-badges">
+                            <span class="hgc-code-pill">GAME #01</span>
+                            <span class="hgc-status-pill is-live">
+                                <span class="hgc-status-dot"></span>
+                                <span>31.900 &#x20AB;</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="hgc-body">
+                        <div class="hgc-genre">SINH T&#x1ED2;N &#xB7; KINH D&#x1ECA; &#xB7; H&#xC0;NH &#x110;&#x1ED8;NG</div>
+                        <h3 class="hgc-title">Night Survival</h3>
+                        <p class="hgc-desc">S&#x1ED1;ng s&#xF3;t sau v&#x1EE5; tai n&#x1EA1;n m&#xE1;y bay tr&#xEA;n h&#xF2;n &#x111;&#x1EA3;o b&#x1ECB; nguy&#x1EC1;n r&#x1EE7;a. Thu th&#x1EAD;p t&#xE0;i nguy&#xEA;n, ch&#x1EBF; t&#x1EA1;o v&#x169; kh&#xED;, x&#xE2;y n&#x1A1;i tr&#xFA; &#x1EA9;n v&#xE0; v&#x1B0;&#x1EE3;t qua nh&#x1EEF;ng &#x111;&#xEA;m t&#x1ED1;i &#x111;&#x1EA7;y x&#xE1;c s&#x1ED1;ng &#x111;&#x1EC3; tho&#xE1;t th&#xE2;n.</p>
+                        <div class="hgc-footer">
+                            <span class="hgc-platform">Windows 10/11 (PC)</span>
+                            <a href="https://apps.microsoft.com/detail/9p8jwlp7g65x?hl=vi-VN&amp;gl=VN" target="_blank" rel="noopener noreferrer" class="hgc-action-btn is-primary">
+                                <span>Mua Tr&#xEA;n MS Store</span>
+                                <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="home-game-card glass-panel spotlight-card reveal-item is-flagship">
+                    <a href="/products/white-queen-attendance" class="hgc-card-stretch" aria-label="Xem chi tiết White Queen - Attendance For AI"></a>
+                    <div class="hgc-media">
+                        <img src="/images/games/white-queen/shot-1.jpg" alt="White Queen - Attendance For AI" class="hgc-cover-img" />
+                        <div class="hgc-media-scrim" aria-hidden="true"></div>
+                        <div class="hgc-media-badges">
+                            <span class="hgc-code-pill">PRODUCT #02</span>
+                            <span class="hgc-status-pill is-live">
+                                <span class="hgc-status-dot"></span>
+                                <span>21.900 &#x20AB;</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="hgc-body">
+                        <div class="hgc-genre">GI&#xC1;O D&#x1EE4;C &#xB7; AI &#xB7; SINH TR&#x1EAE;C H&#x1ECC;C</div>
+                        <h3 class="hgc-title">White Queen - Attendance For AI</h3>
+                        <p class="hgc-desc">Ph&#x1EA7;n m&#x1EC1;m &#x111;i&#x1EC3;m danh sinh vi&#xEA;n t&#x1EF1; &#x111;&#x1ED9;ng b&#x1EB1;ng tr&#xED; tu&#x1EC7; nh&#xE2;n t&#x1EA1;o d&#xE0;nh cho Gi&#x1EA3;ng vi&#xEA;n v&#xE0; Sinh vi&#xEA;n &#x2014; nh&#x1EAD;n di&#x1EC7;n khu&#xF4;n m&#x1EB7;t th&#x1EDD;i gian th&#x1EF1;c, ki&#x1EC3;m tra ng&#x1B0;&#x1EDD;i th&#x1EAD;t v&#xE0; th&#xF4;ng b&#xE1;o gi&#x1ECD;ng n&#xF3;i ti&#x1EBF;ng Vi&#x1EC7;t.</p>
+                        <div class="hgc-footer">
+                            <span class="hgc-platform">Windows 10/11 (PC)</span>
+                            <a href="https://apps.microsoft.com/detail/9ntsk7kdq71x?hl=en-US&amp;gl=VN" target="_blank" rel="noopener noreferrer" class="hgc-action-btn is-primary">
+                                <span>Mua Tr&#xEA;n MS Store</span>
+                                <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="home-game-card glass-panel spotlight-card reveal-item is-flagship">
+                    <a href="/products/dss-retail-studio" class="hgc-card-stretch" aria-label="Xem chi tiết DSS Retail Studio 2026"></a>
+                    <div class="hgc-media">
+                        <img src="/images/games/dss-retail-studio/hero.jpg" alt="DSS Retail Studio 2026" class="hgc-cover-img" />
+                        <div class="hgc-media-scrim" aria-hidden="true"></div>
+                        <div class="hgc-media-badges">
+                            <span class="hgc-code-pill">PRODUCT #03</span>
+                            <span class="hgc-status-pill is-live">
+                                <span class="hgc-status-dot"></span>
+                                <span>Mi&#x1EC5;n ph&#xED;</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="hgc-body">
+                        <div class="hgc-genre">PH&#xC2;N T&#xCD;CH &#xB7; T&#x1ED0;I &#x1AF;U &#xB7; DSS</div>
+                        <h3 class="hgc-title">DSS Retail Studio 2026</h3>
+                        <p class="hgc-desc">H&#x1EC7; th&#x1ED1;ng h&#x1ED7; tr&#x1EE3; quy&#x1EBF;t &#x111;&#x1ECB;nh (DSS) chu&#x1EA9;n doanh nghi&#x1EC7;p cho chu&#x1ED7;i b&#xE1;n l&#x1EBB; &amp; FMCG &#x2014; t&#xED;ch h&#x1EE3;p Saaty AHP, gi&#x1EA3;i thu&#x1EAD;t t&#x1ED1;i &#x1B0;u Knapsack, c&#x1EA3;nh b&#xE1;o r&#x1EE7;i ro t&#x1ED3;n kho v&#xE0; ph&#xEA; duy&#x1EC7;t &#x111;&#x1A1;n h&#xE0;ng PO.</p>
+                        <div class="hgc-footer">
+                            <span class="hgc-platform">Windows 10/11 (x64)</span>
+                            <a href="https://apps.microsoft.com/detail/9njm7t713pm4?hl=en-US&amp;gl=VN" target="_blank" rel="noopener noreferrer" class="hgc-action-btn is-primary">
+                                <span>T&#x1EA3;i Tr&#xEA;n MS Store</span>
+                                <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                            </a>
+                        </div>
+                    </div>
+                </article>
+        </div>
+    </div>
+</section>
+
+
+    </main>
+
+    <!-- VIBIO Game Studio Footer -->
+    <footer b-noi4yfpq3k class="site-footer" id="subscribe">
+        <div b-noi4yfpq3k class="footer-top-divider" aria-hidden="true"></div>
+        <div b-noi4yfpq3k class="footer-top-glow" aria-hidden="true"></div>
+
+        <div b-noi4yfpq3k class="container">
+            <div b-noi4yfpq3k class="footer-top">
+                <!-- Left Brand Column -->
+                <div b-noi4yfpq3k class="footer-brand-col">
+                    <a b-noi4yfpq3k href="/" class="brand-logo footer-logo">
+                        <div b-noi4yfpq3k class="footer-logo-badge">
+                            <img src="/images/figma/footer-logo.svg" alt="VIBIO" width="18" height="18" />
+                        </div>
+                        <div b-noi4yfpq3k class="logo-text-group">
+                            <span b-noi4yfpq3k class="logo-brand">VIBIO</span>
+                            <span b-noi4yfpq3k class="logo-sub footer-logo-sub">TECHNOLOGY</span>
+                        </div>
+                    </a>
+
+                    <p b-noi4yfpq3k class="footer-tagline">
+                        VIBIO Technology — Studio phát triển game sinh tồn 3D và ứng dụng AI/Windows chính hãng phát hành trên Microsoft Store.
+                    </p>
+
+                    <div b-noi4yfpq3k class="footer-socials">
+                        <a b-noi4yfpq3k href="/community" class="social-icon-btn" aria-label="Fanpage">
+                            <img src="/images/figma/footer-social-1.svg" alt="" width="16" height="16" />
+                        </a>
+                        <a b-noi4yfpq3k href="/products" class="social-icon-btn" aria-label="Microsoft Store">
+                            <img src="/images/figma/footer-social-2.svg" alt="" width="16" height="16" />
+                        </a>
+                        <a b-noi4yfpq3k href="/community" class="social-icon-btn" aria-label="Discord">
+                            <img src="/images/figma/footer-social-3.svg" alt="" width="16" height="16" />
+                        </a>
+                        <a b-noi4yfpq3k href="/community" class="social-icon-btn" aria-label="YouTube">
+                            <img src="/images/figma/footer-social-4.svg" alt="" width="16" height="16" />
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4 Navigation Columns pointing to real pages -->
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">SẢN PHẨM</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/products/night-survival">Night Survival</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/products/white-queen-attendance">White Queen - Attendance AI</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/products/dss-retail-studio">DSS Retail Studio 2026</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/products">Tất cả sản phẩm</a></li>
+                    </ul>
+                </div>
+
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">KHÁM PHÁ</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/highlights">Điểm nổi bật</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/#systems">Kho vũ khí &amp; Lớp nhân vật</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/#specs">Cấu hình máy PC</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/products#pricing">Phiên bản &amp; Gói</a></li>
+                    </ul>
+                </div>
+
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">VIBIO STUDIO</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/about">Giới thiệu studio</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/devlogs">Nhật ký phát triển</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/community">Cộng đồng VIBIO</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/contact">Liên hệ hợp tác</a></li>
+                    </ul>
+                </div>
+
+                <div b-noi4yfpq3k class="footer-links-col">
+                    <h4 b-noi4yfpq3k class="footer-heading">HỖ TRỢ</h4>
+                    <ul b-noi4yfpq3k class="footer-links-list">
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/contact">Gửi yêu cầu hỗ trợ</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/community#faq">Câu hỏi thường gặp</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/devlogs"><span b-noi4yfpq3k class="inline-status-dot"></span>Lịch sử bản cập nhật</a></li>
+                        <li b-noi4yfpq3k><a b-noi4yfpq3k href="/community">Báo lỗi &amp; Góp ý</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div b-noi4yfpq3k class="footer-divider-line"></div>
+
+            <div b-noi4yfpq3k class="footer-bottom">
+                <div b-noi4yfpq3k class="copyright-text">
+                    &copy; 2025 VIBIO Technology Game Studio. Bảo lưu mọi quyền.
+                </div>
+                <div b-noi4yfpq3k class="footer-sub-links">
+                    <a b-noi4yfpq3k href="javascript:void(0)">Điều khoản người chơi</a>
+                    <a b-noi4yfpq3k href="javascript:void(0)">Chính sách bảo mật</a>
+                    <a b-noi4yfpq3k href="javascript:void(0)">Cookie</a>
+                    <span b-noi4yfpq3k class="footer-lang-pill">
+                        <img src="/images/figma/footer-globe.svg" alt="" width="12" height="12" />
+                        <span b-noi4yfpq3k>VI · Tiếng Việt</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Game Download & Details Modal (No Trailer) -->
+    <div b-noi4yfpq3k class="modal-overlay" id="gameDownloadModal" aria-hidden="true">
+        <div b-noi4yfpq3k class="modal-content glass-panel">
+            <button b-noi4yfpq3k class="modal-close" id="btnModalClose" aria-label="Đóng">&times;</button>
+            <div b-noi4yfpq3k class="modal-header">
+                <div b-noi4yfpq3k class="modal-title-group">
+                    <span b-noi4yfpq3k class="modal-badge" id="gameModalBadge">VIBIO ORIGINAL GAME · WINDOWS PC</span>
+                    <h3 b-noi4yfpq3k id="gameModalTitle">DEAD ISLAND SURVIVAL — TẢI BẢN TRẢI NGHIỆM</h3>
+                </div>
+            </div>
+            <div b-noi4yfpq3k class="modal-video-box">
+                <div b-noi4yfpq3k class="modal-video-bg" style="background-image: url('/images/background.jpg');">
+                    <div b-noi4yfpq3k class="engine-preview-overlay">
+                        <div b-noi4yfpq3k class="engine-hud-top">
+                            <span b-noi4yfpq3k>THỂ LOẠI: SINH TỒN · KINH DỊ</span>
+                            <span b-noi4yfpq3k>NỀN TẢNG: WINDOWS 10/11 PC</span>
+                            <span b-noi4yfpq3k>GIÁ BÁN: 31.900 ₫</span>
+                        </div>
+                        <div b-noi4yfpq3k class="engine-center-callout">
+                            <div b-noi4yfpq3k class="callout-tag">PHÁT HÀNH CHÍNH THỨC TRÊN MICROSOFT STORE</div>
+                            <h4 b-noi4yfpq3k id="gameModalHeading">NIGHT SURVIVAL — DEAD ISLAND SURVIVAL</h4>
+                            <p b-noi4yfpq3k id="gameModalDesc">Sống sót sau vụ tai nạn máy bay trên hòn đảo bị nguyền rủa. Thu thập tài nguyên, chế tạo vũ khí, xây nơi trú ẩn và vượt qua những đêm tối đầy xác sống.</p>
+                            <div b-noi4yfpq3k class="modal-cta-row">
+                                <a b-noi4yfpq3k href="https://apps.microsoft.com/detail/9p8jwlp7g65x?hl=vi-VN&gl=VN"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn-primary-glow">
+                                    <span b-noi4yfpq3k>Mua Ngay Trên Microsoft Store</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div b-noi4yfpq3k class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="/js/vibio-auth.js?v=Z1hfgWn5t6twkTgsiHZF4_VsJ8qlrJ23ml0xlJxRvNo"></script>
+    <script src="/js/site.js?v=CTeJSfg1IncRYtydwkvCrAXPTDotcRervHGmkbK2tEk"></script>
+    
+
+    <!-- Firebase SDK (Modular) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.3.1/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCe7tgZN54Kq9rtA1Mj3cCZa2xA1jk5yXs",
+            authDomain: "vibiotechnology-dis.firebaseapp.com",
+            projectId: "vibiotechnology-dis",
+            storageBucket: "vibiotechnology-dis.firebasestorage.app",
+            messagingSenderId: "1014078285924",
+            appId: "1:1014078285924:web:63592222a7145473e05771",
+            measurementId: "G-CT24CRJKEF"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        console.log("%c[VIBIO GAME STUDIO]%c Telemetry Initialized", "color: #38bdf8; font-weight: bold;", "color: #10b981;");
+    </script>
+</body>
+</html>

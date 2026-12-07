@@ -21,10 +21,10 @@
         if (!preloader) { body.classList.remove('is-loading'); body.classList.add('is-ready'); return; }
 
         const steps = [
-            'INITIALIZING VIBIO ENGINE...',
-            'LOADING NEURAL SWARM AI...',
-            'CONNECTING VIBIO CLOUD (.NET 10)...',
-            'RENDERING EXPERIENCE...'
+            'LOADING VIBIO GAME STUDIO...',
+            'PREPARING DEAD ISLAND SURVIVAL...',
+            'CONNECTING CO-OP GAME SERVERS...',
+            'READY TO SURVIVE...'
         ];
         let progress = 0;
         let pageLoaded = document.readyState === 'complete';
@@ -53,8 +53,8 @@
     }
 
     function revealHeroImmediately() {
-        $$('#hero .reveal-item, #productsHero .reveal-item').forEach(el => el.classList.add('is-visible'));
-        $$('#hero .cipher-text, #productsHero .cipher-text').forEach(runCipher);
+        $$('#hero .reveal-item, #productsHero .reveal-item, #pageHero .reveal-item').forEach(el => el.classList.add('is-visible'));
+        $$('#hero .cipher-text, #productsHero .cipher-text, #pageHero .cipher-text').forEach(runCipher);
     }
 
     /* ======================================================================
@@ -97,7 +97,7 @@
             const max = document.documentElement.scrollHeight - window.innerHeight;
             if (progressBar) progressBar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
 
-            if (body.dataset.page !== 'products') {
+            if (sections.length > 0 && body.dataset.page === 'index') {
                 const probe = y + window.innerHeight * 0.35;
                 let current = sections[0];
                 sections.forEach(s => { if (s.el.offsetTop <= probe) current = s; });
@@ -150,7 +150,7 @@
         }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
 
         $$('.reveal-item').forEach(el => {
-            if (!el.closest('#hero') && !el.closest('#productsHero')) revealObs.observe(el);
+            if (!el.closest('#hero') && !el.closest('#productsHero') && !el.closest('#pageHero')) revealObs.observe(el);
         });
 
         // Meters (incl. hidden tab panels: re-triggered on tab switch)
@@ -407,16 +407,23 @@
     }
 
     /* ======================================================================
-       9. MODAL
+       9. GAME DOWNLOAD MODAL (NO TRAILER)
        ====================================================================== */
     function initModal() {
-        const modal = $('#trailerModal');
+        const modal = $('#gameDownloadModal');
         if (!modal) return;
-        const open = () => { modal.classList.add('modal-active'); modal.setAttribute('aria-hidden', 'false'); body.style.overflow = 'hidden'; };
+        const titleEl = $('#gameModalTitle');
+        const descEl = $('#gameModalDesc');
+        const open = (title, desc) => {
+            if (title && titleEl) titleEl.textContent = title;
+            if (desc && descEl) descEl.textContent = desc;
+            modal.classList.add('modal-active');
+            modal.setAttribute('aria-hidden', 'false');
+            body.style.overflow = 'hidden';
+        };
         const close = () => { modal.classList.remove('modal-active'); modal.setAttribute('aria-hidden', 'true'); body.style.overflow = ''; };
-        window.vibioOpenDemoModal = open;
+        window.vibioOpenGameModal = open;
         window.vibioShowToast = showToast;
-        $('#btnHeroTrailer')?.addEventListener('click', open);
         $('#btnModalClose')?.addEventListener('click', close);
         modal.addEventListener('click', e => { if (e.target === modal) close(); });
         window.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('modal-active')) close(); });
@@ -526,6 +533,48 @@
         });
     }
 
+    function initInnerPages() {
+        // Devlog category filter
+        const filterBtns = $$('.vp-filter-btn');
+        const devlogItems = $$('.vp-devlog-item');
+        if (filterBtns.length && devlogItems.length) {
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const f = btn.dataset.filter || 'all';
+                    filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+                    devlogItems.forEach(item => {
+                        item.classList.toggle('is-hidden', f !== 'all' && item.dataset.product !== f);
+                    });
+                });
+            });
+        }
+
+        // FAQ accordions
+        $$('.vp-faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.vp-faq-item');
+                if (!item) return;
+                const open = item.classList.toggle('is-open');
+                btn.setAttribute('aria-expanded', String(open));
+            });
+        });
+
+        // Interactive Contact & Community forms (works cleanly on static Firebase Hosting too)
+        $$('.vp-interactive-form').forEach(form => {
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                const successEl = form.parentElement?.querySelector('.vp-form-success');
+                const msg = form.dataset.successMsg || 'Đã ghi nhận thông tin của bạn! Đội ngũ VIBIO sẽ phản hồi sớm nhất.';
+                if (successEl) {
+                    successEl.textContent = msg;
+                    successEl.hidden = false;
+                }
+                showToast(msg, 'success');
+                form.reset();
+            });
+        });
+    }
+
     /* ======================================================================
        INIT
        ====================================================================== */
@@ -543,6 +592,7 @@
         initBetaForm();
         initCommunity();
         initMagnetic();
+        initInnerPages();
         console.log('%c[VIBIO TECHNOLOGY]%c Experience engine ready.', 'color:#38bdf8;font-weight:bold;', 'color:#a5b4fc;');
     });
 })();

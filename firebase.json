@@ -20,7 +20,7 @@
         ]
       },
       {
-        "source": "/index.html",
+        "source": "**/*.html",
         "headers": [
           {
             "key": "Cache-Control",
@@ -29,7 +29,7 @@
         ]
       },
       {
-        "source": "/products",
+        "source": "/{about,highlights,products,devlogs,community,contact,admin,account,login,register}",
         "headers": [
           {
             "key": "Cache-Control",
@@ -38,7 +38,7 @@
         ]
       },
       {
-        "source": "/products/index.html",
+        "source": "/products/**",
         "headers": [
           {
             "key": "Cache-Control",
@@ -49,8 +49,56 @@
     ],
     "rewrites": [
       {
+        "source": "/about",
+        "destination": "/about/index.html"
+      },
+      {
+        "source": "/highlights",
+        "destination": "/highlights/index.html"
+      },
+      {
+        "source": "/devlogs",
+        "destination": "/devlogs/index.html"
+      },
+      {
+        "source": "/community",
+        "destination": "/community/index.html"
+      },
+      {
+        "source": "/contact",
+        "destination": "/contact/index.html"
+      },
+      {
+        "source": "/products/night-survival",
+        "destination": "/products/night-survival/index.html"
+      },
+      {
+        "source": "/products/white-queen-attendance",
+        "destination": "/products/white-queen-attendance/index.html"
+      },
+      {
+        "source": "/products/dss-retail-studio",
+        "destination": "/products/dss-retail-studio/index.html"
+      },
+      {
         "source": "/products",
         "destination": "/products/index.html"
+      },
+      {
+        "source": "/admin",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/account",
+        "destination": "/account/index.html"
+      },
+      {
+        "source": "/login",
+        "destination": "/account/index.html"
+      },
+      {
+        "source": "/register",
+        "destination": "/account/index.html"
       },
       {
         "source": "**",
