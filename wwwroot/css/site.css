@@ -45,6 +45,7 @@ html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-h) + 20px);
     background: var(--bg-0);
+    min-width: 1280px;
 }
 
 body.vibio-body {
@@ -52,8 +53,11 @@ body.vibio-body {
     color: var(--text-1);
     background: var(--bg-0);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: auto;
+    min-width: 1280px;
     min-height: 100vh;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
 }
 
