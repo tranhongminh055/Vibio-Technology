@@ -52,6 +52,12 @@ public class GameProductItem
     public string StoreId { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string LongDescription { get; set; } = string.Empty;
+    public string HookLine { get; set; } = string.Empty;
+    public string CoreGameplay { get; set; } = string.Empty;
+    public string TargetAudience { get; set; } = string.Empty;
+    public string TargetAgeTag { get; set; } = string.Empty;
+    public string AttractionHook { get; set; } = string.Empty;
+    public string FounderPassion { get; set; } = string.Empty;
     public string ImageUrl { get; set; } = string.Empty;
     public string PosterUrl { get; set; } = string.Empty;
     public string Platform { get; set; } = string.Empty;

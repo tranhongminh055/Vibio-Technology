@@ -579,3 +579,53 @@
     .pd-story-card, .pd-specs-card { padding: 24px; }
 }
 
+/* 4-Pillar Product Brief Grid (/products/{slug}) */
+.pd-pillars-wrap {
+    padding: 30px;
+    border-radius: 24px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(103, 232, 249, 0.25);
+}
+.pd-pillars-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.pd-age-pill {
+    padding: 5px 12px;
+    border-radius: 9999px;
+    background: rgba(34, 211, 238, 0.14);
+    border: 1px solid rgba(103, 232, 249, 0.4);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: #67e8f9;
+}
+.pd-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.pd-pillar-card {
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.pd-pillar-k {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    margin-bottom: 8px;
+}
+.pd-pillar-k.is-cyan { color: #67e8f9; }
+.pd-pillar-k.is-indigo { color: #a5b4fc; }
+.pd-pillar-k.is-emerald { color: #6ee7b7; }
+.pd-pillar-k.is-amber { color: #fcd34d; }
+.pd-pillar-card p { margin: 0; font-size: 14px; line-height: 1.62; color: #e2e8f0; }
+

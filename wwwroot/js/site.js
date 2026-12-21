@@ -12,44 +12,18 @@
     const isTouch = window.matchMedia('(hover: none)').matches;
 
     /* ======================================================================
-       1. PRELOADER
+       1. INSTANT READY (No blocking preloader delay)
        ====================================================================== */
     function initPreloader() {
         const preloader = $('#vibioPreloader');
-        const bar = $('#preloaderBar');
-        const status = $('#preloaderStatus');
-        if (!preloader) { body.classList.remove('is-loading'); body.classList.add('is-ready'); return; }
-
-        const steps = [
-            'LOADING VIBIO GAME STUDIO...',
-            'PREPARING DEAD ISLAND SURVIVAL...',
-            'CONNECTING CO-OP GAME SERVERS...',
-            'READY TO SURVIVE...'
-        ];
-        let progress = 0;
-        let pageLoaded = document.readyState === 'complete';
-        window.addEventListener('load', () => { pageLoaded = true; });
-
-        const timer = setInterval(() => {
-            const cap = pageLoaded ? 100 : 88;
-            progress = Math.min(cap, progress + Math.random() * 14 + 4);
-            if (bar) bar.style.width = progress + '%';
-            if (status) status.textContent = steps[Math.min(steps.length - 1, Math.floor(progress / 26))];
-
-            if (progress >= 100) {
-                clearInterval(timer);
-                setTimeout(() => {
-                    preloader.classList.add('is-done');
-                    body.classList.remove('is-loading');
-                    body.classList.add('is-ready');
-                    revealHeroImmediately();
-                    setTimeout(() => preloader.remove(), 900);
-                }, 250);
-            }
-        }, 110);
-
-        // Safety: never block more than 4s
-        setTimeout(() => { pageLoaded = true; }, 3500);
+        if (preloader) preloader.remove();
+        body.classList.remove('is-loading');
+        body.classList.add('is-ready');
+        revealHeroImmediately();
+        const vid = $('.space-bg-video');
+        if (vid && typeof vid.play === 'function') {
+            vid.play().catch(() => { });
+        }
     }
 
     function revealHeroImmediately() {
@@ -576,6 +550,56 @@
     }
 
     /* ======================================================================
+       HERO GAMEPLAY SHOWCASE AUTO-CYCLE (5-Second Hook Motion)
+       ====================================================================== */
+    function initHeroShowcaseCarousel() {
+        const mainImg = $('#heroMainImg');
+        const strip = $('#heroShotStrip');
+        if (!mainImg || !strip) return;
+
+        const items = $$('.hsc-shot-item', strip);
+        if (items.length < 2) return;
+
+        let idx = 0;
+        let timer = null;
+
+        function setSlide(nextIdx) {
+            idx = nextIdx % items.length;
+            const target = items[idx];
+            const src = target.getAttribute('data-shot');
+            if (!src) return;
+
+            items.forEach((el, i) => {
+                el.classList.remove('active');
+                void el.offsetWidth; // restart progress animation
+                if (i === idx) el.classList.add('active');
+            });
+
+            mainImg.classList.add('is-fading');
+            setTimeout(() => {
+                mainImg.src = src;
+                mainImg.classList.remove('is-fading');
+            }, 220);
+        }
+
+        function startAuto() {
+            if (timer) clearInterval(timer);
+            timer = setInterval(() => setSlide(idx + 1), 3600);
+        }
+
+        items.forEach((btn, i) => {
+            btn.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                setSlide(i);
+                startAuto();
+            });
+        });
+
+        startAuto();
+    }
+
+    /* ======================================================================
        INIT
        ====================================================================== */
     document.addEventListener('DOMContentLoaded', () => {
@@ -585,6 +609,7 @@
         initSpotlight();
         initPointerEffects();
         initNeuralCanvas();
+        initHeroShowcaseCarousel();
         initTelemetry();
         initProductTabs();
         initTabs();

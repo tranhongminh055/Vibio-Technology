@@ -14,10 +14,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="/css/site.css?v=WlOF8OIYH-rCHyfgqyVhCOMsnAIaur7Cvbph2l5NbqI" />
+    <!-- Stylesheets & Preload Video -->
+    <link rel="preload" as="video" href="/videos/shiny-wave-bg.mp4" type="video/mp4" />
+    <link rel="stylesheet" href="/css/site.css?v=Yt7QDVyRVZiYTaYuL-ou7xU9LDnyEQmGvxYex3hL_vk" />
     
-    <link rel="stylesheet" href="/css/pages.css?v=KWY5KmyALmJa12utMxWIThqagEjyVlTv_TqwBgq939o" />
+    <link rel="stylesheet" href="/css/pages.css?v=g5e7wgt5Zs-0HCpAn3hoPeNVJfO-T8kkzb66xX6lK1A" />
     <style>
         .acc-section { padding: 132px 0 96px; min-height: 84vh; }
         .acc-auth-grid {
@@ -328,23 +329,17 @@
     </style>
 
 </head>
-<body class="vibio-body is-loading" data-page="account">
-    <!-- Intro Preloader -->
-    <div b-noi4yfpq3k class="vibio-preloader" id="vibioPreloader" aria-hidden="true">
-        <div b-noi4yfpq3k class="preloader-inner">
-            <img src="/images/figma/nav-logo.svg" alt="" class="preloader-logo" width="68" height="72" />
-            <div b-noi4yfpq3k class="preloader-brand">VIBIO</div>
-            <div b-noi4yfpq3k class="preloader-sub">GAME STUDIO</div>
-            <div b-noi4yfpq3k class="preloader-bar"><span b-noi4yfpq3k id="preloaderBar"></span></div>
-            <div b-noi4yfpq3k class="preloader-status" id="preloaderStatus">LOADING VIBIO GAMES...</div>
-        </div>
-    </div>
+<body class="vibio-body is-ready" data-page="account">
 
     <div b-noi4yfpq3k class="scroll-progress" id="scrollProgress"></div>
     <div b-noi4yfpq3k class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-    <!-- Ambient High-Tech Background -->
+    <!-- Ambient High-Tech Space & Watermark Background -->
     <div b-noi4yfpq3k class="ambient-bg-wrapper" aria-hidden="true">
+        <video b-noi4yfpq3k class="space-bg-video" autoplay muted loop playsinline preload="auto">
+            <source src="/videos/shiny-wave-bg.mp4" type="video/mp4" />
+        </video>
+        <div b-noi4yfpq3k class="space-video-scrim"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-blue"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-indigo"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-cyan"></div>
@@ -692,7 +687,7 @@
 
     <!-- Scripts -->
     <script src="/js/vibio-auth.js?v=Z1hfgWn5t6twkTgsiHZF4_VsJ8qlrJ23ml0xlJxRvNo"></script>
-    <script src="/js/site.js?v=CTeJSfg1IncRYtydwkvCrAXPTDotcRervHGmkbK2tEk"></script>
+    <script src="/js/site.js?v=OxLRIXZhTpwFExvpnpvwijbtbmXnq6r4q8c09emyUnk"></script>
     
     <script src="/js/account.js?v=42DNwR-Y_qQXNaYc5qIYtQZt2f9-hYrwMBmWLBDtyp4"></script>
 

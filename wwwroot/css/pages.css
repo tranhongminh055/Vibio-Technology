@@ -586,3 +586,80 @@
     .vp-form-card { padding: 24px; }
 }
 
+/* Partner & Recruiter 4-Pillar Case Studies (/about) */
+.vp-partner-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+.vp-case-card {
+    padding: 28px;
+    border-radius: 24px;
+    border: 1px solid rgba(103, 232, 249, 0.24);
+}
+.vp-case-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+.vp-case-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+    min-width: 300px;
+}
+.vp-case-thumb {
+    width: 112px;
+    height: 74px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    flex-shrink: 0;
+}
+.vp-case-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background: rgba(34, 211, 238, 0.12);
+    border: 1px solid rgba(103, 232, 249, 0.35);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #67e8f9;
+    margin-bottom: 6px;
+}
+.vp-case-title { margin: 0 0 4px; font-size: 22px; font-weight: 800; color: #ffffff; }
+.vp-case-hook { margin: 0; font-size: 14px; color: #cbd5e1; }
+.vp-case-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.vp-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.vp-pillar-box {
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.vp-pillar-label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    margin-bottom: 8px;
+}
+.vp-pillar-label.is-cyan { color: #67e8f9; }
+.vp-pillar-label.is-indigo { color: #a5b4fc; }
+.vp-pillar-label.is-emerald { color: #6ee7b7; }
+.vp-pillar-label.is-amber { color: #fcd34d; }
+.vp-pillar-box p { margin: 0; font-size: 14px; line-height: 1.62; color: #e2e8f0; }
+

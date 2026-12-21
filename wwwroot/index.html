@@ -14,27 +14,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="/css/site.css?v=WlOF8OIYH-rCHyfgqyVhCOMsnAIaur7Cvbph2l5NbqI" />
+    <!-- Stylesheets & Preload Video -->
+    <link rel="preload" as="video" href="/videos/shiny-wave-bg.mp4" type="video/mp4" />
+    <link rel="stylesheet" href="/css/site.css?v=Yt7QDVyRVZiYTaYuL-ou7xU9LDnyEQmGvxYex3hL_vk" />
     
 </head>
-<body class="vibio-body is-loading" data-page="index">
-    <!-- Intro Preloader -->
-    <div b-noi4yfpq3k class="vibio-preloader" id="vibioPreloader" aria-hidden="true">
-        <div b-noi4yfpq3k class="preloader-inner">
-            <img src="/images/figma/nav-logo.svg" alt="" class="preloader-logo" width="68" height="72" />
-            <div b-noi4yfpq3k class="preloader-brand">VIBIO</div>
-            <div b-noi4yfpq3k class="preloader-sub">GAME STUDIO</div>
-            <div b-noi4yfpq3k class="preloader-bar"><span b-noi4yfpq3k id="preloaderBar"></span></div>
-            <div b-noi4yfpq3k class="preloader-status" id="preloaderStatus">LOADING VIBIO GAMES...</div>
-        </div>
-    </div>
+<body class="vibio-body is-ready" data-page="index">
 
     <div b-noi4yfpq3k class="scroll-progress" id="scrollProgress"></div>
     <div b-noi4yfpq3k class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-    <!-- Ambient High-Tech Background -->
+    <!-- Ambient High-Tech Space & Watermark Background -->
     <div b-noi4yfpq3k class="ambient-bg-wrapper" aria-hidden="true">
+        <video b-noi4yfpq3k class="space-bg-video" autoplay muted loop playsinline preload="auto">
+            <source src="/videos/shiny-wave-bg.mp4" type="video/mp4" />
+        </video>
+        <div b-noi4yfpq3k class="space-video-scrim"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-blue"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-indigo"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-cyan"></div>
@@ -109,183 +104,196 @@
     <main b-noi4yfpq3k role="main" class="main-content">
         
 <!-- ==========================================================================
-     1. HERO SECTION — VIBIO GAME STUDIO
+     1. HERO SECTION — 5-SECOND GAMEPLAY HOOK (CATCHY & ZERO CLUTTER)
      ========================================================================== -->
-<section class="hero-section" id="hero">
+<section class="hero-section hero-hook-section" id="hero">
     <div class="container">
-        <div class="hero-grid">
-            <!-- Left Column: Game Studio Statement & CTA -->
+        <div class="hero-grid hero-hook-grid">
+            <!-- Left Column: Instant Gameplay Hook + 3-Step Loop + Direct CTA -->
             <div class="hero-content reveal-item">
-                <h1 class="hero-display-title">
-                    KIẾN TẠO THẾ GIỚI<br />
-                    GAME SINH TỒN<br />
-                    &amp; HÀNH ĐỘNG<br />
-                    THẾ HỆ MỚI
+                <div class="hero-hook-pill">
+                    <span class="hero-hook-dot"></span>
+                    <span>FPS SINH TỒN KINH DỊ · 16–40 TUỔI · WINDOWS PC</span>
+                </div>
+
+                <h1 class="hero-display-title hero-hook-title">
+                    <span class="hero-line">RƠI MÁY BAY XUỐNG</span>
+                    <span class="hero-line heading-gradient">ĐẢO XÁC SỐNG.</span>
+                    <span class="hero-line">SỐNG SÓT QUA ĐÊM BÃO.</span>
                 </h1>
 
-                <p class="hero-lead">
-                    VIBIO TECHNOLOGY là studio phát triển game độc lập chuyên xây dựng các tựa game sinh tồn, kinh dị và hành động có chiều sâu — mang đến bầu không khí chân thực, lối chơi kịch tính và cảm giác chiến đấu khó quên trên PC.
+                <p class="hero-lead hero-hook-lead">
+                    Một mình giữa hòn đảo bị nguyền rủa: nhặt đồ ban ngày, chế súng giữ mạng khi màn đêm buông xuống và tìm đường thoát thân.
                 </p>
 
-                <div class="hero-cta-row">
-                    <a href="/products" class="btn-primary-glow">
-                        <span>Khám Phá Sản Phẩm Chủ Lực</span>
+                <!-- 3-Second Core Gameplay Loop (1 clean horizontal row) -->
+                <div class="hero-loop-pills" aria-label="Cách chơi chính trong 3 bước">
+                    <div class="hero-loop-step">
+                        <span class="hl-num">01</span>
+                        <span>Nhặt &amp; Chế đồ</span>
+                    </div>
+                    <span class="hl-arrow" aria-hidden="true">→</span>
+                    <div class="hero-loop-step">
+                        <span class="hl-num">02</span>
+                        <span>Thủ Đêm Bão</span>
+                    </div>
+                    <span class="hl-arrow" aria-hidden="true">→</span>
+                    <div class="hero-loop-step">
+                        <span class="hl-num">03</span>
+                        <span>Thoát Đảo Chết</span>
+                    </div>
+                </div>
+
+                <!-- Clear Direct CTAs -->
+                <div class="hero-cta-row hero-hook-actions">
+                    <a href="https://apps.microsoft.com/detail/9p8jwlp7g65x?hl=vi-VN&gl=VN"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-primary-glow">
+                        <span>Chơi Night Survival (MS Store)</span>
                         <img src="/images/figma/hero-arrow.svg" alt="" width="16" height="16" class="btn-arrow-svg" />
                     </a>
+
+                    <a href="/products#pricing" class="hero-combo-btn">
+                        <span>Combo 3 Sản Phẩm · 20.000 ₫</span>
+                    </a>
+                </div>
+
+                <div class="hero-partner-shortcut">
+                    <span>Bạn là <strong>Đối tác</strong> hoặc <strong>Nhà tuyển dụng</strong>?</span>
+                    <a href="/about#partner-brief">Xem Hồ Sơ Sản Phẩm &amp; Tư Duy Thị Trường →</a>
                 </div>
             </div>
 
-            <!-- Right Column: 3D Core Visual + Game Telemetry + Flagship Game Card -->
-            <div class="hero-visual-stage reveal-item" style="--delay: 0.15s;">
+            <!-- Right Column: Real Night Survival Gameplay Stage -->
+            <div class="hero-gameplay-stage reveal-item" style="--delay: 0.12s;">
                 <div class="core-ambient-orb"></div>
 
-                <!-- Orbit Rings & Connector Lines -->
-                <div class="hero-orbits-layer" aria-hidden="true">
-                    <img src="/images/figma/hero-orbit-1.svg" alt="" class="figma-orbit-svg orbit-spin-slow" width="500" height="500" />
-                    <img src="/images/figma/hero-orbit-2.svg" alt="" class="figma-orbit-svg orbit-spin-rev" width="500" height="500" />
-                    <img src="/images/figma/hero-connectors.svg" alt="" class="figma-connectors-svg" width="588" height="560" />
-                </div>
-
-                <!-- Center 3D Isometric VIBIO CORE Cube -->
-                <div class="isometric-cube-container" id="techCoreCube">
-                    <div class="figma-cube-stack">
-                        <img src="/images/figma/hero-cube-glow.svg" alt="" class="cube-layer layer-glow" />
-                        <img src="/images/figma/hero-cube-top.svg" alt="" class="cube-layer layer-top" />
-                        <img src="/images/figma/hero-cube-left.svg" alt="" class="cube-layer layer-left" />
-                        <img src="/images/figma/hero-cube-right.svg" alt="" class="cube-layer layer-right" />
-                        <img src="/images/figma/hero-cube-outline.svg" alt="" class="cube-layer layer-outline" />
-                        <img src="/images/figma/hero-cube-grid.svg" alt="" class="cube-layer layer-grid" />
-                        <img src="/images/figma/hero-cube-halo.svg" alt="" class="cube-layer layer-halo" />
-                        <img src="/images/figma/hero-cube-core.svg" alt="" class="cube-layer layer-core" />
-                        <span class="cube-core-label">VIBIO GAMES</span>
-                    </div>
-                </div>
-
-                <!-- Floating Performance Card (Top-Left) -->
-                <div class="floating-telemetry-card glass-panel tilt-card">
-                    <div class="telemetry-header">
-                        <span class="telemetry-title">GAME PERFORMANCE</span>
-                        <span class="telemetry-live"><span class="live-dot"></span>LIVE</span>
-                    </div>
-                    <div class="telemetry-metrics">
-                        <div class="fps-readout">
-                            <span class="fps-num" id="liveFpsCounter">144</span>
-                            <span class="fps-unit">FPS</span>
+                <div class="hero-showcase-card glass-panel tilt-card" id="heroShowcaseCard">
+                    <a href="/products/night-survival" class="hsc-main-media" aria-label="Xem chi tiết game Night Survival">
+                        <img src="/images/games/night-survival/hero.jpg" alt="Night Survival Gameplay" class="hsc-main-img" id="heroMainImg" />
+                        <div class="hsc-scrim" aria-hidden="true"></div>
+                        <div class="hsc-top-badges">
+                            <span class="hsc-badge-live"><span class="live-dot"></span>MICROSOFT STORE · 31.900 ₫</span>
+                            <span class="hsc-badge-size">~683 MB · 144 FPS</span>
                         </div>
-                        <div class="latency-readout">
-                            <span class="latency-num" id="liveLatencyCounter">12ms</span>
-                            <span class="latency-label">CO-OP PING</span>
+                        <div class="hsc-bottom-caption">
+                            <span class="hsc-eyebrow">SẢN PHẨM CHỦ LỰC VIBIO</span>
+                            <h2 class="hsc-title">Night Survival</h2>
+                            <p class="hsc-sub">Góc nhìn thứ nhất (FPS) · Thời tiết bão đêm động · Nhấn để xem chi tiết &amp; cấu hình →</p>
                         </div>
+                    </a>
+
+                    <!-- 3 Real In-Game Screenshots Strip (Auto-cycles & Clickable) -->
+                    <div class="hsc-shots-strip" id="heroShotStrip">
+                        <button type="button" class="hsc-shot-item active" data-shot="/images/games/night-survival/hero.jpg">
+                            <img src="/images/games/night-survival/hero.jpg" alt="Bối cảnh đảo hoang" />
+                            <span>Đảo hoang</span>
+                            <i class="hsc-shot-progress"></i>
+                        </button>
+                        <button type="button" class="hsc-shot-item" data-shot="/images/games/night-survival/shot-2.jpg">
+                            <img src="/images/games/night-survival/shot-2.jpg" alt="Chiến đấu ban đêm" />
+                            <span>Chiến đấu đêm</span>
+                            <i class="hsc-shot-progress"></i>
+                        </button>
+                        <button type="button" class="hsc-shot-item" data-shot="/images/games/night-survival/shot-3.jpg">
+                            <img src="/images/games/night-survival/shot-3.jpg" alt="Chế tạo &amp; Sinh tồn" />
+                            <span>Chế tạo vũ khí</span>
+                            <i class="hsc-shot-progress"></i>
+                        </button>
                     </div>
-                    <div class="telemetry-chart">
-                        <img src="/images/figma/hero-perf-chart.svg" alt="" width="210" height="52" class="perf-chart-img" />
-                    </div>
                 </div>
-
-                <!-- Floating Flagship Game Card (Bottom-Right) -->
-                <a href="/products/night-survival" class="floating-product-shell tilt-card">
-                    <div class="floating-product-inner">
-                        <div class="fp-glow-corner" aria-hidden="true"></div>
-                        <div class="fp-thumb-box">
-                            <img src="/images/games/night-survival/hero.jpg" alt="Night Survival" class="fp-thumb-img" />
-                            <div class="fp-thumb-fade"></div>
-                            <span class="fp-badge">MS STORE · 31.900 ₫</span>
-                        </div>
-                        <div class="fp-footer">
-                            <div class="fp-info">
-                                <span class="fp-label">VIBIO ORIGINAL GAME</span>
-                                <h4 class="fp-title">Night Survival</h4>
-                            </div>
-                            <span class="fp-action-btn" title="Xem chi tiết Night Survival">
-                                <img src="/images/figma/hero-card-arrow.svg" alt="" width="14" height="14" />
-                            </span>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <!-- 6-Column Game Studio Metrics Bar -->
-        <div class="hero-metrics-bar glass-panel reveal-item" style="--delay: 0.25s;" id="about">
-            <div class="metric-item">
-                <div class="metric-value">
-                    <span class="counter-num" data-target="168950">168,950</span><span class="text-cyan">+</span>
-                </div>
-                <div class="metric-label">GAME THỦ TRẢI NGHIỆM</div>
-            </div>
-
-            <div class="metric-item">
-                <div class="metric-value">
-                    <span>4.9</span><span class="metric-denom">/5</span>
-                </div>
-                <div class="metric-label">ĐIỂM ĐÁNH GIÁ</div>
-            </div>
-
-            <div class="metric-item">
-                <div class="metric-value">
-                    <span class="counter-num" data-target="96">96</span>
-                </div>
-                <div class="metric-label">NHIỆM VỤ &amp; KHU VỰC</div>
-            </div>
-
-            <div class="metric-item">
-                <div class="metric-value metric-platforms">
-                    <span>Windows PC</span>
-                    <span>Solo · Co-Op 4P</span>
-                </div>
-                <div class="metric-label">CHẾ ĐỘ CHƠI</div>
-            </div>
-
-            <div class="metric-item">
-                <div class="metric-value text-cyan">
-                    <span>144 FPS</span>
-                </div>
-                <div class="metric-label">HIỆU NĂNG TỐI ƯU</div>
-            </div>
-
-            <div class="metric-item metric-last">
-                <div class="metric-value text-cyan">
-                    <span>&lt;18ms</span>
-                </div>
-                <div class="metric-label">ĐỘ TRỄ CO-OP</div>
             </div>
         </div>
     </div>
 </section>
 
 <!-- ==========================================================================
-     2. GAME PRODUCTS SHOWCASE CARDS (Each card = 1 Game Product)
+     2. 15-SECOND GAMEPLAY HOOK — HOW IT PLAYS & WHY IT'S ADDICTIVE
      ========================================================================== -->
-<section class="section-block section-core-tech" id="core-tech">
+<section class="section-block section-hook-loop" id="gameplay-hook">
     <div class="container">
         <div class="section-split-header reveal-item">
             <div class="split-header-left">
                 <h2 class="section-heading heading-gradient">
-                    Sản Phẩm Game Nổi Bật<br />
-                    Của VIBIO
+                    Cách Chơi Trong 15 Giây
                 </h2>
             </div>
             <div class="split-header-right">
                 <p class="section-subtext">
-                    Mỗi thẻ bên dưới đại diện cho một tựa game do VIBIO phát triển — nhấn trực tiếp vào từng thẻ để xem thông tin chi tiết và đi đến trang tải hoặc trải nghiệm sản phẩm.
+                    Không rườm rà hướng dẫn dài dòng — vào game là hiểu ngay nhịp sinh tồn ngày &amp; đêm trên đảo.
                 </p>
             </div>
         </div>
 
-        <!-- Game Product Cards Grid (Click card -> Detail page | Click button -> Buy on MS Store) -->
+        <div class="hook-steps-grid">
+            <article class="hook-step-card glass-panel spotlight-card reveal-item">
+                <div class="hook-step-media">
+                    <img src="/images/games/night-survival/shot-4.jpg" alt="Thu thập và chế tạo ban ngày" />
+                    <span class="hook-step-num">BƯỚC 01 · BAN NGÀY</span>
+                </div>
+                <div class="hook-step-body">
+                    <h3>Nhặt Tài Nguyên &amp; Chế Tạo</h3>
+                    <p>Lục tìm đạn dược quanh xác máy bay, chặt gỗ dựng chỗ trú ẩn và chế vũ khí trước khi trời tối.</p>
+                </div>
+            </article>
+
+            <article class="hook-step-card glass-panel spotlight-card reveal-item" style="--delay: 0.08s;">
+                <div class="hook-step-media">
+                    <img src="/images/games/night-survival/shot-5.jpg" alt="Bão đêm và xác sống" />
+                    <span class="hook-step-num">BƯỚC 02 · BAN ĐÊM</span>
+                </div>
+                <div class="hook-step-body">
+                    <h3>Sống Sót Qua Cơn Bão Đêm</h3>
+                    <p>Mưa bão nổi lên, tầm nhìn chỉ còn ánh đèn pin — xác sống nghe thấy tiếng súng và sẽ kéo tới vây bắt.</p>
+                </div>
+            </article>
+
+            <article class="hook-step-card glass-panel spotlight-card reveal-item" style="--delay: 0.16s;">
+                <div class="hook-step-media">
+                    <img src="/images/games/night-survival/shot-6.jpg" alt="Thoát khỏi đảo" />
+                    <span class="hook-step-num">BƯỚC 03 · MỤC TIÊU</span>
+                </div>
+                <div class="hook-step-body">
+                    <h3>Nâng Cấp &amp; Thoát Khỏi Đảo</h3>
+                    <p>Mở khóa vũ khí mạnh hơn, hoàn thành chuỗi nhiệm vụ sinh tồn và tiến ra bến tàu thoát thân.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     3. 3 OFFICIAL MICROSOFT STORE PRODUCTS (PLAYER + PARTNER OVERVIEW)
+     ========================================================================== -->
+<section class="section-block section-core-tech" id="products">
+    <div class="container">
+        <div class="section-split-header reveal-item">
+            <div class="split-header-left">
+                <h2 class="section-heading heading-gradient">
+                    3 Sản Phẩm Chính Thức<br />
+                    Trên Microsoft Store
+                </h2>
+            </div>
+            <div class="split-header-right">
+                <p class="section-subtext">
+                    Mỗi sản phẩm được xây dựng cho một tệp người dùng cụ thể — bấm vào từng thẻ để xem chi tiết cách chơi, đối tượng mục tiêu và link tải chính hãng.
+                </p>
+            </div>
+        </div>
+
         <div class="home-games-grid">
                 <article class="home-game-card glass-panel spotlight-card reveal-item is-flagship" style="--delay: 0s;">
                     <a href="/products/night-survival" class="hgc-card-stretch" aria-label="Xem chi tiết sản phẩm Night Survival"></a>
 
                     <div class="hgc-media">
-                            <img src="/images/games/night-survival/hero.jpg" alt="Night Survival" class="hgc-cover-img" />
+                        <img src="/images/games/night-survival/hero.jpg" alt="Night Survival" class="hgc-cover-img" />
                         <div class="hgc-media-scrim" aria-hidden="true"></div>
-
                         <div class="hgc-media-badges">
-                            <span class="hgc-code-pill">GAME #01</span>
+                            <span class="hgc-code-pill">16&#x2013;40 TU&#x1ED4;I &#xB7; FPS SINH T&#x1ED2;N</span>
                             <span class="hgc-status-pill is-live">
                                 <span class="hgc-status-dot"></span>
-                                <span>&#x110;ANG B&#xC1;N TR&#xCA;N MS STORE</span>
+                                <span>31.900 &#x20AB;</span>
                             </span>
                         </div>
                     </div>
@@ -293,23 +301,16 @@
                     <div class="hgc-body">
                         <div class="hgc-meta-top">
                             <span class="hgc-genre">SINH T&#x1ED2;N &#xB7; KINH D&#x1ECA; &#xB7; H&#xC0;NH &#x110;&#x1ED8;NG</span>
-                                <span class="hgc-price-pill is-priced">31.900 &#x20AB;</span>
                         </div>
                         <h3 class="hgc-title">Night Survival</h3>
-                        <p class="hgc-desc">S&#x1ED1;ng s&#xF3;t sau v&#x1EE5; tai n&#x1EA1;n m&#xE1;y bay tr&#xEA;n h&#xF2;n &#x111;&#x1EA3;o b&#x1ECB; nguy&#x1EC1;n r&#x1EE7;a. Thu th&#x1EAD;p t&#xE0;i nguy&#xEA;n, ch&#x1EBF; t&#x1EA1;o v&#x169; kh&#xED;, x&#xE2;y n&#x1A1;i tr&#xFA; &#x1EA9;n v&#xE0; v&#x1B0;&#x1EE3;t qua nh&#x1EEF;ng &#x111;&#xEA;m t&#x1ED1;i &#x111;&#x1EA7;y x&#xE1;c s&#x1ED1;ng &#x111;&#x1EC3; tho&#xE1;t th&#xE2;n.</p>
-
-                        <div class="hgc-tags">
-                                <span class="hgc-tag">H&#xE0;nh &#x111;&#x1ED9;ng &amp; Phi&#xEA;u l&#x1B0;u</span>
-                                <span class="hgc-tag">B&#x1EAF;n s&#xFA;ng</span>
-                                <span class="hgc-tag">Sinh t&#x1ED3;n 3D</span>
-                        </div>
+                        <p class="hgc-desc">R&#x1A1;i m&#xE1;y bay xu&#x1ED1;ng &#x111;&#x1EA3;o x&#xE1;c s&#x1ED1;ng &#x2014; nh&#x1EB7;t &#x111;&#x1ED3;, ch&#x1EBF; s&#xFA;ng, s&#x1ED1;ng s&#xF3;t qua &#x111;&#xEA;m b&#xE3;o.</p>
 
                         <div class="hgc-footer">
-                            <span class="hgc-platform">Windows 10/11 (PC)</span>
-                                <a href="https://apps.microsoft.com/detail/9p8jwlp7g65x?hl=vi-VN&amp;gl=VN" target="_blank" rel="noopener noreferrer" class="hgc-action-btn is-primary">
-                                    <span>Mua Tr&#xEA;n MS Store</span>
-                                    <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
-                                </a>
+                            <span class="hgc-platform">~683 MB · Windows PC</span>
+                            <a href="https://apps.microsoft.com/detail/9p8jwlp7g65x?hl=vi-VN&amp;gl=VN" target="_blank" rel="noopener noreferrer" class="hgc-action-btn is-primary">
+                                <span>M&#x1EDF; MS Store</span>
+                                <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                            </a>
                         </div>
                     </div>
                 </article>
@@ -317,14 +318,13 @@
                     <a href="/products/white-queen-attendance" class="hgc-card-stretch" aria-label="Xem chi tiết sản phẩm White Queen - Attendance For AI"></a>
 
                     <div class="hgc-media">
-                            <img src="/images/games/white-queen/shot-1.jpg" alt="White Queen - Attendance For AI" class="hgc-cover-img" />
+                        <img src="/images/games/white-queen/shot-1.jpg" alt="White Queen - Attendance For AI" class="hgc-cover-img" />
                         <div class="hgc-media-scrim" aria-hidden="true"></div>
-
                         <div class="hgc-media-badges">
-                            <span class="hgc-code-pill">PRODUCT #02</span>
+                            <span class="hgc-code-pill">18&#x2013;55 TU&#x1ED4;I &#xB7; &#x110;&#x1EA0;I H&#x1ECC;C &amp; AI</span>
                             <span class="hgc-status-pill is-live">
                                 <span class="hgc-status-dot"></span>
-                                <span>&#x110;ANG B&#xC1;N TR&#xCA;N MS STORE</span>
+                                <span>21.900 &#x20AB;</span>
                             </span>
                         </div>
                     </div>
@@ -332,23 +332,16 @@
                     <div class="hgc-body">
                         <div class="hgc-meta-top">
                             <span class="hgc-genre">GI&#xC1;O D&#x1EE4;C &#xB7; AI &#xB7; SINH TR&#x1EAE;C H&#x1ECC;C</span>
-                                <span class="hgc-price-pill is-priced">21.900 &#x20AB;</span>
                         </div>
                         <h3 class="hgc-title">White Queen - Attendance For AI</h3>
-                        <p class="hgc-desc">Ph&#x1EA7;n m&#x1EC1;m &#x111;i&#x1EC3;m danh sinh vi&#xEA;n t&#x1EF1; &#x111;&#x1ED9;ng b&#x1EB1;ng tr&#xED; tu&#x1EC7; nh&#xE2;n t&#x1EA1;o d&#xE0;nh cho Gi&#x1EA3;ng vi&#xEA;n v&#xE0; Sinh vi&#xEA;n &#x2014; nh&#x1EAD;n di&#x1EC7;n khu&#xF4;n m&#x1EB7;t th&#x1EDD;i gian th&#x1EF1;c, ki&#x1EC3;m tra ng&#x1B0;&#x1EDD;i th&#x1EAD;t v&#xE0; th&#xF4;ng b&#xE1;o gi&#x1ECD;ng n&#xF3;i ti&#x1EBF;ng Vi&#x1EC7;t.</p>
-
-                        <div class="hgc-tags">
-                                <span class="hgc-tag">Gi&#xE1;o d&#x1EE5;c</span>
-                                <span class="hgc-tag">AI Nh&#x1EAD;n Di&#x1EC7;n</span>
-                                <span class="hgc-tag">Windows PC</span>
-                        </div>
+                        <p class="hgc-desc">Nh&#xEC;n camera 1 gi&#xE2;y &#x111;&#x1EC3; AI &#x111;i&#x1EC3;m danh t&#x1EF1; &#x111;&#x1ED9;ng &#x2014; ch&#x1ED1;ng gian l&#x1EAD;n &#x111;i&#x1EC3;m danh h&#x1ED9;.</p>
 
                         <div class="hgc-footer">
-                            <span class="hgc-platform">Windows 10/11 (PC)</span>
-                                <a href="https://apps.microsoft.com/detail/9ntsk7kdq71x?hl=en-US&amp;gl=VN" target="_blank" rel="noopener noreferrer" class="hgc-action-btn is-primary">
-                                    <span>Mua Tr&#xEA;n MS Store</span>
-                                    <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
-                                </a>
+                            <span class="hgc-platform">~56 MB · Windows PC</span>
+                            <a href="https://apps.microsoft.com/detail/9ntsk7kdq71x?hl=en-US&amp;gl=VN" target="_blank" rel="noopener noreferrer" class="hgc-action-btn is-primary">
+                                <span>M&#x1EDF; MS Store</span>
+                                <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                            </a>
                         </div>
                     </div>
                 </article>
@@ -356,14 +349,13 @@
                     <a href="/products/dss-retail-studio" class="hgc-card-stretch" aria-label="Xem chi tiết sản phẩm DSS Retail Studio 2026"></a>
 
                     <div class="hgc-media">
-                            <img src="/images/games/dss-retail-studio/hero.jpg" alt="DSS Retail Studio 2026" class="hgc-cover-img" />
+                        <img src="/images/games/dss-retail-studio/hero.jpg" alt="DSS Retail Studio 2026" class="hgc-cover-img" />
                         <div class="hgc-media-scrim" aria-hidden="true"></div>
-
                         <div class="hgc-media-badges">
-                            <span class="hgc-code-pill">PRODUCT #03</span>
+                            <span class="hgc-code-pill">22&#x2013;50 TU&#x1ED4;I &#xB7; B&#xC1;N L&#x1EBA; &amp; DSS</span>
                             <span class="hgc-status-pill is-live">
                                 <span class="hgc-status-dot"></span>
-                                <span>MI&#x1EC4;N PH&#xCD; TR&#xCA;N MS STORE</span>
+                                <span>Mi&#x1EC5;n ph&#xED;</span>
                             </span>
                         </div>
                     </div>
@@ -371,636 +363,33 @@
                     <div class="hgc-body">
                         <div class="hgc-meta-top">
                             <span class="hgc-genre">PH&#xC2;N T&#xCD;CH &#xB7; T&#x1ED0;I &#x1AF;U &#xB7; DSS</span>
-                                <span class="hgc-price-pill is-priced">Mi&#x1EC5;n ph&#xED;</span>
                         </div>
                         <h3 class="hgc-title">DSS Retail Studio 2026</h3>
-                        <p class="hgc-desc">H&#x1EC7; th&#x1ED1;ng h&#x1ED7; tr&#x1EE3; quy&#x1EBF;t &#x111;&#x1ECB;nh (DSS) chu&#x1EA9;n doanh nghi&#x1EC7;p cho chu&#x1ED7;i b&#xE1;n l&#x1EBB; &amp; FMCG &#x2014; t&#xED;ch h&#x1EE3;p Saaty AHP, gi&#x1EA3;i thu&#x1EAD;t t&#x1ED1;i &#x1B0;u Knapsack, c&#x1EA3;nh b&#xE1;o r&#x1EE7;i ro t&#x1ED3;n kho v&#xE0; ph&#xEA; duy&#x1EC7;t &#x111;&#x1A1;n h&#xE0;ng PO.</p>
-
-                        <div class="hgc-tags">
-                                <span class="hgc-tag">Saaty AHP</span>
-                                <span class="hgc-tag">Knapsack Solver</span>
-                                <span class="hgc-tag">.NET 10 Native</span>
-                        </div>
+                        <p class="hgc-desc">Bi&#x1EBF;n b&#xE0;i to&#xE1;n t&#x1ED3;n kho &amp; ng&#xE2;n s&#xE1;ch thu mua th&#xE0;nh quy&#x1EBF;t &#x111;&#x1ECB;nh ch&#xED;nh x&#xE1;c b&#x1EB1;ng thu&#x1EAD;t to&#xE1;n.</p>
 
                         <div class="hgc-footer">
-                            <span class="hgc-platform">Windows 10/11 (x64)</span>
-                                <a href="https://apps.microsoft.com/detail/9njm7t713pm4?hl=en-US&amp;gl=VN" target="_blank" rel="noopener noreferrer" class="hgc-action-btn is-primary">
-                                    <span>T&#x1EA3;i Tr&#xEA;n MS Store</span>
-                                    <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
-                                </a>
+                            <span class="hgc-platform">~48 MB · Windows PC</span>
+                            <a href="https://apps.microsoft.com/detail/9njm7t713pm4?hl=en-US&amp;gl=VN" target="_blank" rel="noopener noreferrer" class="hgc-action-btn is-primary">
+                                <span>T&#x1EA3;i Free</span>
+                                <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                            </a>
                         </div>
                     </div>
                 </article>
         </div>
 
-        <!-- Bottom Full-Width Game Hub Bar -->
-        <div class="home-games-footer-bar glass-panel reveal-item" style="--delay: 0.22s;">
+        <!-- Partner & Combo Shortcut Bar -->
+        <div class="home-games-footer-bar glass-panel reveal-item" style="--delay: 0.2s;">
             <div class="hgf-left">
-                <span class="pipeline-title">KHO GAME VIBIO</span>
-                <span class="hgf-sub">Khám phá toàn bộ danh mục sản phẩm game, lọc theo thể loại và tải bản cài đặt mới nhất.</span>
+                <span class="pipeline-title">GÓI COMBO 20.000 ₫ &amp; HỒ SƠ ĐỐI TÁC</span>
+                <span class="hgf-sub">Mua trọn bộ 3 sản phẩm bản quyền Microsoft Store chỉ 20K, hoặc xem tư duy làm sản phẩm của mình tại trang Giới Thiệu.</span>
             </div>
-            <a href="/products" class="hgf-all-btn">
-                <span>Xem Tất Cả Sản Phẩm</span>
-                <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- ==========================================================================
-     3. FLAGSHIP GAME SPOTLIGHT: DEAD ISLAND SURVIVAL
-     ========================================================================== -->
-<section class="section-block section-product-spotlight" id="products">
-    <div class="container">
-        <div class="product-showcase-shell glass-panel reveal-item" id="game">
-            <div class="spotlight-crimson-orb" aria-hidden="true"></div>
-
-            <!-- Left Artwork Frame: Real Dead Island Survival Key Art -->
-            <div class="product-visual-col">
-                <div class="product-art-wrapper game-keyart-card">
-                    <img src="/images/background.jpg" alt="Dead Island Survival" class="game-keyart-img" />
-                    <div class="game-keyart-scrim" aria-hidden="true"></div>
-
-                    <div class="product-top-badges">
-                        <span class="ip-badge">VIBIO ORIGINAL GAME</span>
-                    </div>
-
-                    <div class="product-bottom-overlay">
-                        <h2 class="product-art-title">
-                            Dead Island <span class="text-gradient-crimson">Survival</span>
-                        </h2>
-                        <p class="product-art-sub">
-                            Sự sống sót là đặc quyền duy nhất trên hòn đảo bị cô lập giữa màn đêm.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Details Column -->
-            <div class="product-details-col">
-                <p class="product-description" id="productTabDesc">
-                    Dead Island Survival là tựa game sinh tồn kinh dị góc nhìn thứ nhất chủ lực của VIBIO. Bạn bị mắc kẹt trên hòn đảo đầy rẫy hiểm nguy — hãy tìm kiếm tài nguyên, chế tạo vũ khí, dựng nơi trú ẩn và chiến đấu sống sót qua từng đêm tối.
-                </p>
-
-                <!-- 5-Row Game Specs Table -->
-                <div class="product-specs-box">
-                    <div class="p-spec-row">
-                        <span class="p-spec-key">PHIÊN BẢN</span>
-                        <span class="p-spec-val">v2.4.0-stable</span>
-                    </div>
-                    <div class="p-spec-row">
-                        <span class="p-spec-key">THỂ LOẠI</span>
-                        <span class="p-spec-val text-cyan">Sinh tồn · Kinh dị · Hành động</span>
-                    </div>
-                    <div class="p-spec-row">
-                        <span class="p-spec-key">CHẾ ĐỘ CHƠI</span>
-                        <span class="p-spec-val">Solo &amp; Co-Op tối đa 4 người</span>
-                    </div>
-                    <div class="p-spec-row">
-                        <span class="p-spec-key">NỀN TẢNG</span>
-                        <span class="p-spec-val text-emerald">Windows PC (64-bit)</span>
-                    </div>
-                    <div class="p-spec-row">
-                        <span class="p-spec-key">DUNG LƯỢNG TẢI</span>
-                        <span class="p-spec-val">38.6 GB (.7z)</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ==========================================================================
-     4. BREAKTHROUGH GAMEPLAY FEATURES
-     ========================================================================== -->
-<section class="section-block section-features" id="features">
-    <div class="container">
-        <div class="section-center-header reveal-item">
-            <h2 class="section-heading heading-gradient">
-                Tính Năng &amp; Lối Chơi Đột Phá
-            </h2>
-            <p class="section-subtext">
-                Sáu yếu tố cốt lõi làm nên sức hút sinh tồn nghẹt thở trong các tựa game của VIBIO.
-            </p>
-        </div>
-
-        <div class="features-matrix-grid">
-                <div class="feature-tech-card glass-panel spotlight-card reveal-item theme-blue" style="--delay: 0s;">
-                    <div class="ft-icon-box">
-                        <img src="/images/figma/feat-1.svg" alt="" width="28" height="28" />
-                    </div>
-                    <h3 class="ft-title">&#x110;&#x1ED3; H&#x1ECD;a Sinh T&#x1ED3;n &#x110;i&#x1EC7;n &#x1EA2;nh</h3>
-                    <p class="ft-desc">B&#x1ED1;i c&#x1EA3;nh &#x111;&#x1EA3;o hoang u &#xE1;m, s&#x1B0;&#x1A1;ng m&#xF9; d&#xE0;y &#x111;&#x1EB7;c, hi&#x1EC7;u &#x1EE9;ng m&#x1B0;a &#x111;&#xEA;m v&#xE0; &#xE1;nh s&#xE1;ng &#x111;&#xE8;n pin ch&#xE2;n th&#x1EF1;c &#x111;&#x1EBF;n t&#x1EEB;ng chi ti&#x1EBF;t.</p>
-                    <div class="ft-footer-pill">
-                        <span class="ft-badge-pill">4K &#xB7; 144 FPS</span>
-                    </div>
-                </div>
-                <div class="feature-tech-card glass-panel spotlight-card reveal-item theme-cyan" style="--delay: 0.08s;">
-                    <div class="ft-icon-box">
-                        <img src="/images/figma/feat-2.svg" alt="" width="28" height="28" />
-                    </div>
-                    <h3 class="ft-title">&#xC2;m Thanh Kinh D&#x1ECB; Kh&#xF4;ng Gian 3D</h3>
-                    <p class="ft-desc">Nghe r&#xF5; ti&#x1EBF;ng b&#x1B0;&#x1EDB;c ch&#xE2;n trong b&#x1EE5;i r&#x1EAD;m, ti&#x1EBF;ng gi&#xF3; r&#xED;t v&#xE0; h&#x1B0;&#x1EDB;ng ti&#x1EBF;p c&#x1EAD;n c&#x1EE7;a m&#x1ED1;i nguy hi&#x1EC3;m gi&#x1EEF;a b&#xF3;ng t&#x1ED1;i.</p>
-                    <div class="ft-footer-pill">
-                        <span class="ft-badge-pill">7.1.4 ATMOS</span>
-                    </div>
-                </div>
-                <div class="feature-tech-card glass-panel spotlight-card reveal-item theme-indigo" style="--delay: 0.16s;">
-                    <div class="ft-icon-box">
-                        <img src="/images/figma/feat-3.svg" alt="" width="28" height="28" />
-                    </div>
-                    <h3 class="ft-title">Qu&#xE1;i V&#x1EAD;t &amp; Boss Ph&#x1EA3;n &#x1EE8;ng Th&#xF4;ng Minh</h3>
-                    <p class="ft-desc">L&#x169; x&#xE1;c s&#x1ED1;ng c&#x1EA3;m nh&#x1EAD;n ti&#x1EBF;ng s&#xFA;ng, &#xE1;nh s&#xE1;ng v&#xE0; ph&#x1ED1;i h&#x1EE3;p bao v&#xE2;y theo b&#x1EA7;y &#x111;&#xE0;n, bu&#x1ED9;c b&#x1EA1;n ph&#x1EA3;i thay &#x111;&#x1ED5;i chi&#x1EBF;n thu&#x1EAD;t li&#xEA;n t&#x1EE5;c.</p>
-                    <div class="ft-footer-pill">
-                        <span class="ft-badge-pill">12&#x2B; LO&#x1EA0;I QU&#xC1;I</span>
-                    </div>
-                </div>
-                <div class="feature-tech-card glass-panel spotlight-card reveal-item theme-cyan" style="--delay: 0.24s;">
-                    <div class="ft-icon-box">
-                        <img src="/images/figma/feat-4.svg" alt="" width="28" height="28" />
-                    </div>
-                    <h3 class="ft-title">Ch&#x1EBF; T&#x1EA1;o V&#x169; Kh&#xED; &amp; Gia C&#x1ED1; C&#x103;n C&#x1EE9;</h3>
-                    <p class="ft-desc">Thu th&#x1EAD;p ph&#x1EBF; li&#x1EC7;u, n&#xE2;ng c&#x1EA5;p h&#x1ECF;a l&#x1EF1;c, ch&#x1EBF; t&#x1EA1;o b&#x1EAB;y v&#xE0; d&#x1EF1;ng ph&#xF2;ng tuy&#x1EBF;n tr&#xFA; &#x1EA9;n tr&#x1B0;&#x1EDB;c khi m&#xE0;n &#x111;&#xEA;m bu&#xF4;ng xu&#x1ED1;ng.</p>
-                    <div class="ft-footer-pill">
-                        <span class="ft-badge-pill">120&#x2B; C&#xD4;NG TH&#x1EE8;C</span>
-                    </div>
-                </div>
-                <div class="feature-tech-card glass-panel spotlight-card reveal-item theme-blue" style="--delay: 0.32s;">
-                    <div class="ft-icon-box">
-                        <img src="/images/figma/feat-5.svg" alt="" width="28" height="28" />
-                    </div>
-                    <h3 class="ft-title">Ch&#x1A1;i Co-Op Sinh T&#x1ED3;n 4 Ng&#x1B0;&#x1EDD;i</h3>
-                    <p class="ft-desc">L&#x1EAD;p &#x111;&#x1ED9;i c&#xF9;ng b&#x1EA1;n b&#xE8; chia vai tr&#xF2; trinh s&#xE1;t, y t&#x1EBF; v&#xE0; h&#x1ECF;a l&#x1EF1;c &#x111;&#x1EC3; s&#x1ED1;ng s&#xF3;t qua c&#xE1;c &#x111;&#x1EE3;t t&#x1EA5;n c&#xF4;ng kinh ho&#xE0;ng.</p>
-                    <div class="ft-footer-pill">
-                        <span class="ft-badge-pill">1&#x2013;4 NG&#x1AF;&#x1EDC;I CH&#x1A0;I</span>
-                    </div>
-                </div>
-                <div class="feature-tech-card glass-panel spotlight-card reveal-item theme-cyan" style="--delay: 0.4s;">
-                    <div class="ft-icon-box">
-                        <img src="/images/figma/feat-6.svg" alt="" width="28" height="28" />
-                    </div>
-                    <h3 class="ft-title">L&#x1B0;u Ti&#x1EBF;n Tr&#xEC;nh &amp; B&#x1EA3;ng X&#x1EBF;p H&#x1EA1;ng</h3>
-                    <p class="ft-desc">T&#x1EF1; &#x111;&#x1ED9;ng l&#x1B0;u chi&#x1EBF;n d&#x1ECB;ch sinh t&#x1ED3;n, m&#x1EDF; kh&#xF3;a trang b&#x1ECB; hi&#x1EBF;m, th&#xE0;nh t&#x1EF1;u kh&#xF3; v&#xE0; tranh h&#x1EA1;ng s&#x1ED1; ng&#xE0;y s&#x1ED1;ng s&#xF3;t.</p>
-                    <div class="ft-footer-pill">
-                        <span class="ft-badge-pill">AUTO SAVE</span>
-                    </div>
-                </div>
-        </div>
-    </div>
-</section>
-
-<!-- ==========================================================================
-     5. IN-GAME ARSENAL & SURVIVOR CLASSES
-     ========================================================================== -->
-<section class="section-block section-systems" id="systems">
-    <div class="container">
-        <div class="systems-header-bar reveal-item" id="weapons">
-            <div class="systems-title-group">
-                <h2 class="section-heading heading-gradient">
-                    Kho Vũ Khí &amp; Lớp Nhân Vật
-                </h2>
-            </div>
-
-            <!-- 2-Tab Switcher -->
-            <div class="systems-tab-switcher" role="tablist" aria-label="Kho vũ khí và lớp nhân vật">
-                <button type="button" class="sys-tab-btn active" data-target="tabWeapons" role="tab" aria-selected="true">
-                    <span>Kho Vũ Khí Sinh Tồn</span>
-                </button>
-                <button type="button" class="sys-tab-btn" data-target="tabClasses" role="tab" aria-selected="false" id="classes">
-                    <span>Lớp Nhân Vật</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- TAB PANEL 1: KHO VŨ KHÍ SINH TỒN -->
-        <div class="systems-tab-panel active" id="tabWeapons" role="tabpanel">
-            <div class="catalog-cards-grid">
-                        <div class="catalog-card glass-panel spotlight-card">
-                            <div class="cat-svg-icon">
-                                <img src="/images/figma/sys-1.svg" alt="" width="40" height="40" />
-                            </div>
-                            <h4 class="cat-title">S&#xFA;ng Tr&#x1B0;&#x1EDD;ng Chi&#x1EBF;n Thu&#x1EAD;t</h4>
-                            <p class="cat-desc">H&#x1ECF;a l&#x1EF1;c &#x1ED5;n &#x111;&#x1ECB;nh t&#x1EA7;m trung, g&#x1EAF;n &#x111;&#x1B0;&#x1EE3;c &#x1ED1;ng ng&#x1EAF;m &#x111;&#xEA;m v&#xE0; n&#xF2;ng gi&#x1EA3;m thanh khi &#x111;&#x1ED9;t k&#xED;ch.</p>
-                            <div class="cat-metrics-list">
-                                <div class="cat-metric-row">
-                                    <div class="cat-metric-head">
-                                        <span>S&#xC1;T TH&#x1AF;&#x1A0;NG</span>
-                                        <span class="cat-metric-num">78</span>
-                                    </div>
-                                    <div class="meter-track">
-                                        <div class="meter-fill fill-blue-indigo" data-width="78%"></div>
-                                    </div>
-                                </div>
-                                <div class="cat-metric-row">
-                                    <div class="cat-metric-head">
-                                        <span>ĐỘ CHÍNH XÁC</span>
-                                        <span class="cat-metric-num">86</span>
-                                    </div>
-                                    <div class="meter-track">
-                                        <div class="meter-fill fill-blue-indigo" data-width="86%"></div>
-                                    </div>
-                                </div>
-                                <div class="cat-metric-row">
-                                    <div class="cat-metric-head">
-                                        <span>TỐC ĐỘ XỬ LÝ</span>
-                                        <span class="cat-metric-num">80</span>
-                                    </div>
-                                    <div class="meter-track">
-                                        <div class="meter-fill fill-blue-indigo" data-width="80%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="catalog-featured-shell">
-                            <div class="catalog-card catalog-card-featured spotlight-card">
-                                <div class="featured-top-glow" aria-hidden="true"></div>
-                                <span class="featured-status-pill">ĐANG CHỌN</span>
-                                <div class="cat-svg-icon">
-                                    <img src="/images/figma/sys-2.svg" alt="" width="40" height="40" />
-                                </div>
-                                <h4 class="cat-title">Shotgun Ph&#xE1; V&#xE2;y</h4>
-                                <p class="cat-desc">S&#x1EE9;c c&#xF4;ng ph&#xE1; c&#x1EAD;n chi&#x1EBF;n c&#x1EF1;c m&#x1EA1;nh, &#x111;&#x1EA9;y l&#xF9;i &#x111;&#xE0;n x&#xE1;c s&#x1ED1;ng &#xE1;p s&#xE1;t trong kh&#xF4;ng gian h&#x1EB9;p.</p>
-                                <div class="cat-metrics-list">
-                                    <div class="cat-metric-row">
-                                        <div class="cat-metric-head">
-                                            <span>S&#xC1;T TH&#x1AF;&#x1A0;NG</span>
-                                            <span class="cat-metric-num">94</span>
-                                        </div>
-                                        <div class="meter-track">
-                                            <div class="meter-fill fill-blue-cyan" data-width="94%"></div>
-                                        </div>
-                                    </div>
-                                    <div class="cat-metric-row">
-                                        <div class="cat-metric-head">
-                                            <span>ĐỘ CHÍNH XÁC</span>
-                                            <span class="cat-metric-num">68</span>
-                                        </div>
-                                        <div class="meter-track">
-                                            <div class="meter-fill fill-blue-cyan" data-width="68%"></div>
-                                        </div>
-                                    </div>
-                                    <div class="cat-metric-row">
-                                        <div class="cat-metric-head">
-                                            <span>TỐC ĐỘ XỬ LÝ</span>
-                                            <span class="cat-metric-num">64</span>
-                                        </div>
-                                        <div class="meter-track">
-                                            <div class="meter-fill fill-blue-cyan" data-width="64%"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="catalog-card glass-panel spotlight-card">
-                            <div class="cat-svg-icon">
-                                <img src="/images/figma/sys-3.svg" alt="" width="40" height="40" />
-                            </div>
-                            <h4 class="cat-title">N&#x1ECF; S&#x103;n T&#xE0;ng H&#xEC;nh</h4>
-                            <p class="cat-desc">Ti&#xEA;u di&#x1EC7;t m&#x1EE5;c ti&#xEA;u kh&#xF4;ng g&#xE2;y ti&#x1EBF;ng &#x111;&#x1ED9;ng, c&#xF3; th&#x1EC3; thu h&#x1ED3;i m&#x169;i t&#xEA;n v&#xE0; ch&#x1EBF; t&#xEA;n l&#x1EED;a.</p>
-                            <div class="cat-metrics-list">
-                                <div class="cat-metric-row">
-                                    <div class="cat-metric-head">
-                                        <span>S&#xC1;T TH&#x1AF;&#x1A0;NG</span>
-                                        <span class="cat-metric-num">86</span>
-                                    </div>
-                                    <div class="meter-track">
-                                        <div class="meter-fill fill-blue-indigo" data-width="86%"></div>
-                                    </div>
-                                </div>
-                                <div class="cat-metric-row">
-                                    <div class="cat-metric-head">
-                                        <span>ĐỘ CHÍNH XÁC</span>
-                                        <span class="cat-metric-num">95</span>
-                                    </div>
-                                    <div class="meter-track">
-                                        <div class="meter-fill fill-blue-indigo" data-width="95%"></div>
-                                    </div>
-                                </div>
-                                <div class="cat-metric-row">
-                                    <div class="cat-metric-head">
-                                        <span>TỐC ĐỘ XỬ LÝ</span>
-                                        <span class="cat-metric-num">74</span>
-                                    </div>
-                                    <div class="meter-track">
-                                        <div class="meter-fill fill-blue-indigo" data-width="74%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="catalog-card glass-panel spotlight-card">
-                            <div class="cat-svg-icon">
-                                <img src="/images/figma/sys-4.svg" alt="" width="40" height="40" />
-                            </div>
-                            <h4 class="cat-title">R&#xEC;u C&#x1EAD;n Chi&#x1EBF;n C&#x1EA3;i Ti&#x1EBF;n</h4>
-                            <p class="cat-desc">V&#x169; kh&#xED; sinh t&#x1ED3;n b&#x1EC1;n b&#x1EC9; kh&#xF4;ng c&#x1EA7;n &#x111;&#x1EA1;n d&#x1B0;&#x1EE3;c, h&#x1EEF;u &#xED;ch c&#x1EA3; khi ph&#xE1; c&#x1EED;a l&#x1EAB;n ch&#x1EB7;t g&#x1ED7; d&#x1EF1;ng tr&#x1EA1;i.</p>
-                            <div class="cat-metrics-list">
-                                <div class="cat-metric-row">
-                                    <div class="cat-metric-head">
-                                        <span>S&#xC1;T TH&#x1AF;&#x1A0;NG</span>
-                                        <span class="cat-metric-num">72</span>
-                                    </div>
-                                    <div class="meter-track">
-                                        <div class="meter-fill fill-blue-indigo" data-width="72%"></div>
-                                    </div>
-                                </div>
-                                <div class="cat-metric-row">
-                                    <div class="cat-metric-head">
-                                        <span>ĐỘ CHÍNH XÁC</span>
-                                        <span class="cat-metric-num">82</span>
-                                    </div>
-                                    <div class="meter-track">
-                                        <div class="meter-fill fill-blue-indigo" data-width="82%"></div>
-                                    </div>
-                                </div>
-                                <div class="cat-metric-row">
-                                    <div class="cat-metric-head">
-                                        <span>TỐC ĐỘ XỬ LÝ</span>
-                                        <span class="cat-metric-num">92</span>
-                                    </div>
-                                    <div class="meter-track">
-                                        <div class="meter-fill fill-blue-indigo" data-width="92%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-            </div>
-        </div>
-
-        <!-- TAB PANEL 2: LỚP NHÂN VẬT SINH TỒN -->
-        <div class="systems-tab-panel" id="tabClasses" role="tabpanel">
-            <div class="catalog-cards-grid">
-                    <div class="catalog-card glass-panel spotlight-card ">
-                        <div class="cat-svg-icon">
-                            <img src="/images/figma/sys-1.svg" alt="" width="40" height="40" />
-                        </div>
-                        <h4 class="cat-title">L&#xED;nh Bi&#x1EC7;t K&#xED;ch</h4>
-                        <p class="cat-desc">Th&#xE0;nh th&#x1EA1;o m&#x1ECD;i d&#xF2;ng s&#xFA;ng tr&#x1B0;&#x1EDD;ng v&#xE0; shotgun, gi&#x1EA3;m gi&#x1EAD;t v&#xE0; t&#x103;ng t&#x1ED1;c &#x111;&#x1ED9; n&#x1EA1;p &#x111;&#x1EA1;n trong giao tranh.</p>
-                        <div class="cat-metrics-list">
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>TỶ LỆ SỐNG SÓT</span>
-                                    <span class="cat-metric-num">94%</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-blue-cyan" data-width="94%"></div>
-                                </div>
-                            </div>
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>THỂ LỰC</span>
-                                    <span class="cat-metric-num">90</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-blue-indigo" data-width="90%"></div>
-                                </div>
-                            </div>
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>H&#x1ECE;A L&#x1EF0;C</span>
-                                    <span class="cat-metric-num">92</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-indigo-cyan" data-width="92%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="catalog-card glass-panel spotlight-card card-featured-cyan">
-                        <div class="cat-svg-icon">
-                            <img src="/images/figma/sys-2.svg" alt="" width="40" height="40" />
-                        </div>
-                        <h4 class="cat-title">K&#x1EF9; S&#x1B0; Ch&#x1EBF; T&#x1EA1;o</h4>
-                        <p class="cat-desc">Ch&#x1EBF; t&#x1EA1;o b&#x1EAB;y &#x111;i&#x1EC7;n, gia c&#x1ED1; h&#xE0;ng r&#xE0;o c&#x103;n c&#x1EE9; nhanh h&#x1A1;n v&#xE0; m&#x1EDF; kh&#xF3;a b&#x1EA3;n thi&#x1EBF;t k&#x1EBF; n&#xE2;ng c&#x1EA5;p v&#x169; kh&#xED; hi&#x1EBF;m.</p>
-                        <div class="cat-metrics-list">
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>TỶ LỆ SỐNG SÓT</span>
-                                    <span class="cat-metric-num">96%</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-blue-cyan" data-width="96%"></div>
-                                </div>
-                            </div>
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>THỂ LỰC</span>
-                                    <span class="cat-metric-num">86</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-blue-indigo" data-width="86%"></div>
-                                </div>
-                            </div>
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>CH&#x1EBE; T&#x1EA0;O</span>
-                                    <span class="cat-metric-num">98</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-indigo-cyan" data-width="98%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="catalog-card glass-panel spotlight-card ">
-                        <div class="cat-svg-icon">
-                            <img src="/images/figma/sys-3.svg" alt="" width="40" height="40" />
-                        </div>
-                        <h4 class="cat-title">B&#xE1;c S&#x129; D&#xE3; Chi&#x1EBF;n</h4>
-                        <p class="cat-desc">H&#x1ED3;i m&#xE1;u t&#x1ED1;c &#x111;&#x1ED9; cao, c&#x1EE9;u &#x111;&#x1ED3;ng &#x111;&#x1ED9;i g&#x1EE5;c ng&#xE3; v&#xE0; t&#x1EF1; &#x111;i&#x1EC1;u ch&#x1EBF; thu&#x1ED1;c gi&#x1EA3;i &#x111;&#x1ED9;c t&#x1EEB; th&#x1EA3;o d&#x1B0;&#x1EE3;c tr&#xEA;n &#x111;&#x1EA3;o.</p>
-                        <div class="cat-metrics-list">
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>TỶ LỆ SỐNG SÓT</span>
-                                    <span class="cat-metric-num">92%</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-blue-cyan" data-width="92%"></div>
-                                </div>
-                            </div>
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>THỂ LỰC</span>
-                                    <span class="cat-metric-num">84</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-blue-indigo" data-width="84%"></div>
-                                </div>
-                            </div>
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>H&#x1ED2;I PH&#x1EE4;C</span>
-                                    <span class="cat-metric-num">95</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-indigo-cyan" data-width="95%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="catalog-card glass-panel spotlight-card ">
-                        <div class="cat-svg-icon">
-                            <img src="/images/figma/sys-4.svg" alt="" width="40" height="40" />
-                        </div>
-                        <h4 class="cat-title">Trinh S&#xE1;t B&#xF3;ng &#x110;&#xEA;m</h4>
-                        <p class="cat-desc">Di chuy&#x1EC3;n &#xEA;m &#xE1;i &#xED;t g&#xE2;y ti&#x1EBF;ng &#x111;&#x1ED9;ng, ph&#xE1;t hi&#x1EC7;n ngu&#x1ED3;n t&#xE0;i nguy&#xEA;n v&#xE0; v&#x1ECB; tr&#xED; Boss t&#x1EEB; kho&#x1EA3;ng c&#xE1;ch xa.</p>
-                        <div class="cat-metrics-list">
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>TỶ LỆ SỐNG SÓT</span>
-                                    <span class="cat-metric-num">95%</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-blue-cyan" data-width="95%"></div>
-                                </div>
-                            </div>
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>THỂ LỰC</span>
-                                    <span class="cat-metric-num">96</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-blue-indigo" data-width="96%"></div>
-                                </div>
-                            </div>
-                            <div class="cat-metric-row">
-                                <div class="cat-metric-head">
-                                    <span>T&#x1ED0;C &#x110;&#x1ED8;</span>
-                                    <span class="cat-metric-num">90</span>
-                                </div>
-                                <div class="meter-track">
-                                    <div class="meter-fill fill-indigo-cyan" data-width="90%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ==========================================================================
-     6. GAME PATCH NOTES & PC REQUIREMENTS
-     ========================================================================== -->
-<section class="section-block section-logs-specs" id="devlogs">
-    <div class="container">
-        <div class="logs-specs-grid">
-            <!-- Left Column: Nhật Ký Cập Nhật Game -->
-            <div class="logs-column reveal-item">
-                <h2 class="section-heading heading-gradient">
-                    Nhật Ký Cập Nhật Game
-                </h2>
-
-                <div class="tech-timeline">
-                        <div class="tech-timeline-item node-blue">
-                            <span class="timeline-node"></span>
-                            <div class="timeline-glass-card glass-panel spotlight-card">
-                                <div class="tl-meta-row">
-                                    <div class="tl-badges">
-                                        <span class="tl-version">v2.4.0</span>
-                                        <span class="tl-tag">B&#x1EA2;N &#x110;&#x1ED2;</span>
-                                    </div>
-                                    <span class="tl-date">12/05/2025</span>
-                                </div>
-                                <h4 class="tl-title">M&#x1EDF; r&#x1ED9;ng b&#x1EA3;n &#x111;&#x1ED3; Bi&#x1EC7;t Th&#x1EF1; &#x110;&#x1EA3;o Ch&#x1EBF;t</h4>
-                                <p class="tl-summary">B&#x1ED5; sung khu v&#x1EF1;c bi&#x1EC7;t th&#x1EF1; b&#x1ECF; hoang, hi&#x1EC7;u &#x1EE9;ng b&#xE3;o &#x111;&#xEA;m d&#xE0;y &#x111;&#x1EB7;c v&#xE0; chu&#x1ED7;i nhi&#x1EC7;m v&#x1EE5; gi&#x1EA3;i m&#xE3; b&#xED; &#x1EA9;n h&#xF2;n &#x111;&#x1EA3;o.</p>
-                            </div>
-                        </div>
-                        <div class="tech-timeline-item node-cyan">
-                            <span class="timeline-node"></span>
-                            <div class="timeline-glass-card glass-panel spotlight-card">
-                                <div class="tl-meta-row">
-                                    <div class="tl-badges">
-                                        <span class="tl-version">v2.3.2</span>
-                                        <span class="tl-tag">GAMEPLAY</span>
-                                    </div>
-                                    <span class="tl-date">28/04/2025</span>
-                                </div>
-                                <h4 class="tl-title">C&#xE2;n b&#x1EB1;ng kho v&#x169; kh&#xED; &amp; Boss &#x110;&#x1ED9;t Bi&#x1EBF;n</h4>
-                                <p class="tl-summary">Tinh ch&#x1EC9;nh c&#x1EA3;m gi&#xE1;c b&#x1EAF;n cho Shotgun, N&#x1ECF; S&#x103;n v&#xE0; th&#xEA;m 2 bi&#x1EBF;n th&#x1EC3; Boss m&#x1EDB;i xu&#x1EA5;t hi&#x1EC7;n sau ng&#xE0;y th&#x1EE9; 7.</p>
-                            </div>
-                        </div>
-                        <div class="tech-timeline-item node-indigo">
-                            <span class="timeline-node"></span>
-                            <div class="timeline-glass-card glass-panel spotlight-card">
-                                <div class="tl-meta-row">
-                                    <div class="tl-badges">
-                                        <span class="tl-version">v2.3.0</span>
-                                        <span class="tl-tag">CO-OP</span>
-                                    </div>
-                                    <span class="tl-date">09/04/2025</span>
-                                </div>
-                                <h4 class="tl-title">Ho&#xE0;n thi&#x1EC7;n ch&#x1EBF; &#x111;&#x1ED9; Co-Op 4 ng&#x1B0;&#x1EDD;i</h4>
-                                <p class="tl-summary">C&#x1EA3;i thi&#x1EC7;n &#x111;&#x1ED9; &#x1ED5;n &#x111;&#x1ECB;nh ph&#xF2;ng ch&#x1A1;i m&#x1EA1;ng, b&#x1ED5; sung h&#x1EC7; th&#x1ED1;ng chia s&#x1EBB; v&#x1EAD;t ph&#x1EA9;m v&#xE0; h&#x1ED3;i sinh &#x111;&#x1ED3;ng &#x111;&#x1ED9;i m&#x1B0;&#x1EE3;t m&#xE0;.</p>
-                            </div>
-                        </div>
-                        <div class="tech-timeline-item node-slate">
-                            <span class="timeline-node"></span>
-                            <div class="timeline-glass-card glass-panel spotlight-card">
-                                <div class="tl-meta-row">
-                                    <div class="tl-badges">
-                                        <span class="tl-version">v2.2.5</span>
-                                        <span class="tl-tag">T&#x1ED0;I &#x1AF;U</span>
-                                    </div>
-                                    <span class="tl-date">21/03/2025</span>
-                                </div>
-                                <h4 class="tl-title">T&#x1ED1;i &#x1B0;u FPS cho PC t&#x1EA7;m trung</h4>
-                                <p class="tl-summary">Gi&#x1EA3;m m&#x1EE9;c ti&#xEA;u th&#x1EE5; VRAM 18% v&#xE0; c&#x1EA3;i thi&#x1EC7;n t&#x1ED1;c &#x111;&#x1ED9; t&#x1EA3;i b&#x1EA3;n &#x111;&#x1ED3;, gi&#x1EEF; khung h&#xEC;nh &#x1ED5;n &#x111;&#x1ECB;nh ngay c&#x1EA3; khi m&#x1B0;a b&#xE3;o.</p>
-                            </div>
-                        </div>
-                </div>
-            </div>
-
-            <!-- Right Column: Cấu Hình Chơi Game -->
-            <div class="specs-column reveal-item" style="--delay: 0.15s;" id="specs">
-                <h2 class="section-heading heading-gradient">
-                    Cấu Hình Chơi Game
-                </h2>
-
-                <div class="specs-matrix-card glass-panel">
-                    <div class="specs-table-header">
-                        <div class="spec-col-label">HẠNG MỤC</div>
-                        <div class="spec-col-min">TỐI THIỂU</div>
-                        <div class="spec-col-rec">KHUYẾN NGHỊ</div>
-                    </div>
-
-                    <div class="specs-table-body">
-                        <div class="spec-matrix-row">
-                            <div class="spec-col-label">CPU</div>
-                            <div class="spec-col-min">Core i5-10400</div>
-                            <div class="spec-col-rec">Core i7-13700K / Ryzen 7 7800X3D</div>
-                        </div>
-
-                        <div class="spec-matrix-row">
-                            <div class="spec-col-label">GPU</div>
-                            <div class="spec-col-min">GTX 1660 Super</div>
-                            <div class="spec-col-rec">RTX 4070 Ti / RX 7800 XT</div>
-                        </div>
-
-                        <div class="spec-matrix-row">
-                            <div class="spec-col-label">RAM</div>
-                            <div class="spec-col-min">16 GB DDR4</div>
-                            <div class="spec-col-rec">32 GB DDR5</div>
-                        </div>
-
-                        <div class="spec-matrix-row">
-                            <div class="spec-col-label">Ổ CỨNG</div>
-                            <div class="spec-col-min">50 GB SSD</div>
-                            <div class="spec-col-rec">80 GB NVMe Gen4</div>
-                        </div>
-
-                        <div class="spec-matrix-row">
-                            <div class="spec-col-label">HĐH</div>
-                            <div class="spec-col-min">Windows 10 64-bit</div>
-                            <div class="spec-col-rec">Windows 11 64-bit</div>
-                        </div>
-
-                        <div class="spec-matrix-row">
-                            <div class="spec-col-label">MẠNG</div>
-                            <div class="spec-col-min">25 Mbps (Co-Op)</div>
-                            <div class="spec-col-rec">100 Mbps · &lt;20ms</div>
-                        </div>
-                    </div>
-                </div>
+            <div class="hgf-actions">
+                <a href="/about#partner-brief" class="hgf-partner-btn">Hồ Sơ Đối Tác</a>
+                <a href="/products#pricing" class="hgf-all-btn">
+                    <span>Mua Combo 20K</span>
+                    <img src="/images/figma/hero-arrow.svg" alt="" width="14" height="14" />
+                </a>
             </div>
         </div>
     </div>
@@ -1150,7 +539,7 @@
 
     <!-- Scripts -->
     <script src="/js/vibio-auth.js?v=Z1hfgWn5t6twkTgsiHZF4_VsJ8qlrJ23ml0xlJxRvNo"></script>
-    <script src="/js/site.js?v=CTeJSfg1IncRYtydwkvCrAXPTDotcRervHGmkbK2tEk"></script>
+    <script src="/js/site.js?v=OxLRIXZhTpwFExvpnpvwijbtbmXnq6r4q8c09emyUnk"></script>
     
 
     <!-- Firebase SDK (Modular) -->

@@ -14,29 +14,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="/css/site.css?v=WlOF8OIYH-rCHyfgqyVhCOMsnAIaur7Cvbph2l5NbqI" />
+    <!-- Stylesheets & Preload Video -->
+    <link rel="preload" as="video" href="/videos/shiny-wave-bg.mp4" type="video/mp4" />
+    <link rel="stylesheet" href="/css/site.css?v=Yt7QDVyRVZiYTaYuL-ou7xU9LDnyEQmGvxYex3hL_vk" />
     
-    <link rel="stylesheet" href="/css/product-detail.css?v=5mRB2bYDJbmkZa78GgzFGBXCyvtvxlhN3U5TDJajzu8" />
+    <link rel="stylesheet" href="/css/product-detail.css?v=JGiNB88PxACwD3jOZE4kZR5Jtc3aLxhrpOUZgRARMIw" />
 
 </head>
-<body class="vibio-body is-loading" data-page="productdetail">
-    <!-- Intro Preloader -->
-    <div b-noi4yfpq3k class="vibio-preloader" id="vibioPreloader" aria-hidden="true">
-        <div b-noi4yfpq3k class="preloader-inner">
-            <img src="/images/figma/nav-logo.svg" alt="" class="preloader-logo" width="68" height="72" />
-            <div b-noi4yfpq3k class="preloader-brand">VIBIO</div>
-            <div b-noi4yfpq3k class="preloader-sub">GAME STUDIO</div>
-            <div b-noi4yfpq3k class="preloader-bar"><span b-noi4yfpq3k id="preloaderBar"></span></div>
-            <div b-noi4yfpq3k class="preloader-status" id="preloaderStatus">LOADING VIBIO GAMES...</div>
-        </div>
-    </div>
+<body class="vibio-body is-ready" data-page="productdetail">
 
     <div b-noi4yfpq3k class="scroll-progress" id="scrollProgress"></div>
     <div b-noi4yfpq3k class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-    <!-- Ambient High-Tech Background -->
+    <!-- Ambient High-Tech Space & Watermark Background -->
     <div b-noi4yfpq3k class="ambient-bg-wrapper" aria-hidden="true">
+        <video b-noi4yfpq3k class="space-bg-video" autoplay muted loop playsinline preload="auto">
+            <source src="/videos/shiny-wave-bg.mp4" type="video/mp4" />
+        </video>
+        <div b-noi4yfpq3k class="space-video-scrim"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-blue"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-indigo"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-cyan"></div>
@@ -292,10 +287,36 @@
 </section>
 
 <!-- ==========================================================================
-     2. DETAILED STORY, KEY FEATURES & SYSTEM REQUIREMENTS
+     2. 4-PILLAR PRODUCT BRIEF (FOR PLAYERS & PARTNERS) + REQUIREMENTS
      ========================================================================== -->
 <section class="pd-details-section">
     <div class="container">
+        <div class="pd-pillars-wrap glass-panel reveal-item">
+            <div class="pd-pillars-head">
+                <h2 class="pd-section-heading">Tổng Quan Nhanh: Cách Chơi · Tệp Khách Hàng · Tâm Huyết</h2>
+                <span class="pd-age-pill">18&#x2013;55 TU&#x1ED4;I &#xB7; &#x110;&#x1EA0;I H&#x1ECC;C &amp; AI</span>
+            </div>
+
+            <div class="pd-pillars-grid">
+                <div class="pd-pillar-card">
+                    <span class="pd-pillar-k is-cyan">01 · CÁCH CHƠI / CƠ CHẾ CHÍNH</span>
+                    <p>Gi&#x1EA3;ng vi&#xEA;n &amp; Sinh vi&#xEA;n &#x111;&#x103;ng k&#xFD; khu&#xF4;n m&#x1EB7;t 5 g&#xF3;c qua c&#x1ED5;ng web tr&#x1B0;&#x1EDB;c, sau &#x111;&#xF3; m&#x1EDF; app Windows tr&#xEA;n l&#x1EDB;p: camera qu&#xE9;t khu&#xF4;n m&#x1EB7;t th&#x1EDD;i gian th&#x1EF1;c, ki&#x1EC3;m tra ng&#x1B0;&#x1EDD;i th&#x1EAD;t v&#xE0; &#x111;&#x1ECD;c th&#xF4;ng b&#xE1;o ti&#x1EBF;ng Vi&#x1EC7;t ngay l&#x1EAD;p t&#x1EE9;c.</p>
+                </div>
+                <div class="pd-pillar-card">
+                    <span class="pd-pillar-k is-indigo">02 · TỆP KHÁCH HÀNG HƯỚNG ĐẾN</span>
+                    <p>Gi&#x1EA3;ng vi&#xEA;n, Sinh vi&#xEA;n &#x110;&#x1EA1;i h&#x1ECD;c / Cao &#x111;&#x1EB3;ng v&#xE0; Trung t&#xE2;m &#x111;&#xE0;o t&#x1EA1;o (18&#x2013;55 tu&#x1ED5;i) c&#x1EA7;n r&#xFA;t ng&#x1EAF;n 10&#x2013;15 ph&#xFA;t &#x111;i&#x1EC3;m danh &#x111;&#x1EA7;u gi&#x1EDD; v&#xE0; lo&#x1EA1;i b&#x1ECF; t&#xEC;nh tr&#x1EA1;ng &#x111;i&#x1EC3;m danh h&#x1ED9; b&#x1EB1;ng &#x1EA3;nh ho&#x1EB7;c video.</p>
+                </div>
+                <div class="pd-pillar-card">
+                    <span class="pd-pillar-k is-emerald">03 · ĐIỂM HẤP DẪN NHẤT</span>
+                    <p>Nh&#x1EAD;n di&#x1EC7;n nhanh d&#x1B0;&#x1EDB;i 1 gi&#xE2;y ngay tr&#xEA;n webcam laptop th&#x1B0;&#x1EDD;ng, t&#x1EF1; &#x111;&#x1ED9;ng ki&#x1EC3;m tra l&#x1EDB;p h&#x1ECD;c ph&#x1EA7;n t&#x1EEB; file Excel v&#xE0; xu&#x1EA5;t b&#xE1;o c&#xE1;o chuy&#xEA;n c&#x1EA7;n ch&#x1EC9; v&#x1EDB;i 1 c&#xFA; nh&#x1EA5;p.</p>
+                </div>
+                <div class="pd-pillar-card">
+                    <span class="pd-pillar-k is-amber">04 · ĐIỀU MÌNH TÂM HUYẾT NHẤT</span>
+                    <p>&#x110;i&#x1EC1;u m&#xEC;nh t&#xE2;m huy&#x1EBF;t nh&#x1EA5;t l&#xE0; thi&#x1EBF;t k&#x1EBF; lu&#x1ED3;ng sinh tr&#x1EAF;c h&#x1ECD;c 5 g&#xF3;c k&#x1EBF;t h&#x1EE3;p ki&#x1EC3;m tra ng&#x1B0;&#x1EDD;i th&#x1EAD;t (liveness) ho&#x1EA1;t &#x111;&#x1ED9;ng &#x1ED5;n &#x111;&#x1ECB;nh trong &#x111;i&#x1EC1;u ki&#x1EC7;n &#xE1;nh s&#xE1;ng gi&#x1EA3;ng &#x111;&#x1B0;&#x1EDD;ng th&#x1EF1;c t&#x1EBF; t&#x1EA1;i Vi&#x1EC7;t Nam.</p>
+                </div>
+            </div>
+        </div>
+
         <div class="pd-details-grid">
             <!-- Left: Overview & Official Features -->
             <div class="pd-story-card glass-panel reveal-item">
@@ -601,7 +622,7 @@
 
     <!-- Scripts -->
     <script src="/js/vibio-auth.js?v=Z1hfgWn5t6twkTgsiHZF4_VsJ8qlrJ23ml0xlJxRvNo"></script>
-    <script src="/js/site.js?v=CTeJSfg1IncRYtydwkvCrAXPTDotcRervHGmkbK2tEk"></script>
+    <script src="/js/site.js?v=OxLRIXZhTpwFExvpnpvwijbtbmXnq6r4q8c09emyUnk"></script>
     
     <script src="/js/product-detail.js?v=EsyEaqTre0YcjVmeRjdiK1RD-HGXFTV-jve3FEHST20"></script>
 

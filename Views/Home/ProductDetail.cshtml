@@ -174,10 +174,36 @@
 </section>
 
 <!-- ==========================================================================
-     2. DETAILED STORY, KEY FEATURES & SYSTEM REQUIREMENTS
+     2. 4-PILLAR PRODUCT BRIEF (FOR PLAYERS & PARTNERS) + REQUIREMENTS
      ========================================================================== -->
 <section class="pd-details-section">
     <div class="container">
+        <div class="pd-pillars-wrap glass-panel reveal-item">
+            <div class="pd-pillars-head">
+                <h2 class="pd-section-heading">Tổng Quan Nhanh: Cách Chơi · Tệp Khách Hàng · Tâm Huyết</h2>
+                <span class="pd-age-pill">@Model.TargetAgeTag</span>
+            </div>
+
+            <div class="pd-pillars-grid">
+                <div class="pd-pillar-card">
+                    <span class="pd-pillar-k is-cyan">01 · CÁCH CHƠI / CƠ CHẾ CHÍNH</span>
+                    <p>@Model.CoreGameplay</p>
+                </div>
+                <div class="pd-pillar-card">
+                    <span class="pd-pillar-k is-indigo">02 · TỆP KHÁCH HÀNG HƯỚNG ĐẾN</span>
+                    <p>@Model.TargetAudience</p>
+                </div>
+                <div class="pd-pillar-card">
+                    <span class="pd-pillar-k is-emerald">03 · ĐIỂM HẤP DẪN NHẤT</span>
+                    <p>@Model.AttractionHook</p>
+                </div>
+                <div class="pd-pillar-card">
+                    <span class="pd-pillar-k is-amber">04 · ĐIỀU MÌNH TÂM HUYẾT NHẤT</span>
+                    <p>@Model.FounderPassion</p>
+                </div>
+            </div>
+        </div>
+
         <div class="pd-details-grid">
             <!-- Left: Overview & Official Features -->
             <div class="pd-story-card glass-panel reveal-item">

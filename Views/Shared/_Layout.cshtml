@@ -27,27 +27,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Stylesheets -->
+    <!-- Stylesheets & Preload Video -->
+    <link rel="preload" as="video" href="~/videos/shiny-wave-bg.mp4" type="video/mp4" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
-<body class="vibio-body is-loading" data-page="@currentAction.ToLowerInvariant()">
-    <!-- Intro Preloader -->
-    <div class="vibio-preloader" id="vibioPreloader" aria-hidden="true">
-        <div class="preloader-inner">
-            <img src="~/images/figma/nav-logo.svg" alt="" class="preloader-logo" width="68" height="72" />
-            <div class="preloader-brand">VIBIO</div>
-            <div class="preloader-sub">GAME STUDIO</div>
-            <div class="preloader-bar"><span id="preloaderBar"></span></div>
-            <div class="preloader-status" id="preloaderStatus">LOADING VIBIO GAMES...</div>
-        </div>
-    </div>
+<body class="vibio-body is-ready" data-page="@currentAction.ToLowerInvariant()">
 
     <div class="scroll-progress" id="scrollProgress"></div>
     <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-    <!-- Ambient High-Tech Background -->
+    <!-- Ambient High-Tech Space & Watermark Background -->
     <div class="ambient-bg-wrapper" aria-hidden="true">
+        <video class="space-bg-video" autoplay muted loop playsinline preload="auto">
+            <source src="~/videos/shiny-wave-bg.mp4" type="video/mp4" />
+        </video>
+        <div class="space-video-scrim"></div>
         <div class="aurora-glow aurora-blue"></div>
         <div class="aurora-glow aurora-indigo"></div>
         <div class="aurora-glow aurora-cyan"></div>

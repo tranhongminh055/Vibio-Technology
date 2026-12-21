@@ -14,29 +14,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="/css/site.css?v=WlOF8OIYH-rCHyfgqyVhCOMsnAIaur7Cvbph2l5NbqI" />
+    <!-- Stylesheets & Preload Video -->
+    <link rel="preload" as="video" href="/videos/shiny-wave-bg.mp4" type="video/mp4" />
+    <link rel="stylesheet" href="/css/site.css?v=Yt7QDVyRVZiYTaYuL-ou7xU9LDnyEQmGvxYex3hL_vk" />
     
-    <link rel="stylesheet" href="/css/product-detail.css?v=5mRB2bYDJbmkZa78GgzFGBXCyvtvxlhN3U5TDJajzu8" />
+    <link rel="stylesheet" href="/css/product-detail.css?v=JGiNB88PxACwD3jOZE4kZR5Jtc3aLxhrpOUZgRARMIw" />
 
 </head>
-<body class="vibio-body is-loading" data-page="productdetail">
-    <!-- Intro Preloader -->
-    <div b-noi4yfpq3k class="vibio-preloader" id="vibioPreloader" aria-hidden="true">
-        <div b-noi4yfpq3k class="preloader-inner">
-            <img src="/images/figma/nav-logo.svg" alt="" class="preloader-logo" width="68" height="72" />
-            <div b-noi4yfpq3k class="preloader-brand">VIBIO</div>
-            <div b-noi4yfpq3k class="preloader-sub">GAME STUDIO</div>
-            <div b-noi4yfpq3k class="preloader-bar"><span b-noi4yfpq3k id="preloaderBar"></span></div>
-            <div b-noi4yfpq3k class="preloader-status" id="preloaderStatus">LOADING VIBIO GAMES...</div>
-        </div>
-    </div>
+<body class="vibio-body is-ready" data-page="productdetail">
 
     <div b-noi4yfpq3k class="scroll-progress" id="scrollProgress"></div>
     <div b-noi4yfpq3k class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-    <!-- Ambient High-Tech Background -->
+    <!-- Ambient High-Tech Space & Watermark Background -->
     <div b-noi4yfpq3k class="ambient-bg-wrapper" aria-hidden="true">
+        <video b-noi4yfpq3k class="space-bg-video" autoplay muted loop playsinline preload="auto">
+            <source src="/videos/shiny-wave-bg.mp4" type="video/mp4" />
+        </video>
+        <div b-noi4yfpq3k class="space-video-scrim"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-blue"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-indigo"></div>
         <div b-noi4yfpq3k class="aurora-glow aurora-cyan"></div>
@@ -293,10 +288,36 @@
 </section>
 
 <!-- ==========================================================================
-     2. DETAILED STORY, KEY FEATURES & SYSTEM REQUIREMENTS
+     2. 4-PILLAR PRODUCT BRIEF (FOR PLAYERS & PARTNERS) + REQUIREMENTS
      ========================================================================== -->
 <section class="pd-details-section">
     <div class="container">
+        <div class="pd-pillars-wrap glass-panel reveal-item">
+            <div class="pd-pillars-head">
+                <h2 class="pd-section-heading">Tổng Quan Nhanh: Cách Chơi · Tệp Khách Hàng · Tâm Huyết</h2>
+                <span class="pd-age-pill">22&#x2013;50 TU&#x1ED4;I &#xB7; B&#xC1;N L&#x1EBA; &amp; DSS</span>
+            </div>
+
+            <div class="pd-pillars-grid">
+                <div class="pd-pillar-card">
+                    <span class="pd-pillar-k is-cyan">01 · CÁCH CHƠI / CƠ CHẾ CHÍNH</span>
+                    <p>Nh&#x1EAD;p danh m&#x1EE5;c h&#xE0;ng h&#xF3;a, h&#x1EA1;n m&#x1EE9;c ng&#xE2;n s&#xE1;ch v&#xE0; s&#x1EE9;c ch&#x1EE9;a kho; h&#x1EC7; th&#x1ED1;ng t&#x1EF1; t&#xED;nh tr&#x1ECD;ng s&#x1ED1; &#x1B0;u ti&#xEA;n (Saaty AHP), ch&#x1ECD;n gi&#x1ECF; h&#xE0;ng t&#x1ED1;i &#x1B0;u (Knapsack) v&#xE0; ch&#x1EA1;y quy tr&#xEC;nh k&#xFD; duy&#x1EC7;t &#x111;&#x1A1;n PO &#x111;i&#x1EC7;n t&#x1EED;.</p>
+                </div>
+                <div class="pd-pillar-card">
+                    <span class="pd-pillar-k is-indigo">02 · TỆP KHÁCH HÀNG HƯỚNG ĐẾN</span>
+                    <p>Ch&#x1EE7; chu&#x1ED7;i b&#xE1;n l&#x1EBB;, Qu&#x1EA3;n l&#xFD; thu mua v&#xE0; &#x110;i&#x1EC1;u h&#xE0;nh kho FMCG (22&#x2013;50 tu&#x1ED5;i) mu&#x1ED1;n lo&#x1EA1;i b&#x1ECF; vi&#x1EC7;c nh&#x1EAD;p h&#xE0;ng theo c&#x1EA3;m t&#xED;nh v&#xE0; gi&#x1EA3;m thi&#x1EC3;u r&#x1EE7;i ro t&#x1ED3;n kho &#x1EE9; &#x111;&#x1ECD;ng.</p>
+                </div>
+                <div class="pd-pillar-card">
+                    <span class="pd-pillar-k is-emerald">03 · ĐIỂM HẤP DẪN NHẤT</span>
+                    <p>K&#x1EBF;t h&#x1EE3;p 2 m&#xF4; h&#xEC;nh to&#xE1;n h&#x1ECD;c chu&#x1EA9;n x&#xE1;c (Saaty AHP &#x2B; Knapsack Solver) c&#xF9;ng Risk Copilot c&#x1EA3;nh b&#xE1;o s&#x1EDB;m v&#xE0; ph&#xE2;n quy&#x1EC1;n RBAC 4 vai tr&#xF2; ho&#xE0;n to&#xE0;n mi&#x1EC5;n ph&#xED; tr&#xEA;n Microsoft Store.</p>
+                </div>
+                <div class="pd-pillar-card">
+                    <span class="pd-pillar-k is-amber">04 · ĐIỀU MÌNH TÂM HUYẾT NHẤT</span>
+                    <p>&#x110;i&#x1EC1;u m&#xEC;nh t&#xE2;m huy&#x1EBF;t nh&#x1EA5;t l&#xE0; &#x111;&#x1B0;a nh&#x1EEF;ng thu&#x1EAD;t to&#xE1;n V&#x1EAD;n tr&#xF9; h&#x1ECD;c v&#x1ED1;n ch&#x1EC9; n&#x1EB1;m tr&#xEA;n gi&#x1EA5;y th&#xE0;nh m&#x1ED9;t &#x1EE9;ng d&#x1EE5;ng .NET 10 Native tr&#x1EF1;c quan, t&#x1ED1;c &#x111;&#x1ED9; cao m&#xE0; ng&#x1B0;&#x1EDD;i l&#xE0;m kinh doanh d&#xF9;ng &#x111;&#x1B0;&#x1EE3;c ngay.</p>
+                </div>
+            </div>
+        </div>
+
         <div class="pd-details-grid">
             <!-- Left: Overview & Official Features -->
             <div class="pd-story-card glass-panel reveal-item">
@@ -598,7 +619,7 @@
 
     <!-- Scripts -->
     <script src="/js/vibio-auth.js?v=Z1hfgWn5t6twkTgsiHZF4_VsJ8qlrJ23ml0xlJxRvNo"></script>
-    <script src="/js/site.js?v=CTeJSfg1IncRYtydwkvCrAXPTDotcRervHGmkbK2tEk"></script>
+    <script src="/js/site.js?v=OxLRIXZhTpwFExvpnpvwijbtbmXnq6r4q8c09emyUnk"></script>
     
     <script src="/js/product-detail.js?v=EsyEaqTre0YcjVmeRjdiK1RD-HGXFTV-jve3FEHST20"></script>
 
